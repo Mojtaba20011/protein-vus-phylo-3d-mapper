@@ -1,0 +1,332 @@
+IQ-TREE 2.4.0 built Feb  7 2025
+
+Input file name: C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\msa_clean_BRCA1.fasta
+Type of analysis: ModelFinder + tree reconstruction
+Random seed number: 42
+
+REFERENCES
+----------
+
+To cite IQ-TREE please use:
+
+Bui Quang Minh, Heiko A. Schmidt, Olga Chernomor, Dominik Schrempf,
+Michael D. Woodhams, Arndt von Haeseler, and Robert Lanfear (2020)
+IQ-TREE 2: New models and efficient methods for phylogenetic inference
+in the genomic era. Mol. Biol. Evol., in press.
+https://doi.org/10.1093/molbev/msaa015
+
+To cite ModelFinder please use: 
+
+Subha Kalyaanamoorthy, Bui Quang Minh, Thomas KF Wong, Arndt von Haeseler,
+and Lars S Jermiin (2017) ModelFinder: Fast model selection for
+accurate phylogenetic estimates. Nature Methods, 14:587–589.
+https://doi.org/10.1038/nmeth.4285
+
+SEQUENCE ALIGNMENT
+------------------
+
+Input data: 13 sequences with 2120 amino-acid sites
+Number of constant sites: 350 (= 16.5094% of all sites)
+Number of invariant (constant or ambiguous constant) sites: 350 (= 16.5094% of all sites)
+Number of parsimony informative sites: 1218
+Number of distinct site patterns: 1882
+
+ModelFinder
+-----------
+
+Best-fit model according to BIC: Q.bird+F+I+G4
+
+List of models sorted by BIC scores: 
+
+Model                  LogL         AIC      w-AIC        AICc     w-AICc         BIC      w-BIC
+Q.bird+F+I+G4    -31236.236   62560.473 -  0.00144   62562.381 -  0.00163   62809.476 +    0.623
+Q.bird+F+R3      -31229.288   62550.577 +    0.203   62552.663 +    0.211   62810.899 +    0.306
+Q.bird+F+I+R3    -31226.923   62547.847 +    0.795   62550.024 +    0.788   62813.828 +   0.0707
+Q.mammal+F+R3    -31251.502   62595.005 - 4.57e-011   62597.091 - 4.74e-011   62855.327 - 6.89e-011
+Q.mammal+F+I+G4  -31260.200   62608.401 - 5.64e-014   62610.309 - 6.39e-014   62857.404 - 2.44e-011
+Q.bird+R3        -31325.504   62705.008 - 5.93e-035   62705.731 - 1.22e-034   62857.806 - 1.99e-011
+Q.bird+I+R3      -31322.950   62701.900 - 2.81e-034   62702.677 - 5.6e-034   62860.357 - 5.57e-012
+Q.bird+I+G4      -31334.468   62718.937 - 5.61e-038   62719.558 - 1.21e-037   62860.416 - 5.41e-012
+Q.mammal+F+I+R3  -31250.370   62594.740 - 5.22e-011   62596.917 - 5.17e-011   62860.721 - 4.65e-012
+Q.mammal+R3      -31349.008   62752.016 - 3.68e-045   62752.739 - 7.54e-045   62904.814 - 1.24e-021
+Q.mammal+I+R3    -31347.744   62751.487 - 4.79e-045   62752.264 - 9.56e-045   62909.944 - 9.51e-023
+Q.mammal+I+G4    -31360.009   62770.019 - 4.54e-049   62770.640 - 9.78e-049   62911.498 - 4.37e-023
+HIVb+F+I+G4      -31467.742   63023.484 - 4.14e-104   63025.393 - 4.69e-104   63272.488 - 1.79e-101
+HIVb+F+I+R3      -31456.571   63007.142 - 1.46e-100   63009.320 - 1.45e-100   63273.123 - 1.3e-101
+HIVb+F+R3        -31461.504   63015.008 - 2.87e-102   63017.094 - 2.97e-102   63275.330 - 4.32e-102
+FLAVI+F+R3       -31628.662   63349.324 - 7.28e-175   63351.410 - 7.55e-175   63609.646 - 1.1e-174
+FLAVI+F+I+R3     -31628.267   63350.533 - 3.98e-175   63352.711 - 3.94e-175   63616.514 - 3.54e-176
+FLAVI+F+I+G4     -31643.089   63374.178 - 2.92e-180   63376.086 - 3.31e-180   63623.181 - 1.26e-177
+Q.plant+F+I+G4   -31648.957   63385.913 - 8.26e-183   63387.822 - 9.35e-183   63634.917 - 3.57e-180
+JTT+F+I+G4       -31649.837   63387.674 - 3.42e-183   63389.583 - 3.88e-183   63636.678 - 1.48e-180
+Q.plant+F+R3     -31643.401   63378.801 - 2.89e-181   63380.887 -   3e-181   63639.123 - 4.36e-181
+Q.plant+F+I+R3   -31640.806   63375.613 - 1.42e-180   63377.790 - 1.41e-180   63641.594 - 1.27e-181
+JTT+F+R3         -31644.898   63381.797 - 6.47e-182   63383.883 - 6.7e-182   63642.119 - 9.74e-182
+JTT+F+I+R3       -31643.402   63380.805 - 1.06e-181   63382.982 - 1.05e-181   63646.786 - 9.44e-183
+JTTDCMut+F+I+G4  -31666.361   63420.721 - 2.28e-190   63422.630 - 2.59e-190   63669.725 - 9.86e-188
+JTTDCMut+F+R3    -31661.282   63414.565 - 4.96e-189   63416.651 - 5.14e-189   63674.887 - 7.47e-189
+JTTDCMut+F+I+R3  -31659.515   63413.031 - 1.07e-188   63415.208 - 1.06e-188   63679.012 - 9.49e-190
+JTT+I+G4         -31764.011   63578.022 - 1.59e-224   63578.643 - 3.43e-224   63719.501 - 1.53e-198
+JTT+R3           -31758.457   63570.914 - 5.55e-223   63571.637 - 1.14e-222   63723.712 - 1.87e-199
+JTT+I+R3         -31756.644   63569.288 - 1.25e-222   63570.064 - 2.5e-222   63727.744 - 2.48e-200
+JTTDCMut+I+G4    -31774.156   63598.312 - 6.24e-229   63598.933 - 1.35e-228   63739.792 - 6.01e-203
+JTTDCMut+R3      -31768.598   63591.196 - 2.19e-227   63591.918 - 4.49e-227   63743.993 - 7.36e-204
+JTTDCMut+I+R3    -31766.386   63588.772 - 7.36e-227   63589.548 - 1.47e-226   63747.228 - 1.46e-204
+HIVb+I+G4        -31782.874   63615.749 - 1.02e-232   63616.370 - 2.2e-232   63757.228 - 9.84e-207
+HIVb+I+R3        -31772.422   63600.844 - 1.76e-229   63601.621 - 3.51e-229   63759.301 - 3.49e-207
+HIVb+R3          -31777.134   63608.268 - 4.3e-231   63608.991 - 8.81e-231   63761.065 - 1.44e-207
+HIVw+F+R3        -31745.006   63582.012 - 2.16e-225   63584.098 - 2.24e-225   63842.334 - 3.25e-225
+HIVw+F+I+R3      -31741.247   63576.493 - 3.41e-224   63578.671 - 3.38e-224   63842.474 - 3.03e-225
+HIVw+F+I+G4      -31763.525   63615.051 - 1.45e-232   63616.959 - 1.64e-232   63864.054 - 6.25e-230
+Q.plant+I+G4     -31836.592   63723.183 - 4.78e-256   63723.804 - 1.03e-255   63864.663 - 4.61e-230
+Q.plant+R3       -31829.320   63712.640 - 9.31e-254   63713.363 - 1.91e-253   63865.438 - 3.13e-230
+Q.plant+I+R3     -31827.554   63711.108 -   2e-253   63711.885 -   4e-253   63869.565 - 3.97e-231
+mtVer+F+R3       -31871.388   63834.777 - 2.8e-280   63836.862 - 2.9e-280   64095.098 - 4.22e-280
+mtVer+F+I+R3     -31868.277   63830.554 - 2.31e-279   63832.731 - 2.29e-279   64096.535 - 2.06e-280
+mtVer+F+I+G4     -31881.906   63851.811 - 5.6e-284   63853.720 - 6.35e-284   64100.815 - 2.42e-281
+FLU+F+R3         -31926.930   63945.859 - 2.12e-304   63947.945 - 2.2e-304   64206.181 - 3.19e-304
+FLU+F+I+R3       -31925.128   63944.256 - 4.72e-304   63946.433 - 4.68e-304   64210.237 - 4.2e-305
+FLU+F+I+G4       -31949.318   63986.635 - 2.96e-313   63988.544 - 3.36e-313   64235.639 - 1.28e-310
+mtMet+F+I+G4     -32001.656   64091.312 -        0   64093.221 -        0   64340.316 -        0
+mtMet+F+I+R3     -31990.428   64074.857 -        0   64077.034 -        0   64340.838 -        0
+mtMet+F+R3       -31995.133   64082.266 -        0   64084.352 -        0   64342.588 -        0
+FLAVI+R3         -32130.803   64315.606 -        0   64316.329 -        0   64468.404 -        0
+FLAVI+I+R3       -32129.267   64314.534 -        0   64315.310 -        0   64472.990 -        0
+FLAVI+I+G4       -32146.564   64343.129 -        0   64343.749 -        0   64484.608 -        0
+FLU+R3           -32149.497   64352.993 -        0   64353.716 -        0   64505.791 -        0
+FLU+I+R3         -32147.270   64350.540 -        0   64351.317 -        0   64508.997 -        0
+FLU+I+G4         -32169.890   64389.780 -        0   64390.401 -        0   64531.259 -        0
+Q.insect+F+I+G4  -32111.522   64311.045 -        0   64312.953 -        0   64560.048 -        0
+Q.insect+F+R3    -32105.859   64303.718 -        0   64305.803 -        0   64564.039 -        0
+Q.insect+F+I+R3  -32103.407   64300.814 -        0   64302.991 -        0   64566.795 -        0
+VT+F+I+G4        -32173.362   64434.725 -        0   64436.633 -        0   64683.728 -        0
+VT+F+R3          -32167.297   64426.595 -        0   64428.681 -        0   64686.917 -        0
+VT+F+I+R3        -32166.399   64426.798 -        0   64428.975 -        0   64692.779 -        0
+VT+I+G4          -32287.224   64624.447 -        0   64625.068 -        0   64765.927 -        0
+VT+R3            -32280.911   64615.821 -        0   64616.544 -        0   64768.619 -        0
+VT+I+R3          -32279.969   64615.939 -        0   64616.716 -        0   64774.396 -        0
+Q.insect+R3      -32300.220   64654.441 -        0   64655.164 -        0   64807.239 -        0
+Q.insect+I+G4    -32309.589   64669.179 -        0   64669.800 -        0   64810.658 -        0
+Q.insect+I+R3    -32298.723   64653.445 -        0   64654.222 -        0   64811.902 -        0
+mtInv+F+I+G4     -32275.909   64639.819 -        0   64641.727 -        0   64888.822 -        0
+mtInv+F+I+R3     -32265.243   64624.486 -        0   64626.664 -        0   64890.467 -        0
+mtInv+F+R3       -32269.651   64631.302 -        0   64633.388 -        0   64891.624 -        0
+Q.yeast+F+I+G4   -32278.602   64645.204 -        0   64647.113 -        0   64894.208 -        0
+Q.yeast+F+R3     -32271.996   64635.991 -        0   64638.077 -        0   64896.313 -        0
+Q.yeast+F+I+R3   -32269.439   64632.879 -        0   64635.057 -        0   64898.860 -        0
+HIVw+I+R3        -32345.824   64747.647 -        0   64748.424 -        0   64906.104 -        0
+HIVw+R3          -32351.130   64756.260 -        0   64756.983 -        0   64909.058 -        0
+Q.pfam+F+R3      -32281.638   64655.276 -        0   64657.362 -        0   64915.598 -        0
+HIVw+I+G4        -32362.137   64774.273 -        0   64774.894 -        0   64915.752 -        0
+Q.pfam+F+I+G4    -32289.422   64666.845 -        0   64668.753 -        0   64915.848 -        0
+Q.pfam+F+I+R3    -32279.487   64652.973 -        0   64655.151 -        0   64918.954 -        0
+WAG+F+R3         -32286.609   64665.219 -        0   64667.305 -        0   64925.541 -        0
+WAG+F+I+G4       -32294.562   64677.125 -        0   64679.033 -        0   64926.128 -        0
+WAG+F+I+R3       -32285.989   64665.978 -        0   64668.156 -        0   64931.959 -        0
+WAG+I+G4         -32381.347   64812.693 -        0   64813.314 -        0   64954.173 -        0
+WAG+R3           -32374.142   64802.284 -        0   64803.007 -        0   64955.082 -        0
+WAG+I+R3         -32373.579   64803.159 -        0   64803.935 -        0   64961.615 -        0
+cpREV+F+R3       -32349.297   64790.594 -        0   64792.680 -        0   65050.916 -        0
+cpREV+F+I+R3     -32348.699   64791.399 -        0   64793.576 -        0   65057.380 -        0
+cpREV+F+I+G4     -32360.910   64809.821 -        0   64811.729 -        0   65058.824 -        0
+mtREV+F+I+R3     -32374.510   64843.020 -        0   64845.198 -        0   65109.001 -        0
+mtREV+F+I+G4     -32387.654   64863.308 -        0   64865.217 -        0   65112.312 -        0
+mtREV+F+R3       -32382.042   64856.084 -        0   64858.170 -        0   65116.406 -        0
+LG+F+I+G4        -32403.594   64895.188 -        0   64897.096 -        0   65144.192 -        0
+LG+F+R3          -32397.106   64886.213 -        0   64888.299 -        0   65146.535 -        0
+LG+F+I+R3        -32394.300   64882.600 -        0   64884.778 -        0   65148.581 -        0
+mtMAM+F+I+R3     -32399.344   64892.689 -        0   64894.866 -        0   65158.670 -        0
+mtMAM+F+I+G4     -32415.180   64918.361 -        0   64920.269 -        0   65167.364 -        0
+mtMAM+F+R3       -32408.882   64909.765 -        0   64911.851 -        0   65170.087 -        0
+Q.pfam+R3        -32497.136   65048.272 -        0   65048.995 -        0   65201.070 -        0
+Q.pfam+I+G4      -32505.839   65061.678 -        0   65062.298 -        0   65203.157 -        0
+Q.pfam+I+R3      -32495.508   65047.016 -        0   65047.793 -        0   65205.473 -        0
+cpREV+R3         -32520.138   65094.276 -        0   65094.999 -        0   65247.074 -        0
+cpREV+I+G4       -32529.083   65108.165 -        0   65108.786 -        0   65249.645 -        0
+cpREV+I+R3       -32519.476   65094.952 -        0   65095.729 -        0   65253.409 -        0
+Q.yeast+R3       -32548.191   65150.383 -        0   65151.106 -        0   65303.180 -        0
+Q.yeast+I+G4     -32556.517   65163.034 -        0   65163.655 -        0   65304.513 -        0
+Q.yeast+I+R3     -32547.124   65150.248 -        0   65151.025 -        0   65308.705 -        0
+Dayhoff+R3       -32568.886   65191.773 -        0   65192.496 -        0   65344.571 -        0
+DCMut+R3         -32569.948   65193.896 -        0   65194.619 -        0   65346.694 -        0
+Dayhoff+I+R3     -32566.661   65189.322 -        0   65190.099 -        0   65347.779 -        0
+DCMut+I+R3       -32567.400   65190.800 -        0   65191.577 -        0   65349.257 -        0
+Dayhoff+I+G4     -32580.906   65211.812 -        0   65212.433 -        0   65353.291 -        0
+DCMut+I+G4       -32581.494   65212.988 -        0   65213.609 -        0   65354.467 -        0
+LG+I+G4          -32588.059   65226.118 -        0   65226.739 -        0   65367.598 -        0
+DCMut+F+R3       -32509.835   65111.671 -        0   65113.757 -        0   65371.993 -        0
+Dayhoff+F+R3     -32510.001   65112.002 -        0   65114.087 -        0   65372.323 -        0
+LG+R3            -32582.871   65219.742 -        0   65220.465 -        0   65372.539 -        0
+LG+I+R3          -32579.453   65214.906 -        0   65215.682 -        0   65373.362 -        0
+DCMut+F+I+R3     -32507.150   65108.300 -        0   65110.478 -        0   65374.281 -        0
+Dayhoff+F+I+R3   -32507.413   65108.827 -        0   65111.004 -        0   65374.808 -        0
+DCMut+F+I+G4     -32522.281   65132.561 -        0   65134.470 -        0   65381.565 -        0
+Dayhoff+F+I+G4   -32522.623   65133.246 -        0   65135.154 -        0   65382.250 -        0
+LG+R4            -32581.219   65220.439 -        0   65221.271 -        0   65384.555 -        0
+LG+I+R4          -32578.419   65216.839 -        0   65217.729 -        0   65386.614 -        0
+LG+I+R2          -32595.013   65242.026 -        0   65242.697 -        0   65389.165 -        0
+LG+R2            -32609.880   65269.760 -        0   65270.381 -        0   65411.239 -        0
+LG+G4            -32614.066   65276.132 -        0   65276.705 -        0   65411.952 -        0
+PMB+F+I+G4       -32615.997   65319.994 -        0   65321.902 -        0   65568.997 -        0
+PMB+F+R3         -32608.452   65308.904 -        0   65310.990 -        0   65569.226 -        0
+PMB+F+I+R3       -32608.176   65310.353 -        0   65312.531 -        0   65576.334 -        0
+rtREV+F+I+G4     -32656.772   65401.543 -        0   65403.452 -        0   65650.547 -        0
+rtREV+F+R3       -32650.154   65392.308 -        0   65394.394 -        0   65652.630 -        0
+rtREV+F+I+R3     -32646.875   65387.749 -        0   65389.927 -        0   65653.730 -        0
+LG+I             -32762.003   65572.005 -        0   65572.578 -        0   65707.825 -        0
+PMB+R3           -32759.821   65573.642 -        0   65574.364 -        0   65726.439 -        0
+PMB+I+G4         -32768.301   65586.602 -        0   65587.223 -        0   65728.081 -        0
+PMB+I+R3         -32759.351   65574.703 -        0   65575.479 -        0   65733.160 -        0
+Blosum62+F+I+G4  -32745.378   65578.755 -        0   65580.664 -        0   65827.759 -        0
+Blosum62+F+R3    -32738.558   65569.116 -        0   65571.202 -        0   65829.438 -        0
+Blosum62+F+I+R3  -32737.447   65568.895 -        0   65571.072 -        0   65834.876 -        0
+mtZOA+F+I+R3     -32800.561   65695.122 -        0   65697.300 -        0   65961.103 -        0
+mtZOA+F+R3       -32809.910   65711.820 -        0   65713.905 -        0   65972.141 -        0
+mtZOA+F+I+G4     -32817.982   65723.963 -        0   65725.872 -        0   65972.967 -        0
+Blosum62+I+G4    -32916.716   65883.433 -        0   65884.054 -        0   66024.912 -        0
+Blosum62+R3      -32910.331   65874.662 -        0   65875.385 -        0   66027.460 -        0
+Blosum62+I+R3    -32909.245   65874.489 -        0   65875.266 -        0   66032.946 -        0
+rtREV+I+G4       -32964.696   65979.393 -        0   65980.014 -        0   66120.872 -        0
+rtREV+R3         -32958.346   65970.692 -        0   65971.415 -        0   66123.490 -        0
+rtREV+I+R3       -32954.573   65965.145 -        0   65965.922 -        0   66123.602 -        0
+LG               -33009.793   66065.586 -        0   66066.113 -        0   66195.747 -        0
+mtART+F+I+R3     -33253.141   66600.283 -        0   66602.461 -        0   66866.264 -        0
+mtART+F+R3       -33269.363   66630.726 -        0   66632.812 -        0   66891.048 -        0
+mtART+F+I+G4     -33287.798   66663.595 -        0   66665.503 -        0   66912.599 -        0
+mtVer+I+R3       -33520.433   67096.867 -        0   67097.643 -        0   67255.324 -        0
+mtVer+R3         -33527.699   67109.398 -        0   67110.120 -        0   67262.195 -        0
+mtVer+I+G4       -33540.613   67131.226 -        0   67131.847 -        0   67272.706 -        0
+mtMet+I+R3       -33651.499   67358.998 -        0   67359.774 -        0   67517.454 -        0
+mtMet+I+G4       -33665.909   67381.819 -        0   67382.439 -        0   67523.298 -        0
+mtMet+R3         -33658.952   67371.903 -        0   67372.626 -        0   67524.701 -        0
+mtREV+I+G4       -34007.062   68064.125 -        0   68064.746 -        0   68205.604 -        0
+mtREV+I+R3       -33996.007   68048.015 -        0   68048.791 -        0   68206.471 -        0
+mtREV+R3         -34006.835   68067.670 -        0   68068.393 -        0   68220.468 -        0
+mtZOA+I+R3       -34163.792   68383.583 -        0   68384.360 -        0   68542.040 -        0
+mtZOA+I+G4       -34180.465   68410.930 -        0   68411.550 -        0   68552.409 -        0
+mtZOA+R3         -34177.735   68409.470 -        0   68410.193 -        0   68562.268 -        0
+mtInv+I+G4       -34239.474   68528.949 -        0   68529.570 -        0   68670.428 -        0
+mtInv+I+R3       -34228.008   68512.016 -        0   68512.792 -        0   68670.473 -        0
+mtInv+R3         -34232.196   68518.393 -        0   68519.116 -        0   68671.190 -        0
+mtMAM+I+R3       -34251.458   68558.915 -        0   68559.692 -        0   68717.372 -        0
+mtMAM+I+G4       -34263.844   68577.687 -        0   68578.308 -        0   68719.167 -        0
+mtMAM+R3         -34263.205   68580.410 -        0   68581.133 -        0   68733.208 -        0
+mtART+I+R3       -35003.537   70063.073 -        0   70063.850 -        0   70221.530 -        0
+mtART+R3         -35032.389   70118.778 -        0   70119.501 -        0   70271.576 -        0
+mtART+I+G4       -35041.670   70133.339 -        0   70133.960 -        0   70274.819 -        0
+
+AIC, w-AIC   : Akaike information criterion scores and weights.
+AICc, w-AICc : Corrected AIC scores and weights.
+BIC, w-BIC   : Bayesian information criterion scores and weights.
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+
+SUBSTITUTION PROCESS
+--------------------
+
+Model of substitution: Q.bird+F+I+G4
+
+State frequencies: (empirical counts from alignment)
+
+  pi(A) = 0.0523
+  pi(R) = 0.0469
+  pi(N) = 0.0548
+  pi(D) = 0.0508
+  pi(C) = 0.0271
+  pi(Q) = 0.0560
+  pi(E) = 0.0970
+  pi(G) = 0.0490
+  pi(H) = 0.0250
+  pi(I) = 0.0392
+  pi(L) = 0.0799
+  pi(K) = 0.0719
+  pi(M) = 0.0165
+  pi(F) = 0.0268
+  pi(P) = 0.0518
+  pi(S) = 0.1206
+  pi(T) = 0.0588
+  pi(W) = 0.0055
+  pi(Y) = 0.0124
+  pi(V) = 0.0577
+
+Model of rate heterogeneity: Invar+Gamma with 4 categories
+Proportion of invariable sites: 0.0573
+Gamma shape alpha: 2.7094
+
+ Category  Relative_rate  Proportion
+  0         0              0.0573
+  1         0.3877         0.2357
+  2         0.7575         0.2357
+  3         1.1464         0.2357
+  4         1.9517         0.2357
+Relative rates are computed as MEAN of the portion of the Gamma distribution falling in the category.
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -31235.6675 (s.e. 335.7195)
+Unconstrained log-likelihood (without tree): -15714.0609
+Number of free parameters (#branches + #model parameters): 44
+Akaike information criterion (AIC) score: 62559.3350
+Corrected Akaike information criterion (AICc) score: 62561.2434
+Bayesian information criterion (BIC) score: 62808.3385
+
+Total tree length (sum of branch lengths): 6.8432
+Sum of internal branch lengths: 2.2643 (33.0889% of tree length)
+
+NOTE: Tree is UNROOTED although outgroup taxon 'BRCA1_Homo_sapiens_P38398' is drawn at root
+
++--BRCA1_Homo_sapiens_P38398
+|
++--BRCA1_Pan_troglodytes_Q9GKK8
+|
+|  +--BRCA1_Macaca_mulatta_Q6J6I9
++--|
+   |           +--BRCA1_Bos_taurus_Q864U1
+   |        +--|
+   |        |  +--BRCA1_Sus_scrofa_A0A286ZS33
+   |     +--|
+   |     |  |  +--BRCA1_Canis_lupus_familiaris_Q95153
+   |     |  +--|
+   |     |     +--BRCA1_Equus_caballus_A0A3Q2HME7
+   |  +--|
+   |  |  |                               +-------BRCA1_Gallus_gallus_A0A8V1A3R7
+   |  |  |                     +---------|
+   |  |  |                     |         +----BRCA1_Taeniopygia_guttata_H0YXC9
+   |  |  |                 +---|
+   |  |  |                 |   +-------------------------BRCA1_Anolis_carolinensis_G1KNQ4
+   |  |  +-----------------|
+   |  |                    +-------------------------------------BRCA1_Xenopus_tropicalis_A0A6I8PS34
+   +--|
+      |        +--BRCA1_Mus_musculus_P48754
+      +--------|
+               +--BRCA1_Rattus_norvegicus_O54952
+
+Tree in newick format:
+
+(BRCA1_Homo_sapiens_P38398:0.0118849977,BRCA1_Pan_troglodytes_Q9GKK8:0.0041718525,(BRCA1_Macaca_mulatta_Q6J6I9:0.0383559055,((((BRCA1_Bos_taurus_Q864U1:0.1658979952,BRCA1_Sus_scrofa_A0A286ZS33:0.1249683813):0.0369307237,(BRCA1_Canis_lupus_familiaris_Q95153:0.1631851745,BRCA1_Equus_caballus_A0A3Q2HME7:0.1132231846):0.0062588626):0.0302281924,(((BRCA1_Gallus_gallus_A0A8V1A3R7:0.3946391589,BRCA1_Taeniopygia_guttata_H0YXC9:0.2833284357):0.5202491732,BRCA1_Anolis_carolinensis_G1KNQ4:1.2328176735):0.2101035062,BRCA1_Xenopus_tropicalis_A0A6I8PS34:1.8301785359):0.8727946247):0.0212584883,(BRCA1_Mus_musculus_P48754:0.1132077007,BRCA1_Rattus_norvegicus_O54952:0.1030097941):0.4459085682):0.0966950512):0.0239150069);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_rate_BRCA1.treefile -m "Q.bird+F+I{0.0573194}+G4{2.70943}" --length 2120
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\msa_clean_BRCA1.fasta --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\msa_clean_BRCA1.fasta --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Thu Dec 24 23:46:26 2026
+Total CPU time used: 459.016 seconds (0h:7m:39s)
+Total wall-clock time used: 133.377 seconds (0h:2m:13s)
+

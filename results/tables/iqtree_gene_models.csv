@@ -1,0 +1,6 @@
+gene,n_orthologs,msa_cols,best_model_bic,total_tree_length,log_likelihood,iqtree_pi_sites
+TP53,16,473,Q.mammal+I+G4,5.1033,-6067.4773,-1
+PTEN,15,587,VT+I,0.3106,-2425.5058,-1
+BRCA1,13,2120,Q.bird+F+I+G4,6.8432,-31235.6675,-1
+GRIN2B,16,1550,JTT+G4,0.3616,-7361.714,-1
+MSH2,16,1021,Q.plant+G4,1.3656,-8288.6496,-1

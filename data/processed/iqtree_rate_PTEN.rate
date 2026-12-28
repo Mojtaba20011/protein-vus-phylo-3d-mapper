@@ -1,0 +1,9 @@
+# Site-specific subtitution rates determined by empirical Bayesian method
+# This file can be read in MS Excel or in R with command:
+#   tab=read.table('C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_rate_PTEN.rate',header=TRUE)
+# Columns are tab-separated with following meaning:
+#   Site:   Alignment site ID
+#   Rate:   Posterior mean site rate weighted by posterior probability
+#   Cat:    Category with highest posterior (0=invariable, 1=slow, etc)
+#   C_Rate: Corresponding rate of highest category
+Site	Rate	Cat	C_Rate

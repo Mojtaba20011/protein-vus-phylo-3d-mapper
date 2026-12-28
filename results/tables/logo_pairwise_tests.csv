@@ -1,0 +1,5 @@
+comparison,hypothesis,n_eval,delta_auroc,ci_lo,ci_hi,paired_bootstrap_p,p_floor_note
+M3_Clean_Phylo vs M2_Paralog_MSA,H1: Paralog removal gain,2147,-0.0451,-0.0538,-0.0367,0.001,< 0.0005
+M5_Gated_Phylo_Holo3D vs M3_Clean_Phylo,H3/H4: Adding gated Holo-3D to clean phylo,2147,0.0644,0.0526,0.0763,0.001,< 0.0005
+M5_Gated_Phylo_Holo3D vs M4_Naive_AF3D,H3: Gating + wwPDB Holo vs naive AF C-beta,2147,0.0337,0.0257,0.0419,0.001,< 0.0005
+M6_AlphaMissense_Ref vs M5_Gated_Phylo_Holo3D,External DL vs white-box M5,2147,0.0242,0.0148,0.0336,0.001,< 0.0005

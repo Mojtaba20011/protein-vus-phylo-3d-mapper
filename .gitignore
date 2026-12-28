@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large external datasets (ClinVar VCF is reused or fetched by Stage 01)
+data/raw/clinvar.vcf.gz
+data/raw/*.zip
+
+# Temporary IQ-TREE / MAFFT scratch logs
+*.ckp.gz
+*.bionj
+*.mldist
+*.splits.nex
+*.uniqueseq.phy
+*.model.gz
+*.iqtree_tmp*

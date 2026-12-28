@@ -1,0 +1,7 @@
+perturbation_id,hypothesis,n_variants,metric_primary,metric_baseline,delta,pass,verdict
+P1_ReviewStars_ge2,H4: Integrated M5 >= Clean Phylo M3,1104,0.9617,0.9182,0.0435,True,PASS
+P2_Confident_pLDDT_ge70,H3/H4: Gated Holo-3D M5 >= Naive AF3D M4,1485,0.8999,0.863,0.0369,True,PASS
+P3_Holo_Shell_6A_Enrichment,H3: P/LP enriched <=6 A from holo target,1463,3.119,1.0,2.119,True,PASS
+P4_Drop_PTEN_Imbalanced,H4: M5 retains strong AUROC (>0.80) without PTEN,1864,0.9351,0.9377,-0.0026,True,PASS
+P5_Drop_BRCA1_IDR_Heavy,H4: M5 retains strong AUROC (>0.80) without BRCA1,1450,0.9127,0.9377,-0.025,True,PASS
+P6_Paralog_Entropy_Inflation,H1: Paralog mixing inflates entropy across panel,5077,5.0,5.0,-0.04513203682972755,True,PASS

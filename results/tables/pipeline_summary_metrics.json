@@ -1,0 +1,72 @@
+{
+  "n_genes": 5,
+  "genes": [
+    "BRCA1",
+    "GRIN2B",
+    "MSH2",
+    "PTEN",
+    "TP53"
+  ],
+  "total_canonical_missense": 13391,
+  "benchmark_n_total": 2147,
+  "benchmark_n_plp": 1065,
+  "benchmark_n_blb": 1082,
+  "n_vus_total": 5562,
+  "n_conflicting_total": 4565,
+  "logo_auroc_M1_Biochem": 0.695,
+  "logo_auroc_M2_Paralog_MSA": 0.9184,
+  "logo_auroc_M3_Clean_Phylo": 0.8732,
+  "logo_auroc_M4_Naive_AF3D": 0.904,
+  "logo_auroc_M5_Gated_Phylo_Holo3D": 0.9377,
+  "logo_auroc_M6_AlphaMissense_Ref": 0.9619,
+  "vus_spearman_m5_vs_alphamissense": 0.7554,
+  "vus_spearman_p": 0.0,
+  "vus_tier_counts": {
+    "Tier4_BenignLeaning": 2595,
+    "Tier3_Indeterminate_VUS": 2004,
+    "Tier2_Moderate_Suspicion": 692,
+    "Tier1_HighPriority_Assay": 271
+  },
+  "vus_tier_by_gene": {
+    "BRCA1": {
+      "Tier1_HighPriority_Assay": 53,
+      "Tier2_Moderate_Suspicion": 124,
+      "Tier3_Indeterminate_VUS": 250,
+      "Tier4_BenignLeaning": 1516
+    },
+    "GRIN2B": {
+      "Tier1_HighPriority_Assay": 26,
+      "Tier2_Moderate_Suspicion": 41,
+      "Tier3_Indeterminate_VUS": 232,
+      "Tier4_BenignLeaning": 261
+    },
+    "MSH2": {
+      "Tier1_HighPriority_Assay": 87,
+      "Tier2_Moderate_Suspicion": 212,
+      "Tier3_Indeterminate_VUS": 913,
+      "Tier4_BenignLeaning": 488
+    },
+    "PTEN": {
+      "Tier1_HighPriority_Assay": 62,
+      "Tier2_Moderate_Suspicion": 208,
+      "Tier3_Indeterminate_VUS": 420,
+      "Tier4_BenignLeaning": 88
+    },
+    "TP53": {
+      "Tier1_HighPriority_Assay": 43,
+      "Tier2_Moderate_Suspicion": 107,
+      "Tier3_Indeterminate_VUS": 189,
+      "Tier4_BenignLeaning": 242
+    }
+  },
+  "total_idr_false_contacts_res": 65,
+  "total_blb_idr_false_contacts": 13,
+  "mean_kabsch_rmsd_A": 1.782,
+  "max_kabsch_rmsd_A": 3.035,
+  "min_kabsch_rmsd_A": 0.688,
+  "mean_paralog_delta_entropy": 0.2366,
+  "total_af_hg38_concordance_pct": 100.0,
+  "total_alt_isoform_pitfall": 149,
+  "total_overlap_gene_pitfall": 82,
+  "n_phylo_designs": 4
+}

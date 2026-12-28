@@ -1,0 +1,127 @@
+{
+  "generated_utc": "2026-12-24T20:27:42.436700+00:00",
+  "layer1_entropy_spotcheck_all_pass": true,
+  "layer1_spotchecks": [
+    {
+      "gene": "TP53",
+      "aa_pos": 196,
+      "bf_entropy": -0.0,
+      "stage2_entropy": 0.0,
+      "abs_delta": 0.0,
+      "pass": true
+    },
+    {
+      "gene": "PTEN",
+      "aa_pos": 124,
+      "bf_entropy": -0.0,
+      "stage2_entropy": 0.0,
+      "abs_delta": 0.0,
+      "pass": true
+    },
+    {
+      "gene": "BRCA1",
+      "aa_pos": 931,
+      "bf_entropy": 1.58496,
+      "stage2_entropy": 1.58496,
+      "abs_delta": 3e-06,
+      "pass": true
+    },
+    {
+      "gene": "GRIN2B",
+      "aa_pos": 742,
+      "bf_entropy": -0.0,
+      "stage2_entropy": 0.0,
+      "abs_delta": 0.0,
+      "pass": true
+    },
+    {
+      "gene": "MSH2",
+      "aa_pos": 467,
+      "bf_entropy": -0.0,
+      "stage2_entropy": 0.0,
+      "abs_delta": 0.0,
+      "pass": true
+    }
+  ],
+  "holo_6A_fisher_or": 3.119,
+  "holo_6A_fisher_p": 5.827852335688724e-16,
+  "holo_6A_counts": {
+    "plp_le6": 350,
+    "plp_gt6": 668,
+    "blb_le6": 64,
+    "blb_gt6": 381
+  },
+  "idr_false_contacts_residues": 65,
+  "idr_blb_false_contacts": 13,
+  "auroc_m2_paralog": 0.9184,
+  "auroc_m3_clean": 0.8732,
+  "auroc_m4_naive3d": 0.904,
+  "auroc_m5_gated_holo": 0.9377,
+  "hypothesis_verdicts": {
+    "H1_Paralog_Contamination_Trap": "FRAGILE",
+    "H3_AlphaFold_IDR_and_Holo_Trap": "ROBUST",
+    "H4_LOGO_Gated_Phylo_Holo3D": "ROBUST"
+  },
+  "perturbations": [
+    {
+      "perturbation_id": "P1_ReviewStars_ge2",
+      "hypothesis": "H4: Integrated M5 >= Clean Phylo M3",
+      "n_variants": 1104,
+      "metric_primary": 0.9617,
+      "metric_baseline": 0.9182,
+      "delta": 0.0435,
+      "pass": true,
+      "verdict": "PASS"
+    },
+    {
+      "perturbation_id": "P2_Confident_pLDDT_ge70",
+      "hypothesis": "H3/H4: Gated Holo-3D M5 >= Naive AF3D M4",
+      "n_variants": 1485,
+      "metric_primary": 0.8999,
+      "metric_baseline": 0.863,
+      "delta": 0.0369,
+      "pass": true,
+      "verdict": "PASS"
+    },
+    {
+      "perturbation_id": "P3_Holo_Shell_6A_Enrichment",
+      "hypothesis": "H3: P/LP enriched <=6 A from holo target",
+      "n_variants": 1463,
+      "metric_primary": 3.119,
+      "metric_baseline": 1.0,
+      "delta": 2.119,
+      "pass": true,
+      "verdict": "PASS"
+    },
+    {
+      "perturbation_id": "P4_Drop_PTEN_Imbalanced",
+      "hypothesis": "H4: M5 retains strong AUROC (>0.80) without PTEN",
+      "n_variants": 1864,
+      "metric_primary": 0.9351,
+      "metric_baseline": 0.9377,
+      "delta": -0.0026,
+      "pass": true,
+      "verdict": "PASS"
+    },
+    {
+      "perturbation_id": "P5_Drop_BRCA1_IDR_Heavy",
+      "hypothesis": "H4: M5 retains strong AUROC (>0.80) without BRCA1",
+      "n_variants": 1450,
+      "metric_primary": 0.9127,
+      "metric_baseline": 0.9377,
+      "delta": -0.025,
+      "pass": true,
+      "verdict": "PASS"
+    },
+    {
+      "perturbation_id": "P6_Paralog_Entropy_Inflation",
+      "hypothesis": "H1: Paralog mixing inflates entropy across panel",
+      "n_variants": 5077,
+      "metric_primary": 5.0,
+      "metric_baseline": 5.0,
+      "delta": -0.04513203682972755,
+      "pass": true,
+      "verdict": "PASS"
+    }
+  ]
+}

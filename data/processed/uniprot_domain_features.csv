@@ -1,0 +1,71 @@
+gene,uniprot,feature_type,start,end,length,description
+TP53,P04637,DNA binding,102,292,191,
+TP53,P04637,Region,1,320,320,Interaction with CCAR2
+TP53,P04637,Region,1,83,83,Interaction with HRMT1L2
+TP53,P04637,Region,50,96,47,Disordered
+TP53,P04637,Region,66,110,45,Interaction with WWOX
+TP53,P04637,Region,100,370,271,Interaction with HIPK1
+TP53,P04637,Region,100,300,201,Required for interaction with ZNF385A
+TP53,P04637,Region,113,236,124,Required for interaction with FBXO42
+TP53,P04637,Region,116,292,177,Interaction with AXIN1
+TP53,P04637,Region,241,248,8,Interaction with the 53BP2 SH3 domain
+TP53,P04637,Region,256,294,39,Interaction with E4F1
+TP53,P04637,Region,273,280,8,Interaction with DNA
+TP53,P04637,Region,282,325,44,Disordered
+TP53,P04637,Region,300,393,94,Interaction with CARM1
+TP53,P04637,Region,319,360,42,Interaction with HIPK2
+TP53,P04637,Region,351,393,43,Disordered
+TP53,P04637,Region,359,363,5,Interaction with USP7
+TP53,P04637,Region,368,387,20,Basic (repression of DNA-binding)
+TP53,P04637,Region,374,393,20,Interaction with MORN3
+TP53,P04637,Motif,17,25,9,TADI
+TP53,P04637,Motif,48,56,9,TADII
+TP53,P04637,Motif,305,321,17,Bipartite nuclear localization signal
+TP53,P04637,Motif,339,350,12,Nuclear export signal
+TP53,P04637,Motif,370,372,3,[KR]-[STA]-K motif
+TP53,P04637,Binding site,176,176,1,
+TP53,P04637,Binding site,179,179,1,
+TP53,P04637,Binding site,238,238,1,
+TP53,P04637,Binding site,242,242,1,
+PTEN,P60484,Domain,14,185,172,Phosphatase tensin-type
+PTEN,P60484,Domain,190,350,161,C2 tensin-type
+PTEN,P60484,Region,338,348,11,Required for interaction with NOP53
+PTEN,P60484,Region,352,403,52,Disordered
+PTEN,P60484,Motif,401,403,3,PDZ domain-binding
+PTEN,P60484,Active site,124,124,1,Phosphocysteine intermediate
+BRCA1,P38398,Domain,1642,1736,95,BRCT 1
+BRCA1,P38398,Domain,1756,1855,100,BRCT 2
+BRCA1,P38398,Zinc finger,24,65,42,RING-type
+BRCA1,P38398,Region,230,270,41,Disordered
+BRCA1,P38398,Region,306,338,33,Disordered
+BRCA1,P38398,Region,534,570,37,Disordered
+BRCA1,P38398,Region,654,709,56,Disordered
+BRCA1,P38398,Region,1181,1216,36,Disordered
+BRCA1,P38398,Region,1322,1387,66,Disordered
+BRCA1,P38398,Region,1397,1424,28,Interaction with PALB2
+BRCA1,P38398,Region,1440,1505,66,Disordered
+BRCA1,P38398,Region,1565,1596,32,Disordered
+GRIN2B,Q13224,Signal,1,26,26,
+GRIN2B,Q13224,Topological domain,27,555,529,Extracellular
+GRIN2B,Q13224,Transmembrane,556,576,21,Helical
+GRIN2B,Q13224,Topological domain,577,601,25,Cytoplasmic
+GRIN2B,Q13224,Intramembrane,602,613,12,Discontinuously helical
+GRIN2B,Q13224,Topological domain,614,627,14,Cytoplasmic
+GRIN2B,Q13224,Transmembrane,628,647,20,Helical
+GRIN2B,Q13224,Topological domain,648,819,172,Extracellular
+GRIN2B,Q13224,Transmembrane,820,835,16,Helical
+GRIN2B,Q13224,Topological domain,836,1484,649,Cytoplasmic
+GRIN2B,Q13224,Region,604,623,20,Pore-forming
+GRIN2B,Q13224,Region,1074,1097,24,Disordered
+GRIN2B,Q13224,Region,1161,1194,34,Disordered
+GRIN2B,Q13224,Region,1271,1301,31,Disordered
+GRIN2B,Q13224,Region,1292,1304,13,Interaction with DAPK1
+GRIN2B,Q13224,Motif,1482,1484,3,PDZ-binding
+GRIN2B,Q13224,Binding site,127,127,1,
+GRIN2B,Q13224,Binding site,284,284,1,
+GRIN2B,Q13224,Binding site,514,514,1,
+GRIN2B,Q13224,Binding site,519,519,1,
+GRIN2B,Q13224,Binding site,690,691,2,
+GRIN2B,Q13224,Binding site,732,732,1,
+MSH2,P43246,Region,601,671,71,Interaction with EXO1
+MSH2,P43246,Binding site,669,676,8,

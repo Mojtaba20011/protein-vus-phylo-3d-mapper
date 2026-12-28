@@ -1,0 +1,119 @@
+{
+  "project_dir": "c:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\protein-vus-phylo-3d-mapper",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "issues": [],
+  "figure_format_audit": {
+    "fig1_phylo_lba_paralog_audit": {
+      "png_kb": 686.0,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig2_alphafold_pae_vs_wwpdb_traps": {
+      "png_kb": 1404.0,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig3_logo_benchmark_and_ablation": {
+      "png_kb": 755.3,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig4_clinical_vus_3d_phylo_triage": {
+      "png_kb": 779.2,
+      "has_svg": true,
+      "has_pdf": false
+    }
+  },
+  "table_sha256_prefix16": {
+    "ch1_coordinate_forensics_summary.csv": "129c9643499b5082",
+    "clinvar_vus_prioritized_full.csv": "feeff9345da955d0",
+    "iqtree_gene_models.csv": "ad4da3ae1c381848",
+    "logo_model_benchmark.csv": "99077353fd94037a",
+    "logo_pairwise_tests.csv": "90fee987f4c98ce2",
+    "paralog_conservation_audit.csv": "7419296f3b9fdb9b",
+    "per_gene_logo_performance.csv": "0207c567a3ea34ca",
+    "phylo_trimming_lba_audit.csv": "bedb7ff2929814f5",
+    "pipeline_summary_metrics.json": "d4c9fe89fad0de19",
+    "structural_superposition_summary.csv": "e330dd0e25925fda",
+    "structural_traps_audit.csv": "2a20e22ecd464b26",
+    "top_actionable_vus_candidates.csv": "1e0d20659c54d493"
+  },
+  "ground_truth_snapshots": {
+    "pipeline_summary_metrics.json": {
+      "n_genes": 5,
+      "genes": [
+        "BRCA1",
+        "GRIN2B",
+        "MSH2",
+        "PTEN",
+        "TP53"
+      ],
+      "total_canonical_missense": 13391,
+      "benchmark_n_total": 2147,
+      "benchmark_n_plp": 1065,
+      "benchmark_n_blb": 1082,
+      "n_vus_total": 5562,
+      "n_conflicting_total": 4565,
+      "logo_auroc_M1_Biochem": 0.695,
+      "logo_auroc_M2_Paralog_MSA": 0.9184,
+      "logo_auroc_M3_Clean_Phylo": 0.8732,
+      "logo_auroc_M4_Naive_AF3D": 0.904,
+      "logo_auroc_M5_Gated_Phylo_Holo3D": 0.9377,
+      "logo_auroc_M6_AlphaMissense_Ref": 0.9619,
+      "vus_spearman_m5_vs_alphamissense": 0.7554,
+      "vus_spearman_p": 0.0,
+      "vus_tier_counts": {
+        "Tier4_BenignLeaning": 2595,
+        "Tier3_Indeterminate_VUS": 2004,
+        "Tier2_Moderate_Suspicion": 692,
+        "Tier1_HighPriority_Assay": 271
+      },
+      "vus_tier_by_gene": {
+        "BRCA1": {
+          "Tier1_HighPriority_Assay": 53,
+          "Tier2_Moderate_Suspicion": 124,
+          "Tier3_Indeterminate_VUS": 250,
+          "Tier4_BenignLeaning": 1516
+        },
+        "GRIN2B": {
+          "Tier1_HighPriority_Assay": 26,
+          "Tier2_Moderate_Suspicion": 41,
+          "Tier3_Indeterminate_VUS": 232,
+          "Tier4_BenignLeaning": 261
+        },
+        "MSH2": {
+          "Tier1_HighPriority_Assay": 87,
+          "Tier2_Moderate_Suspicion": 212,
+          "Tier3_Indeterminate_VUS": 913,
+          "Tier4_BenignLeaning": 488
+        },
+        "PTEN": {
+          "Tier1_HighPriority_Assay": 62,
+          "Tier2_Moderate_Suspicion": 208,
+          "Tier3_Indeterminate_VUS": 420,
+          "Tier4_BenignLeaning": 88
+        },
+        "TP53": {
+          "Tier1_HighPriority_Assay": 43,
+          "Tier2_Moderate_Suspicion": 107,
+          "Tier3_Indeterminate_VUS": 189,
+          "Tier4_BenignLeaning": 242
+        }
+      },
+      "total_idr_false_contacts_res": 65,
+      "total_blb_idr_false_contacts": 13,
+      "mean_kabsch_rmsd_A": 1.782,
+      "max_kabsch_rmsd_A": 3.035,
+      "min_kabsch_rmsd_A": 0.688,
+      "mean_paralog_delta_entropy": 0.2366,
+      "total_af_hg38_concordance_pct": 100.0,
+      "total_alt_isoform_pitfall": 149,
+      "total_overlap_gene_pitfall": 82,
+      "n_phylo_designs": 4
+    }
+  }
+}

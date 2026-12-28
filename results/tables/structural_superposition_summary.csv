@@ -1,0 +1,7 @@
+gene,pdb_id,role,best_chain,n_target_chains,n_aligned_ca,seq_identity_pct,kabsch_rmsd_A,functional_atoms_count,functional_sources,n_residues_within_6A
+TP53,1TUP,DBD + DNA duplex + Zn2+,B,3,194,100.0,0.728,858,LIG:ZN(3);DNA(855),38
+PTEN,1D5R,Phosphatase/C2 + TLA/P-loop,A,1,307,100.0,1.555,68,LIG:TLA(10);MOTIF:123-130(58at),46
+BRCA1,1JM7,RING-BARD1 heterodimer + 2 Zn2+,A,1,103,100.0,2.186,757,"LIG:ZN(4);PARTNER(1ch,753at)",66
+BRCA1,1T29,Tandem BRCT + BACH1 phosphopeptide,A,1,211,100.0,0.688,89,"PARTNER(1ch,89at)",28
+GRIN2B,7EU8,Cryo-EM GluN1-GluN2B TM channel,B,2,743,100.0,3.035,10087,"PARTNER(2ch,9451at);MOTIF:610-658(636at)",180
+MSH2,2O8B,MutS-alpha + DNA + ADP/Mg2+,A,1,831,100.0,2.5,8166,"LIG:ADP(54);LIG:MG(2);DNA(610);PARTNER(1ch,7447at);MOTIF:670-677(53at)",137

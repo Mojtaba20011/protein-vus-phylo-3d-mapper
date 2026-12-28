@@ -1,0 +1,6 @@
+gene,protein_len,n_idr_res_plddt_lt50,pct_idr_res,idr_res_with_naive_contacts_ge4,idr_res_spurious_near_folded_lt10A,blb_variants_total,blb_variants_in_idr,blb_idr_false_contacts_ge4,plp_mean_naive_contacts,blb_mean_naive_contacts,plp_mean_gated_contacts,blb_mean_gated_contacts,plp_resolved_holo_n,plp_within_6A_func,plp_within_6A_pct,blb_resolved_holo_n,blb_within_6A_func,blb_within_6A_pct
+TP53,393,117,29.8,1,7,161,68,0,7.37,2.29,7.33,1.83,230,75,32.6,46,5,10.9
+PTEN,403,69,17.1,2,18,10,5,0,8.47,2.0,8.19,1.8,259,105,40.5,5,0,0.0
+BRCA1,1863,1498,80.4,48,24,465,353,9,7.15,1.48,7.11,1.09,221,89,40.3,100,19,19.0
+GRIN2B,1484,655,44.1,6,35,142,103,1,5.98,1.54,5.36,1.04,159,60,37.7,32,7,21.9
+MSH2,934,42,4.5,8,22,304,19,3,8.74,5.37,8.63,4.85,149,21,14.1,262,33,12.6

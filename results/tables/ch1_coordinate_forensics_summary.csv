@@ -1,0 +1,6 @@
+gene,clinvar_geneinfo_missense_total,canonical_mane_missense_mapped,pitfall_overlapping_gene_outside_mane_cds,pitfall_alt_isoform_only_outside_mane_cds,pitfall_synonymous_on_mane_select,pitfall_nonsense_on_mane_select,non_snv_missense_excluded,ref_base_mismatch,ref_aa_mismatch,af_hg38_exact_match,af_hg38_discordant,af_hg38_concordance_pct,cat_Pathogenic_LP,cat_Benign_LB,cat_VUS,cat_Conflicting,cat_Other
+TP53,1529,1449,6,14,0,0,60,0,0,1449,0,100.0,245,161,581,452,10
+PTEN,1367,1213,41,83,0,0,30,0,0,1207,0,100.0,273,10,778,142,10
+BRCA1,6502,6383,0,11,44,7,57,0,0,6374,0,100.0,232,465,1943,2664,1079
+GRIN2B,1003,995,0,0,0,0,8,0,0,995,0,100.0,166,142,560,111,16
+MSH2,3479,3351,35,41,12,3,37,0,0,3343,0,100.0,149,304,1700,1196,2

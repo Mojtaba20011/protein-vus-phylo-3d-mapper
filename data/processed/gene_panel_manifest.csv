@@ -1,0 +1,6 @@
+gene,archetype,disease_area,uniprot,refseq_mrna,refseq_prot,enst,chrom,strand,n_exons,cds_nt_len,protein_aa_len,has_atg_start,has_stop_codon,cds_eq_uniprot,alphafold_eq_uniprot,alphafold_version,wwpdb_ids,n_orthologs,n_human_paralogs,paralog_genes
+TP53,DNA-binding Zn2+ TF,Oncology (Li-Fraumeni / Somatic),P04637,NM_000546.6,NP_000537.3,ENST00000269305,17,-1,11,1182,393,True,True,True,True,6,1TUP,16,2,TP63;TP73
+PTEN,Phosphatase (P-loop active site),Oncology / Cowden Syndrome,P60484,NM_000314.8,NP_000305.3,ENST00000371953,10,1,9,1212,403,True,True,True,True,6,1D5R,15,2,TPTE;TPTE2
+BRCA1,IDR-rich Scaffold (RING/BRCT),Hereditary Breast/Ovarian Cancer,P38398,NM_007294.4,NP_009225.1,ENST00000357654,17,-1,23,5592,1863,True,True,True,True,6,1JM7;1T29,13,1,BARD1
+GRIN2B,Transmembrane Ion Channel (NMDA),Neurogenetics (Epilepsy / NDD),Q13224,NM_000834.5,NP_000825.2,ENST00000609686,12,-1,14,4455,1484,True,True,True,True,6,7EU8,16,3,GRIN2A;GRIN2C;GRIN2D
+MSH2,ATPase Repair Clamp (MutS-alpha),Lynch Syndrome / MMR,P43246,NM_000251.3,NP_000242.1,ENST00000233146,2,1,16,2805,934,True,True,True,True,6,2O8B,16,2,MSH6;MSH3
