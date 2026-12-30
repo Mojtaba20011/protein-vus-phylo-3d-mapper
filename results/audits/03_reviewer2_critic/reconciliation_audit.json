@@ -12,7 +12,7 @@
     "tracked_file_sha256": {
       "docs/PIPELINE_SPEC.md": "0122b6f4ebdc54cc4cf02df15802f4b1f73135d085cb33d350d92d533e15291d",
       "docs/STUDY_DESIGN.md": "e7cb97302d13e8ef04e4fec081e66c16347908dd473a691d0fa35b4b6486da1f",
-      "README.md": "6397938e8272a08bbf67271e047dd8de68e1f95bc101b063dbdfc31bc0af95ed",
+      "README.md": "ee6e43f9ecd1591ae7e5a9e129e9cce092966a1b835b93fc2a1a3338f12f35f5",
       "results/figures/fig1_phylo_lba_paralog_audit.png": "303f6e58617bf86bbc6f7573d2303dd8b7439d331dbb3ff00af347fa361bbe5b",
       "results/figures/fig1_phylo_lba_paralog_audit.svg": "6ea5edb7f1b535d400e9bcb567e9d5a700b0569bc706e8c5b8d02488a2a87254",
       "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png": "e68d286a2ba337cba798c8a8300b698c0639eb76a2b4840cceae9cc682f0848f",
@@ -93,7 +93,7 @@
   "tracked_file_sha256": {
     "docs/PIPELINE_SPEC.md": "0122b6f4ebdc54cc4cf02df15802f4b1f73135d085cb33d350d92d533e15291d",
     "docs/STUDY_DESIGN.md": "e7cb97302d13e8ef04e4fec081e66c16347908dd473a691d0fa35b4b6486da1f",
-    "README.md": "6397938e8272a08bbf67271e047dd8de68e1f95bc101b063dbdfc31bc0af95ed",
+    "README.md": "ee6e43f9ecd1591ae7e5a9e129e9cce092966a1b835b93fc2a1a3338f12f35f5",
     "results/figures/fig1_phylo_lba_paralog_audit.png": "303f6e58617bf86bbc6f7573d2303dd8b7439d331dbb3ff00af347fa361bbe5b",
     "results/figures/fig1_phylo_lba_paralog_audit.svg": "6ea5edb7f1b535d400e9bcb567e9d5a700b0569bc706e8c5b8d02488a2a87254",
     "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png": "e68d286a2ba337cba798c8a8300b698c0639eb76a2b4840cceae9cc682f0848f",

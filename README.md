@@ -75,7 +75,6 @@ flowchart LR
 - [Pipeline Specification & Equations (`docs/PIPELINE_SPEC.md`)](docs/PIPELINE_SPEC.md)
 - [Standalone Interactive HTML Report (`results/report.html`)](results/report.html)
 - [Layer 1 & 2 Hypothesis Audit (`results/audits/02_hypothesis_auditor/hypothesis_audit_report.md`)](results/audits/02_hypothesis_auditor/hypothesis_audit_report.md)
-- [Layer 4 Reviewer #2 Critic & Oral Defense (`results/audits/03_reviewer2_critic/reviewer2_critic_report.md`)](results/audits/03_reviewer2_critic/reviewer2_critic_report.md)
 
 ---
 

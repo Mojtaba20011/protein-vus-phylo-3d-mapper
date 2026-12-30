@@ -37,7 +37,6 @@ jobs:
 
           required = [
               "results/report.html",
-              "results/audits/03_reviewer2_critic/reviewer2_critic_report.md",
               "results/tables/ch1_coordinate_forensics_summary.csv",
               "results/tables/clinvar_vus_prioritized_full.csv",
               "results/tables/logo_model_benchmark.csv",

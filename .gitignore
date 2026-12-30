@@ -28,3 +28,6 @@ data/raw/*.zip
 *.uniqueseq.phy
 *.model.gz
 *.iqtree_tmp*
+
+# Internal oral-defense / Reviewer #2 notes (local-only)
+*reviewer2_critic_report*.md
