@@ -1,9 +1,57 @@
 {
-  "project_dir": "c:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\protein-vus-phylo-3d-mapper",
+  "schema_version": "3.0",
+  "stage": "03_reviewer2_critic",
+  "project_dir": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\protein-vus-phylo-3d-mapper",
   "severity_counts": {
     "BLOCKER": 0,
     "MAJOR": 0,
     "MINOR": 0
+  },
+  "blockers": [],
+  "handoff_items": {
+    "tracked_file_sha256": {
+      "docs/PIPELINE_SPEC.md": "0122b6f4ebdc54cc4cf02df15802f4b1f73135d085cb33d350d92d533e15291d",
+      "docs/STUDY_DESIGN.md": "e7cb97302d13e8ef04e4fec081e66c16347908dd473a691d0fa35b4b6486da1f",
+      "README.md": "6397938e8272a08bbf67271e047dd8de68e1f95bc101b063dbdfc31bc0af95ed",
+      "results/figures/fig1_phylo_lba_paralog_audit.png": "303f6e58617bf86bbc6f7573d2303dd8b7439d331dbb3ff00af347fa361bbe5b",
+      "results/figures/fig1_phylo_lba_paralog_audit.svg": "6ea5edb7f1b535d400e9bcb567e9d5a700b0569bc706e8c5b8d02488a2a87254",
+      "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png": "e68d286a2ba337cba798c8a8300b698c0639eb76a2b4840cceae9cc682f0848f",
+      "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.svg": "c2a8f5b269d72d221a5c7502428d63ca1199b26a2ecd868e87fea87a6ccd6211",
+      "results/figures/fig3_logo_benchmark_and_ablation.png": "1b99ecae321ef8d0e6327fa8ecc4a3aae66ac48429debfab7a9e80d04a703c35",
+      "results/figures/fig3_logo_benchmark_and_ablation.svg": "d53d9001212462b3b41365431d5f50ced31920283f19e3e05f2c9dbab2e60f0d",
+      "results/figures/fig4_clinical_vus_3d_phylo_triage.png": "c7936a1cfd71607791c195d6b06dc41920f7d45cc85f94a8e12ac2ecaa012d85",
+      "results/figures/fig4_clinical_vus_3d_phylo_triage.svg": "49f37e4cc2f0e9483ecd3a716cd767148e9c5680e3037a1e9961289df9c46b32",
+      "results/report.html": "a6172034426452fdae5339438120b3e8d2d694b86598bee543c8ad365d119df2",
+      "results/tables/ch1_coordinate_forensics_summary.csv": "129c9643499b5082729c130509207a37dd8da0cd76a57b2dec4105ce1a90c43e",
+      "results/tables/clinvar_vus_prioritized_full.csv": "feeff9345da955d0282ee282dcd230f7206853aeedd456c0277cfbb895edaa98",
+      "results/tables/iqtree_gene_models.csv": "ad4da3ae1c3818488a642000755dde2e87ce15afed5db26727527e54e9cdf03e",
+      "results/tables/logo_model_benchmark.csv": "99077353fd94037a0873337ab3600397a06ad7022d677ea8f33046985f1519b7",
+      "results/tables/logo_pairwise_tests.csv": "90fee987f4c98ce24227d54dea383fd5c437b31758ec701716d59eae0df1f492",
+      "results/tables/paralog_conservation_audit.csv": "7419296f3b9fdb9b2244a0736f7d5e8467ee6f23ec53774d0d6a81b56dc11445",
+      "results/tables/per_gene_logo_performance.csv": "0207c567a3ea34ca3826bcf20d971a7d521bed15c911c0f4543866d788597eaf",
+      "results/tables/phylo_trimming_lba_audit.csv": "bedb7ff2929814f5994dee2ae85c86cf29de75080a4ba700fa2f17340d8e7ab3",
+      "results/tables/pipeline_summary_metrics.json": "d4c9fe89fad0de19371fd3ea9b22cece4da32b24739ac0fd6958dae57db2b6eb",
+      "results/tables/structural_superposition_summary.csv": "e330dd0e25925fda06e4d91a306870b6a0d74ed6552b91ed78f2bab7432704a8",
+      "results/tables/structural_traps_audit.csv": "2a20e22ecd464b26b557c90f85873cc7708bf23d8abd4e5ac632d77973c392d1",
+      "results/tables/top_actionable_vus_candidates.csv": "1e0d20659c54d493a4ae3b521a646d9f08937479e566df44a7d2d0c32049f3e7",
+      "src/01_fetch_and_verify.py": "10a27f11509fc6d180ac343d576bb3fd39510d86a1c0d0a11595ee4f95c57096",
+      "src/02_msa_phylo_conservation.py": "acaf6927539679c03f6d240c2c2d8627cdbbc5554e860a11ee47e43764daf649",
+      "src/03_structural_3d_mapping.py": "9dcd3b0c11a9c633776e50d0d683c2ecda2cebbe7b6fd764f127d7f37b354e0b",
+      "src/04_vus_benchmark_triage.py": "1ed300171a2e0057b4f8d2d2de767731da7fd46a18e22fc0669c8dcdb9948e27",
+      "src/05_generate_figures.py": "1edf4dc2a4c0b70c1de49fbe7e003c6ae5ecb2fcc0333f2fae69bcb714875f71",
+      "src/06_build_report.py": "5e3897c9e06ae45aec3512d6311ad4217cc0f7a01c61caef5de59548ebf7e16f",
+      "src/07_scientific_audit.py": "8e497ff4a9429fce2184fbfc28754f8c81f7cfad95db52b09742eaa608bc664b"
+    },
+    "unresolved_blockers": 0
+  },
+  "discovered_audit_ledgers": {
+    "stage1_forensics": [],
+    "stage2_hypothesis": [
+      "results/audits/02_hypothesis_auditor/hypothesis_audit_report.json"
+    ],
+    "critic_reports": [
+      "results/audits/03_reviewer2_critic/reviewer2_critic_report.md"
+    ]
   },
   "issues": [],
   "figure_format_audit": {
@@ -41,6 +89,39 @@
     "structural_superposition_summary.csv": "e330dd0e25925fda",
     "structural_traps_audit.csv": "2a20e22ecd464b26",
     "top_actionable_vus_candidates.csv": "1e0d20659c54d493"
+  },
+  "tracked_file_sha256": {
+    "docs/PIPELINE_SPEC.md": "0122b6f4ebdc54cc4cf02df15802f4b1f73135d085cb33d350d92d533e15291d",
+    "docs/STUDY_DESIGN.md": "e7cb97302d13e8ef04e4fec081e66c16347908dd473a691d0fa35b4b6486da1f",
+    "README.md": "6397938e8272a08bbf67271e047dd8de68e1f95bc101b063dbdfc31bc0af95ed",
+    "results/figures/fig1_phylo_lba_paralog_audit.png": "303f6e58617bf86bbc6f7573d2303dd8b7439d331dbb3ff00af347fa361bbe5b",
+    "results/figures/fig1_phylo_lba_paralog_audit.svg": "6ea5edb7f1b535d400e9bcb567e9d5a700b0569bc706e8c5b8d02488a2a87254",
+    "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png": "e68d286a2ba337cba798c8a8300b698c0639eb76a2b4840cceae9cc682f0848f",
+    "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.svg": "c2a8f5b269d72d221a5c7502428d63ca1199b26a2ecd868e87fea87a6ccd6211",
+    "results/figures/fig3_logo_benchmark_and_ablation.png": "1b99ecae321ef8d0e6327fa8ecc4a3aae66ac48429debfab7a9e80d04a703c35",
+    "results/figures/fig3_logo_benchmark_and_ablation.svg": "d53d9001212462b3b41365431d5f50ced31920283f19e3e05f2c9dbab2e60f0d",
+    "results/figures/fig4_clinical_vus_3d_phylo_triage.png": "c7936a1cfd71607791c195d6b06dc41920f7d45cc85f94a8e12ac2ecaa012d85",
+    "results/figures/fig4_clinical_vus_3d_phylo_triage.svg": "49f37e4cc2f0e9483ecd3a716cd767148e9c5680e3037a1e9961289df9c46b32",
+    "results/report.html": "a6172034426452fdae5339438120b3e8d2d694b86598bee543c8ad365d119df2",
+    "results/tables/ch1_coordinate_forensics_summary.csv": "129c9643499b5082729c130509207a37dd8da0cd76a57b2dec4105ce1a90c43e",
+    "results/tables/clinvar_vus_prioritized_full.csv": "feeff9345da955d0282ee282dcd230f7206853aeedd456c0277cfbb895edaa98",
+    "results/tables/iqtree_gene_models.csv": "ad4da3ae1c3818488a642000755dde2e87ce15afed5db26727527e54e9cdf03e",
+    "results/tables/logo_model_benchmark.csv": "99077353fd94037a0873337ab3600397a06ad7022d677ea8f33046985f1519b7",
+    "results/tables/logo_pairwise_tests.csv": "90fee987f4c98ce24227d54dea383fd5c437b31758ec701716d59eae0df1f492",
+    "results/tables/paralog_conservation_audit.csv": "7419296f3b9fdb9b2244a0736f7d5e8467ee6f23ec53774d0d6a81b56dc11445",
+    "results/tables/per_gene_logo_performance.csv": "0207c567a3ea34ca3826bcf20d971a7d521bed15c911c0f4543866d788597eaf",
+    "results/tables/phylo_trimming_lba_audit.csv": "bedb7ff2929814f5994dee2ae85c86cf29de75080a4ba700fa2f17340d8e7ab3",
+    "results/tables/pipeline_summary_metrics.json": "d4c9fe89fad0de19371fd3ea9b22cece4da32b24739ac0fd6958dae57db2b6eb",
+    "results/tables/structural_superposition_summary.csv": "e330dd0e25925fda06e4d91a306870b6a0d74ed6552b91ed78f2bab7432704a8",
+    "results/tables/structural_traps_audit.csv": "2a20e22ecd464b26b557c90f85873cc7708bf23d8abd4e5ac632d77973c392d1",
+    "results/tables/top_actionable_vus_candidates.csv": "1e0d20659c54d493a4ae3b521a646d9f08937479e566df44a7d2d0c32049f3e7",
+    "src/01_fetch_and_verify.py": "10a27f11509fc6d180ac343d576bb3fd39510d86a1c0d0a11595ee4f95c57096",
+    "src/02_msa_phylo_conservation.py": "acaf6927539679c03f6d240c2c2d8627cdbbc5554e860a11ee47e43764daf649",
+    "src/03_structural_3d_mapping.py": "9dcd3b0c11a9c633776e50d0d683c2ecda2cebbe7b6fd764f127d7f37b354e0b",
+    "src/04_vus_benchmark_triage.py": "1ed300171a2e0057b4f8d2d2de767731da7fd46a18e22fc0669c8dcdb9948e27",
+    "src/05_generate_figures.py": "1edf4dc2a4c0b70c1de49fbe7e003c6ae5ecb2fcc0333f2fae69bcb714875f71",
+    "src/06_build_report.py": "5e3897c9e06ae45aec3512d6311ad4217cc0f7a01c61caef5de59548ebf7e16f",
+    "src/07_scientific_audit.py": "8e497ff4a9429fce2184fbfc28754f8c81f7cfad95db52b09742eaa608bc664b"
   },
   "ground_truth_snapshots": {
     "pipeline_summary_metrics.json": {

@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """
-Stage 06: Build Standalone Q1 HTML Report (results/report.html).
-
-Note: All table data cells carry class attributes (e.g., <td class="num">) and
-all asymptotic/bootstrap p-values report explicit floors rather than bare zeros.
+Stage 06: Build Standalone HTML Report (results/report.html) in DocOnce Tactile Black style.
+All table data cells carry class attributes and asymptotic/bootstrap p-values report explicit floors.
 """
 
 from __future__ import annotations
@@ -21,7 +19,7 @@ REPORT_PATH = REPO_ROOT / "results" / "report.html"
 
 def fmt_val(v: object) -> str:
     if pd.isna(v):
-        return "—"
+        return "-"
     if isinstance(v, float):
         if abs(v) < 0.0001 and v != 0.0:
             return f"{v:.2e}"
@@ -43,7 +41,7 @@ def df_to_html_table(df: pd.DataFrame, cols: list[tuple[str, str]]) -> str:
             cls = "num" if isinstance(val, (int, float)) and not isinstance(val, bool) else "txt"
             tds.append(f'<td class="{cls}">{fmt_val(val)}</td>')
         rows.append("<tr>" + "".join(tds) + "</tr>")
-    return f'<table class="data-table"><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+    return f'<div class="table-wrap"><table class="data-table"><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
 def main() -> int:
@@ -150,102 +148,224 @@ def main() -> int:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>protein-vus-phylo-3d-mapper — Q1 Analysis Report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>protein-vus-phylo-3d-mapper: Analysis Report</title>
 <style>
-  :root {{
-    --ink: #0f172a; --muted: #475569; --bg: #f8fafc; --card: #ffffff;
-    --line: #e2e8f0; --blue: #0072B2; --verm: #D55E00; --green: #009E73;
+  *, *::before, *::after {{ box-sizing: border-box; }}
+  html {{ scroll-behavior: smooth; }}
+  body {{
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.58;
+    color: #4f4f4f;
+    background: #e7e7e7;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    margin: 0 auto;
+    padding: 44px 22px 56px;
+    max-width: 760px;
   }}
-  * {{ box-sizing: border-box; }}
-  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); margin: 0; padding: 28px 18px 60px; line-height: 1.55; }}
-  .container {{ max-width: 1180px; margin: 0 auto; }}
-  header {{ background: linear-gradient(135deg, #0f172a 0%, #004e7c 100%); color: white; border-radius: 14px; padding: 28px 34px; margin-bottom: 24px; }}
-  header h1 {{ margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }}
-  header p {{ margin: 0; color: #dbeafe; font-size: 0.98rem; }}
-  .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 24px; }}
-  .kpi {{ background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; border-top: 4px solid var(--blue); }}
-  .kpi .lbl {{ font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }}
-  .kpi .val {{ font-size: 1.48rem; font-weight: 700; margin-top: 4px; color: var(--ink); }}
-  .kpi .sub {{ font-size: 0.78rem; color: var(--muted); margin-top: 2px; }}
-  section {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-bottom: 22px; }}
-  section h2 {{ margin-top: 0; font-size: 1.24rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }}
-  .fig-box {{ text-align: center; margin: 14px 0 6px; }}
-  .fig-box img {{ max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: white; }}
-  .fig-cap {{ font-size: 0.85rem; color: var(--muted); margin-top: 8px; text-align: left; }}
-  .table-wrap {{ overflow-x: auto; margin-top: 12px; }}
-  table.data-table {{ width: 100%; border-collapse: collapse; font-size: 0.84rem; }}
-  table.data-table th {{ background: #f1f5f9; color: #0f172a; font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 2px solid #cbd5e1; white-space: nowrap; }}
-  table.data-table td {{ padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }}
-  table.data-table td.num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
-  table.data-table tbody tr:hover {{ background: #f8fafc; }}
-  .note {{ background: #fff7ed; border-left: 4px solid var(--verm); padding: 12px 16px; border-radius: 6px; font-size: 0.9rem; margin: 12px 0; }}
-  footer {{ text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 26px; }}
+  a {{ color: #d5000d; text-decoration: none; }}
+  a:hover {{ color: #c5000c; text-decoration: underline; }}
+  h1, h2, h3 {{ color: #303030; font-weight: bold; line-height: 1.25; }}
+  h1 {{ font-size: 30px; margin: 0 0 12px; }}
+  h2 {{ font-size: 22px; margin: 34px 0 10px; scroll-margin-top: 18px; }}
+  h3 {{ font-size: 17px; margin: 22px 0 8px; }}
+  p {{ margin: 10px 0 16px; text-align: justify; text-justify: inter-word; }}
+  b, strong {{ font-weight: bold; color: #303030; }}
+  code {{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+    color: #222;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-shadow: none;
+  }}
+  .doc-title-block {{ text-align: center; margin-bottom: 26px; }}
+  .doc-title-block h1 {{ text-align: center; margin-bottom: 14px; }}
+  .doc-author {{ font-size: 15px; color: #303030; margin: 4px 0; }}
+  .doc-affiliation {{ font-size: 14px; color: #555; margin: 2px 0; }}
+  .doc-date {{ font-size: 14px; color: #555; margin: 12px 0 0; }}
+  .print-link {{
+    margin-left: 10px; cursor: pointer; background: none; border: none;
+    padding: 0; font: inherit; color: #d5000d; text-shadow: none;
+  }}
+  .print-link:hover {{ color: #c5000c; text-decoration: underline; }}
+  .toc {{ margin: 18px 0 28px; }}
+  .toc-links {{ line-height: 1.7; font-size: 15px; }}
+  .alert {{
+    padding: 12px 16px; margin: 18px 0 22px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    border: 1px solid #bababa; border-radius: 4px;
+    color: #444; background-color: #f8f8f8;
+    font-size: 15px; line-height: 1.55; text-align: justify; text-justify: inter-word;
+  }}
+  .table-wrap {{ width: 100%; overflow-x: auto; margin: 12px 0 22px; }}
+  table {{
+    width: 100%; border-collapse: collapse; border: 2px solid #d4d4d4;
+    background: #f4f4f4; font-size: 12.5px; font-variant-numeric: tabular-nums; text-shadow: none;
+  }}
+  th, td {{ border: 2px solid #dcdcdc; padding: 6px 7px; text-align: center; color: #303030; vertical-align: middle; }}
+  td.num {{ text-align: right; white-space: nowrap; }}
+  th {{ font-weight: 700; background: #ebebeb; white-space: nowrap; }}
+  tbody tr:hover td {{ background: #ffffff; }}
+  table.summary-grid .val {{ font-size: 15px; font-weight: bold; }}
+  figure {{ margin: 22px 0 26px; padding: 10px; background: #f8f8f8; border: 2px solid #d4d4d4; text-align: center; }}
+  figure img {{ display: block; max-width: 100%; height: auto; margin: 0 auto; background: #ffffff; cursor: zoom-in; }}
+  figcaption {{ font-size: 13.5px; color: #4f4f4f; margin-top: 8px; text-align: left; line-height: 1.48; }}
+  footer {{ margin-top: 38px; padding-top: 16px; border-top: 1px solid #c6c6c6; font-size: 13px; color: #666; text-align: center; }}
+  .lightbox {{
+    position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+    background: rgba(30, 30, 30, 0.88); padding: 20px; text-shadow: none;
+  }}
+  .lightbox.open {{ display: flex; }}
+  .lightbox-inner {{
+    max-width: 94vw; max-height: 92vh; background: #f8f8f8; border: 2px solid #bababa;
+    border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 8px; position: relative;
+  }}
+  .lightbox-inner img {{ max-width: 100%; max-height: 76vh; object-fit: contain; background: #ffffff; cursor: zoom-out; }}
+  .lightbox-caption {{ font-size: 13.5px; color: #303030; line-height: 1.45; }}
+  .lightbox-close {{
+    position: absolute; top: -13px; right: -13px; width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid #999; background: #f8f8f8; color: #303030; font-size: 18px; line-height: 1; cursor: pointer;
+  }}
+  @media (max-width: 600px) {{
+    body {{ padding: 24px 14px 40px; font-size: 15px; }}
+    h1 {{ font-size: 24px; }}
+    h2 {{ font-size: 19px; }}
+    p, .alert {{ text-align: left; }}
+  }}
+  @media print {{
+    body {{ background: #ffffff; color: #000000; text-shadow: none; max-width: none; padding: 0; font-size: 9.5pt; }}
+    .print-link, .lightbox {{ display: none !important; }}
+    figure, .alert, .table-wrap, tr {{ break-inside: avoid; }}
+    h2, h3 {{ break-after: avoid; }}
+    a {{ color: #000000; text-decoration: none; }}
+  }}
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>protein-vus-phylo-3d-mapper</h1>
-    <p>Integrating Three-Layer Coordinate Forensics, MAFFT L-INS-i / IQ-TREE2 Phylogenetics, AlphaFold DB v6 pLDDT/PAE Gating, and Experimental wwPDB Holo Complexes for Clinical VUS Interpretation (TP53, PTEN, BRCA1, GRIN2B, MSH2)</p>
-  </header>
 
-  <div class="kpi-grid">
-    <div class="kpi"><div class="lbl">Canonical Missense Mapped</div><div class="val">{summary['total_canonical_missense']:,}</div><div class="sub">AF hg38 Match: {summary['total_af_hg38_concordance_pct']:.2f}%</div></div>
-    <div class="kpi"><div class="lbl">LOGO Benchmark (n)</div><div class="val">{summary['benchmark_n_total']:,}</div><div class="sub">{summary['benchmark_n_plp']:,} P/LP vs {summary['benchmark_n_blb']:,} B/LB</div></div>
-    <div class="kpi"><div class="lbl">White-Box M5 AUROC</div><div class="val">{summary['logo_auroc_M5_Gated_Phylo_Holo3D']:.4f}</div><div class="sub">Strict K=5 Leave-One-Gene-Out</div></div>
-    <div class="kpi"><div class="lbl">AlphaMissense v6 AUROC</div><div class="val">{summary['logo_auroc_M6_AlphaMissense_Ref']:.4f}</div><div class="sub">External deep-learning ref</div></div>
-    <div class="kpi"><div class="lbl">ClinVar VUS Triaged</div><div class="val">{summary['n_vus_total']:,}</div><div class="sub">ρ(M5, AM) = {summary['vus_spearman_m5_vs_alphamissense']:.3f}</div></div>
-    <div class="kpi"><div class="lbl">IDR False Cβ Contacts</div><div class="val">{summary['total_idr_false_contacts_res']:,}</div><div class="sub">Eliminated by pLDDT/PAE gate</div></div>
-  </div>
-
-  <section>
-    <h2>1. Chapter 1 Three-Layer Coordinate Forensics (GRCh38 → MANE Select → UniProt/AFv6)</h2>
-    <p>Every ClinVar SNV mentioning the 5 target genes was independently spliced on the canonical MANE Select strand, verified for ATG start, in-frame terminal stop, and 100.0% amino-acid identity across Ensembl, UniProt, and AlphaFold DB v6, then cross-checked against <code>AF-*-F1-hg38.csv</code>.</p>
-    <div class="table-wrap">{t_ch1}</div>
-  </section>
-
-  <section>
-    <h2>2. Chapter 6 &amp; 7 Phylogenetics: Paralog Contamination (H1) &amp; LBA / Over-Trimming (H2)</h2>
-    <div class="fig-box">
-      <img src="figures/fig1_phylo_lba_paralog_audit.png" alt="Figure 1: Phylogenetic LBA and Paralog Audit">
-      <div class="fig-cap"><strong>Figure 1.</strong> MAFFT L-INS-i and IQ-TREE v2.4.0 phylogenetic audit on the TP53/TP63/TP73 multi-domain family (Panels A–B) and domain-resolved Shannon entropy inflation caused by human out-paralog contamination across all 5 genes (Panels C–D).</div>
-    </div>
-    <div class="table-wrap">{t_par}</div>
-    <div class="table-wrap" style="margin-top:16px">{t_lba}</div>
-  </section>
-
-  <section>
-    <h2>3. Structural Bioinformatics: AlphaFold v6 pLDDT/PAE Gating &amp; wwPDB Holo Complexes (H3)</h2>
-    <div class="fig-box">
-      <img src="figures/fig2_alphafold_pae_vs_wwpdb_traps.png" alt="Figure 2: AlphaFold PAE vs wwPDB Traps">
-      <div class="fig-cap"><strong>Figure 2.</strong> BRCA1 PAE matrix exposing hallucinated IDR contacts (Panel A), GRIN2B transmembrane/pore pLDDT topology and lipid-bilayer burial profile (Panel B), rigid-body Kabsch SVD Cα RMSD across 6 experimental wwPDB complexes (Panel C), and pathogenic enrichment inside ≤6 Å holo functional shells (Panel D).</div>
-    </div>
-    <div class="table-wrap">{t_sup}</div>
-    <div class="table-wrap" style="margin-top:16px">{t_traps}</div>
-  </section>
-
-  <section>
-    <h2>4. Strict Leave-One-Gene-Out (LOGO) Benchmark &amp; Ablation</h2>
-    <div class="fig-box">
-      <img src="figures/fig3_logo_benchmark_and_ablation.png" alt="Figure 3: LOGO Benchmark">
-      <div class="fig-cap"><strong>Figure 3.</strong> Out-of-fold ROC (Panel A), Precision-Recall (Panel B), per-gene AUROC matrix across all 5 protein archetypes (Panel C), and pooled AUROC with 95% bootstrap confidence intervals (Panel D).</div>
-    </div>
-    <div class="table-wrap">{t_bm}</div>
-    <div class="table-wrap" style="margin-top:16px">{t_pw}</div>
-  </section>
-
-  <section>
-    <h2>5. Clinical VUS Triage &amp; Bayesian ACMG / Tavtigian Prioritization (H4)</h2>
-    <div class="note"><strong>Clinical Disclaimer:</strong> Tavtigian point totals reported here intentionally <em>exclude</em> <code>PM2_Supporting (+1)</code> because external gnomAD v4.1 allele-frequency absence verification is required prior to clinical reporting.</div>
-    <div class="fig-box">
-      <img src="figures/fig4_clinical_vus_3d_phylo_triage.png" alt="Figure 4: Clinical VUS Triage">
-      <div class="fig-cap"><strong>Figure 4.</strong> 2D evolutionary–structural prioritization landscape across all {summary['n_vus_total']:,} real ClinVar missense VUS (Panel A) and per-gene tier composition alongside Spearman concordance with AlphaMissense v6 (Panel B).</div>
-    </div>
-    <div class="table-wrap">{t_top}</div>
-  </section>
-
-  <footer>Generated automatically by <code>src/06_build_report.py</code> · Reproducible offline pipeline · Okabe-Ito colorblind-safe figures (300 DPI PNG + SVG)</footer>
+<div class="doc-title-block">
+  <h1>Protein VUS Phylogenetic and 3D Structural Mapper</h1>
+  <p class="doc-author"><b>Mojtaba Rahmati</b> (<a href="mailto:mojtaba.rahmati.2001@gmail.com">mojtaba.rahmati.2001@gmail.com</a>)</p>
+  <p class="doc-affiliation">Genes: <code>TP53</code>, <code>PTEN</code>, <code>BRCA1</code>, <code>GRIN2B</code>, <code>MSH2</code> &middot; <code>MAFFT L-INS-i</code> / <code>IQ-TREE2</code> / <code>AlphaFold v6</code> / <code>wwPDB</code></p>
+  <p class="doc-date">Reproducible VUS Triage Report &middot; <button type="button" class="print-link" onclick="window.print()">Print / Save PDF</button></p>
 </div>
+
+<p>
+<b>Summary.</b> This report maps <b>{summary['total_canonical_missense']:,}</b> canonical ClinVar missense SNVs across <code>TP53</code>, <code>PTEN</code>, <code>BRCA1</code>, <code>GRIN2B</code>, and <code>MSH2</code> with <b>{summary['total_af_hg38_concordance_pct']:.2f}%</b> concordance against <code>AlphaFold hg38</code>. Under strict <code>K=5</code> Leave-One-Gene-Out evaluation (<code>n = {summary['benchmark_n_total']:,}</code>; {summary['benchmark_n_plp']:,} P/LP vs. {summary['benchmark_n_blb']:,} B/LB), the gated phylogenetic and holo-structure model (<code>M5</code>) achieves AUROC <b>{summary['logo_auroc_M5_Gated_Phylo_Holo3D']:.4f}</b>, compared with <b>{summary['logo_auroc_M6_AlphaMissense_Ref']:.4f}</b> for <code>AlphaMissense v6</code>. Across <b>{summary['n_vus_total']:,}</b> real ClinVar missense VUS, <code>M5</code> correlates with <code>AlphaMissense v6</code> at Spearman ρ = <b>{summary['vus_spearman_m5_vs_alphamissense']:.3f}</b>.
+</p>
+
+<div class="table-wrap">
+  <table class="summary-grid" aria-label="Summary metrics">
+    <thead>
+      <tr>
+        <th>Missense Mapped</th>
+        <th>LOGO n</th>
+        <th>M5 AUROC</th>
+        <th>AlphaMissense v6</th>
+        <th>VUS Triaged</th>
+        <th>IDR Traps Cut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="val">{summary['total_canonical_missense']:,}</td>
+        <td class="val">{summary['benchmark_n_total']:,}</td>
+        <td class="val">{summary['logo_auroc_M5_Gated_Phylo_Holo3D']:.4f}</td>
+        <td class="val">{summary['logo_auroc_M6_AlphaMissense_Ref']:.4f}</td>
+        <td class="val">{summary['n_vus_total']:,}</td>
+        <td class="val">{summary['total_idr_false_contacts_res']:,}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="toc">
+  <h2 id="table_of_contents">Table of contents</h2>
+  <div class="toc-links">
+    <a href="#sec-1">1. Three-layer coordinate forensics</a><br>
+    <a href="#sec-2">2. Phylogenetics: paralog contamination and LBA</a><br>
+    <a href="#sec-3">3. AlphaFold v6 gating and wwPDB holo complexes</a><br>
+    <a href="#sec-4">4. Strict Leave-One-Gene-Out benchmark</a><br>
+    <a href="#sec-5">5. Clinical VUS triage (Bayesian Tavtigian ACMG)</a><br>
+  </div>
+</div>
+
+<h2 id="sec-1">1. Three-layer coordinate forensics</h2>
+<p>Each ClinVar SNV mentioning the 5 target genes was spliced on the canonical <code>MANE Select</code> strand, checked for an ATG start codon, in-frame terminal stop, and 100.0% amino-acid identity across Ensembl, UniProt, and AlphaFold DB v6, then verified against <code>AF-*-F1-hg38.csv</code>.</p>
+{t_ch1}
+
+<h2 id="sec-2">2. Phylogenetics: paralog contamination (H1) and LBA / over-trimming (H2)</h2>
+<figure>
+  <img src="figures/fig1_phylo_lba_paralog_audit.png" alt="Figure 1: Phylogenetic LBA and Paralog Audit">
+  <figcaption><b>Figure 1.</b> MAFFT L-INS-i and IQ-TREE v2.4.0 audit on the <code>TP53/TP63/TP73</code> family (Panels A-B) and site Shannon entropy shifts after adding human out-paralogs across all 5 genes (Panels C-D). <a href="figures/fig1_phylo_lba_paralog_audit.svg" target="_blank">[Vector SVG]</a></figcaption>
+</figure>
+{t_par}
+{t_lba}
+
+<h2 id="sec-3">3. AlphaFold v6 gating and wwPDB holo complexes (H3)</h2>
+<figure>
+  <img src="figures/fig2_alphafold_pae_vs_wwpdb_traps.png" alt="Figure 2: AlphaFold PAE vs wwPDB Traps">
+  <figcaption><b>Figure 2.</b> BRCA1 PAE matrix showing false IDR contacts (Panel A), GRIN2B transmembrane/pore pLDDT topology and burial profile (Panel B), rigid-body Kabsch SVD Cα RMSD across 6 experimental wwPDB complexes (Panel C), and pathogenic enrichment inside ≤6 Å holo functional shells (Panel D). <a href="figures/fig2_alphafold_pae_vs_wwpdb_traps.svg" target="_blank">[Vector SVG]</a></figcaption>
+</figure>
+{t_sup}
+{t_traps}
+
+<h2 id="sec-4">4. Strict Leave-One-Gene-Out benchmark</h2>
+<figure>
+  <img src="figures/fig3_logo_benchmark_and_ablation.png" alt="Figure 3: LOGO Benchmark">
+  <figcaption><b>Figure 3.</b> Out-of-fold ROC (Panel A), Precision-Recall (Panel B), per-gene AUROC across all 5 archetypes (Panel C), and pooled AUROC with 95% bootstrap confidence intervals (Panel D). <a href="figures/fig3_logo_benchmark_and_ablation.svg" target="_blank">[Vector SVG]</a></figcaption>
+</figure>
+{t_bm}
+{t_pw}
+
+<h2 id="sec-5">5. Clinical VUS triage (Bayesian Tavtigian ACMG, H4)</h2>
+<div class="alert">
+  <b>Clinical disclaimer.</b> Tavtigian point totals here intentionally exclude <code>PM2_Supporting (+1)</code> because external <code>gnomAD v4.1</code> allele-frequency absence must be verified before clinical reporting.
+</div>
+<figure>
+  <img src="figures/fig4_clinical_vus_3d_phylo_triage.png" alt="Figure 4: Clinical VUS Triage">
+  <figcaption><b>Figure 4.</b> 2D evolutionary and structural prioritization landscape across {summary['n_vus_total']:,} real ClinVar missense VUS (Panel A), alongside per-gene tier composition and Spearman concordance with AlphaMissense v6 (Panel B). <a href="figures/fig4_clinical_vus_3d_phylo_triage.svg" target="_blank">[Vector SVG]</a></figcaption>
+</figure>
+{t_top}
+
+<footer>
+  Generated by <code>src/06_build_report.py</code> &middot; Offline reproducible pipeline &middot; 300 DPI PNG + vector SVG<br>
+  <a href="https://github.com/Mojtaba20011/protein-vus-phylo-3d-mapper">Source repository</a>
+</footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+<script>
+  (function () {{
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCap = document.getElementById("lightbox-caption");
+    const closeBtn = document.getElementById("lightbox-close");
+    function close() {{ lb.classList.remove("open"); lbImg.src = ""; }}
+    document.querySelectorAll("figure img").forEach((img) => {{
+      img.addEventListener("click", () => {{
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        const fig = img.closest("figure");
+        const cap = fig ? fig.querySelector("figcaption") : null;
+        lbCap.innerHTML = cap ? cap.innerHTML : "";
+        lb.classList.add("open");
+      }});
+    }});
+    lb.addEventListener("click", (e) => {{ if (e.target === lb || e.target === lbImg) close(); }});
+    closeBtn.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {{ if (e.key === "Escape") close(); }});
+  }})();
+</script>
 </body>
 </html>
 """
