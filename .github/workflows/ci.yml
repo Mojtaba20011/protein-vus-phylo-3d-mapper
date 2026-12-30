@@ -1,0 +1,62 @@
+name: CI - Syntax and Artifact Integrity
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile-check pipeline scripts
+        run: |
+          python -m py_compile \
+            src/01_fetch_and_verify.py \
+            src/02_msa_phylo_conservation.py \
+            src/03_structural_3d_mapping.py \
+            src/04_vus_benchmark_triage.py \
+            src/05_generate_figures.py \
+            src/06_build_report.py \
+            src/07_scientific_audit.py
+
+      - name: Verify required tables, figures, audit, and report artifacts
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import sys
+
+          required = [
+              "results/report.html",
+              "results/audits/03_reviewer2_critic/reviewer2_critic_report.md",
+              "results/tables/ch1_coordinate_forensics_summary.csv",
+              "results/tables/clinvar_vus_prioritized_full.csv",
+              "results/tables/logo_model_benchmark.csv",
+              "results/tables/per_gene_logo_performance.csv",
+              "results/tables/pipeline_summary_metrics.json",
+              "results/tables/top_actionable_vus_candidates.csv",
+              "results/figures/fig1_phylo_lba_paralog_audit.png",
+              "results/figures/fig1_phylo_lba_paralog_audit.svg",
+              "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png",
+              "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.svg",
+              "results/figures/fig3_logo_benchmark_and_ablation.png",
+              "results/figures/fig3_logo_benchmark_and_ablation.svg",
+              "results/figures/fig4_clinical_vus_3d_phylo_triage.png",
+              "results/figures/fig4_clinical_vus_3d_phylo_triage.svg",
+          ]
+          missing = [p for p in required if not Path(p).is_file() or Path(p).stat().st_size == 0]
+          if missing:
+              print("Missing or empty required artifacts:", missing)
+              sys.exit(1)
+
+          print(f"All {len(required)} required artifacts verified.")
+          EOF
