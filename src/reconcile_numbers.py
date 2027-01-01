@@ -71,8 +71,15 @@ TRACKED_FILES = [
 ]
 
 
+TEXT_EXTS = {".json", ".md", ".csv", ".tsv", ".txt", ".html", ".svg", ".cxc", ".yml", ".yaml", ".toml", ".py", ".sh"}
+
+
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
+    if path.suffix.lower() in TEXT_EXTS or path.name == "Dockerfile":
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        h.update(data)
+        return h.hexdigest()
     with path.open("rb") as fh:
         while chunk := fh.read(1024 * 1024):
             h.update(chunk)
