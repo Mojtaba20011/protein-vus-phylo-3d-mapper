@@ -1,0 +1,52 @@
+# Auto-generated ChimeraX visualization script (protein-vus-phylo-3d-mapper v2.0)
+# Research Use Only — colors prioritized variants by Research Priority Tier.
+
+# --- BRCA1 (1JM7) ---
+open 1JM7
+color all #E2E8F0
+color :61 #D55E00
+show :61 atoms
+label :61@CA text "BRCA1 C61F" height 1.2
+color :1699 #E69F00
+show :1699 atoms
+label :1699@CA text "BRCA1 R1699P" height 1.2
+
+# --- GRIN2B (7EU8) ---
+open 7EU8
+color all #E2E8F0
+color :628 #D55E00
+show :628 atoms
+label :628@CA text "GRIN2B S628F" height 1.2
+
+# --- MSH2 (2O8B) ---
+open 2O8B
+color all #E2E8F0
+color :669 #D55E00
+show :669 atoms
+label :669@CA text "MSH2 G669R" height 1.2
+color :673 #D55E00
+show :673 atoms
+label :673@CA text "MSH2 G673V" height 1.2
+
+# --- PTEN (1D5R) ---
+open 1D5R
+color all #E2E8F0
+color :124 #D55E00
+show :124 atoms
+label :124@CA text "PTEN C124S" height 1.2
+color :124 #D55E00
+show :124 atoms
+label :124@CA text "PTEN C124S" height 1.2
+color :127 #D55E00
+show :127 atoms
+label :127@CA text "PTEN G127V" height 1.2
+
+# --- TP53 (1TUP) ---
+open 1TUP
+color all #E2E8F0
+color :175 #D55E00
+show :175 atoms
+label :175@CA text "TP53 R175C" height 1.2
+color :248 #D55E00
+show :248 atoms
+label :248@CA text "TP53 R248W" height 1.2

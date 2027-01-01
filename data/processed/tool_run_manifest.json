@@ -1,0 +1,453 @@
+{
+  "schema_version": "2.0",
+  "runs": {
+    "mafft::msa_clean_TP53.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "orthologs_TP53.fasta",
+      "input_sha256": "9f7805afca5b42bf44284ce46c8d101aa36c53c22e4a6eeb7e7d83b35aac61c5",
+      "output_file": "msa_clean_TP53.fasta",
+      "output_sha256": "0f9df067535ce55d03ef28eea566fec713b825ea68cded4f962190ec27382236",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "2b42db941bad18a75ecb2df4c2f5b649b8a66b6248c244408212667b67e2ebf2"
+    },
+    "mafft::msa_paralog_TP53.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "with_paralogs_TP53.fasta",
+      "input_sha256": "fabffb1f25c6e729ac0615abef41773799aee29b6c8c845ce63b72019f8a5de3",
+      "output_file": "msa_paralog_TP53.fasta",
+      "output_sha256": "f5f79531e26d12930502f9320b92ae562e7980c77a1307604d674e8e39e3c8b0",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "a52be3d352d4804978d13326c14e90e2a9e05f995d35da49cb54b5b6e9b583e3"
+    },
+    "iqtree::iqtree_rate_TP53": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_clean_TP53.fasta",
+      "input_sha256": "0f9df067535ce55d03ef28eea566fec713b825ea68cded4f962190ec27382236",
+      "output_file": "iqtree_rate_TP53.rate",
+      "output_sha256": "6fc3f7b6d942043724def46112db1c0de3e135d03397063e2d739b3060528dce",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "--mrate",
+        "G,I+G,R",
+        "--rate"
+      ],
+      "cache_key": "92853f584ad31bf7b231e4e702303b1a33360635e5096fa13d1aea4532d50e43"
+    },
+    "mafft::msa_clean_PTEN.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "orthologs_PTEN.fasta",
+      "input_sha256": "fb431f3e231bd66f7b45fba2d1e6653b2f1c829c2f820b6d90f71d220bb3c650",
+      "output_file": "msa_clean_PTEN.fasta",
+      "output_sha256": "0296142acb4a519aac64411d9427a88e9a9fa3c8282912bae09fa39f3ca8663d",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "5275f947e581d56cab9f97cd4888243ec334a38929d74c870dc10d269de08618"
+    },
+    "mafft::msa_paralog_PTEN.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "with_paralogs_PTEN.fasta",
+      "input_sha256": "fb331a410535599528bbf9cad2ca639e24b837f07ae59ad3f3db910351b6d17a",
+      "output_file": "msa_paralog_PTEN.fasta",
+      "output_sha256": "2e91425ac67802218f8ab91ceeec8bbc58588f1984c33a77692ead58f177e997",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "3567d445b535203f031b90df5d556011bc0776406715d4ad8f0fb79a611a7ada"
+    },
+    "iqtree::iqtree_rate_PTEN": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_clean_PTEN.fasta",
+      "input_sha256": "0296142acb4a519aac64411d9427a88e9a9fa3c8282912bae09fa39f3ca8663d",
+      "output_file": "iqtree_rate_PTEN.rate",
+      "output_sha256": "a3d0c425d63239d07d99a7a1d38ad5ef128ba9b55f01ada0fe0c28f2dd9e0847",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "--mrate",
+        "G,I+G,R",
+        "--rate"
+      ],
+      "cache_key": "15eb9940c6d49618586e92e66e51950b0cc8d46145adf0ec55307fe9b9af5bfb"
+    },
+    "mafft::msa_clean_BRCA1.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "orthologs_BRCA1.fasta",
+      "input_sha256": "d4bfbdb676dd0a4baa77329a0eaef2fcb06aa592db85f6c31193461fe3cbbda8",
+      "output_file": "msa_clean_BRCA1.fasta",
+      "output_sha256": "31044fe5c6ca32ca27a9310d096b2b1983dedb8786a672a546740bc55e8bcc76",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "80286567a3158998620934a9ca466056e00e9789108dea25a6ae4755d56ed0a4"
+    },
+    "mafft::msa_paralog_BRCA1.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "with_paralogs_BRCA1.fasta",
+      "input_sha256": "41d593cdf2580413f9d3e7b0f26b26bbb3aeac4b3c51c20db5ae3519f587e7c6",
+      "output_file": "msa_paralog_BRCA1.fasta",
+      "output_sha256": "b57fb2204e628a3c999c0ff0daa3aea9c17959cd3883f38ae0d229c9287c3105",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "ce875422ca0c64b1c37961194353691e6d6945bffa55598a60cc3cad3cb645f5"
+    },
+    "iqtree::iqtree_rate_BRCA1": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_clean_BRCA1.fasta",
+      "input_sha256": "31044fe5c6ca32ca27a9310d096b2b1983dedb8786a672a546740bc55e8bcc76",
+      "output_file": "iqtree_rate_BRCA1.rate",
+      "output_sha256": "bb7d20042de8c768d374800b8be0a4c82676fae5dd2ecc3f6b13154fedc24c38",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "--mrate",
+        "G,I+G,R",
+        "--rate"
+      ],
+      "cache_key": "a1b706c7e6422fa066050a37b0109492aa6ebb2cb5b9b71185035e4b3a9ca4b6"
+    },
+    "mafft::msa_clean_GRIN2B.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "orthologs_GRIN2B.fasta",
+      "input_sha256": "3da70f2e70ab49ba79c337efcadc9d43b7f1f1d97357bbc4b13e4142c731ce29",
+      "output_file": "msa_clean_GRIN2B.fasta",
+      "output_sha256": "01f4b5c9307970e7558cec11637061b236534ca38bf3f548bea50a6cb2a83055",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "8dc04ad7aea0b996d21e72f3028511f3a2b8bf5a86a658e95df916cb8f834d22"
+    },
+    "mafft::msa_paralog_GRIN2B.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "with_paralogs_GRIN2B.fasta",
+      "input_sha256": "cdad8d74311f6913a66a8f5e719d1c79a83b12e1020774fd272a19983725729b",
+      "output_file": "msa_paralog_GRIN2B.fasta",
+      "output_sha256": "0f924d582500d80a20c7b961bfdb3ef097dbbfbb2d2748539748067ac9fdf548",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "60ea0534e34293fadfdc831441ffe9ff10a47fbfb39aa83df86847a2d1cebfac"
+    },
+    "iqtree::iqtree_rate_GRIN2B": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_clean_GRIN2B.fasta",
+      "input_sha256": "01f4b5c9307970e7558cec11637061b236534ca38bf3f548bea50a6cb2a83055",
+      "output_file": "iqtree_rate_GRIN2B.rate",
+      "output_sha256": "d5fe20740a5a34b1d2dbada16285fb0dccb056cfeac2835bcf3329721a877282",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "--mrate",
+        "G,I+G,R",
+        "--rate"
+      ],
+      "cache_key": "3dc46a2e97ef2eec1d0dfa0c1e3c059dc3d667034431396432509d5d6054d461"
+    },
+    "mafft::msa_clean_MSH2.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "orthologs_MSH2.fasta",
+      "input_sha256": "0082d2ca039ecb69ead85460768c064ac0f0d57de03ad9f7850663626c754dd4",
+      "output_file": "msa_clean_MSH2.fasta",
+      "output_sha256": "f90e9bf303250a9915890885a04efea5e99a94fc3be873128976c4f142816a28",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "d72a44581b6d37c6faf9c80d9591a2d97231484efa09755de6c6f7f28574a917"
+    },
+    "mafft::msa_paralog_MSH2.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "with_paralogs_MSH2.fasta",
+      "input_sha256": "0a7171a8ff63837b05c82f0a881e12a42ea1c062bb332a73fc573ff3e1c3ac0e",
+      "output_file": "msa_paralog_MSH2.fasta",
+      "output_sha256": "e44bbebb2eda536eb694de32771eab4f421713b24382365af1bf6a6a86ad8703",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "f15ee2705f2e6b035b68e9f6cbd5b0667730e1c2eed69fcb8a6069c5f1bf7686"
+    },
+    "iqtree::iqtree_rate_MSH2": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_clean_MSH2.fasta",
+      "input_sha256": "f90e9bf303250a9915890885a04efea5e99a94fc3be873128976c4f142816a28",
+      "output_file": "iqtree_rate_MSH2.rate",
+      "output_sha256": "119b87f872ca48c9f1d7f1492f214195cdae8a6db653a8e7d8965fb02332742f",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "--mrate",
+        "G,I+G,R",
+        "--rate"
+      ],
+      "cache_key": "49166c39bde64d6af6e652b496d51ee2db4ce46c8be3aeb53eb34d616bc26d22"
+    },
+    "mafft::msa_clean_VHL.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "orthologs_VHL.fasta",
+      "input_sha256": "0a5e25a6dd5f21dfe96a87938578b969df6570e5de52bec88616e50e6b594ba7",
+      "output_file": "msa_clean_VHL.fasta",
+      "output_sha256": "016ecb80f5701e1604d4f402343f47492701ea4cb62cff21e21aa2e1d3131cdc",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "1a81bfe6d8aa18a3bb587128c42ee720ee9b2713bee636bb2abdc73077704f5f"
+    },
+    "iqtree::iqtree_rate_VHL": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_clean_VHL.fasta",
+      "input_sha256": "016ecb80f5701e1604d4f402343f47492701ea4cb62cff21e21aa2e1d3131cdc",
+      "output_file": "iqtree_rate_VHL.rate",
+      "output_sha256": "6b67afc11ff693d3de546125b01f808fbb5cda73d42abb118cc63bda2426257b",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "--mrate",
+        "G,I+G,R",
+        "--rate"
+      ],
+      "cache_key": "824daa70a4b9432c722f4546de1db58ce250e4770a85973904b1ade351ddafa3"
+    },
+    "mafft::msa_clean_MLH1.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "orthologs_MLH1.fasta",
+      "input_sha256": "49dd61719ae7fe21a36d6afe3e7238ebfd4516898e664f030b3178db064fe4f9",
+      "output_file": "msa_clean_MLH1.fasta",
+      "output_sha256": "e4c9dca6f59f82b8c3b959a1483f4b989d0165a497645c69bfb6071a3121c142",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "49b351b85b25d657b96bfdd78a7dfbca066c1992b78af859639fca0aabc50f33"
+    },
+    "iqtree::iqtree_rate_MLH1": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_clean_MLH1.fasta",
+      "input_sha256": "e4c9dca6f59f82b8c3b959a1483f4b989d0165a497645c69bfb6071a3121c142",
+      "output_file": "iqtree_rate_MLH1.rate",
+      "output_sha256": "74e1f8305413195789c79b65ae6afbd804210092508b8df86347ffa23e29828a",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "--mrate",
+        "G,I+G,R",
+        "--rate"
+      ],
+      "cache_key": "1ec116bb37065faa20adad75af20e50899710cbf32a49ef6b5643ac1b1868d5d"
+    },
+    "mafft::msa_tp53_family_full.fasta": {
+      "tool": "MAFFT",
+      "tool_version": "Active code page: 65001",
+      "method_used": "L-INS-i",
+      "input_file": "tp53_family_phylo_panel.fasta",
+      "input_sha256": "a7b231d5cd2bda66bf97e92a958b8b652ec29bf70a84d735c8612386bdab6b05",
+      "output_file": "msa_tp53_family_full.fasta",
+      "output_sha256": "da4164100abd45d3b4c4b292dd6e55f8fa37a025bd1f5b97b52a33241a8f1824",
+      "args": [
+        "--localpair",
+        "--maxiterate",
+        "1000",
+        "--quiet"
+      ],
+      "cache_key": "f95b18cea4bbf31d502510c3435f6ff64e4d5091fe648d24f68d37cd763ed532"
+    },
+    "iqtree::iqtree_tp53_family_ref": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_tp53_family_prox_smartgap.fasta",
+      "input_sha256": "50d543f28a4cb2bd50d6c49e8219ffd32f7d27ad5e78ee6cc70cfecb0c10b82f",
+      "output_file": "iqtree_tp53_family_ref.treefile",
+      "output_sha256": "a1fccc94073a31564044b2d8144e408b99a62a22fb7997c8ae202e9be04f65dc",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "-B",
+        "1000",
+        "-alrt",
+        "1000",
+        "-bnni"
+      ],
+      "cache_key": "dd357e82a5252b2f51192aa7722fc601137efe69d509952fa3f55207892baeef"
+    },
+    "iqtree::iqtree_tp53_family_dist_poisson": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_tp53_family_dist_smartgap.fasta",
+      "input_sha256": "f216f00d04664a184d46ddf37893c93973a9329d8d0c47cfb6f9182e2a796296",
+      "output_file": "iqtree_tp53_family_dist_poisson.treefile",
+      "output_sha256": "44513cc3c88f708e3b94eaf76aa4b87ab84debc891598541490045729857ad96",
+      "args": [
+        "-m",
+        "Poisson",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "-B",
+        "1000",
+        "-alrt",
+        "1000",
+        "-bnni"
+      ],
+      "cache_key": "dcf95c88f4e1e43b6faa85cd4889d502468d371fe870dfc27b5927e4a41f5b1f"
+    },
+    "iqtree::iqtree_tp53_family_dist_mfp": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_tp53_family_dist_smartgap.fasta",
+      "input_sha256": "f216f00d04664a184d46ddf37893c93973a9329d8d0c47cfb6f9182e2a796296",
+      "output_file": "iqtree_tp53_family_dist_mfp.treefile",
+      "output_sha256": "51cdba9d92edd1633f23bb0d0c9613d7ac0c9ef1475efab4439433163bdb3cb6",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "-B",
+        "1000",
+        "-alrt",
+        "1000",
+        "-bnni"
+      ],
+      "cache_key": "69b8b866d9bf9b43aab37ac35040e11931f2cf50f8961e4150dad37b4f076e79"
+    },
+    "iqtree::iqtree_tp53_family_overtrim": {
+      "tool": "IQ-TREE2",
+      "tool_version": "IQ-TREE multicore version 2.4.0 for Windows 64-bit built Feb  7 2025",
+      "input_file": "msa_tp53_family_prox_overtrimmed.fasta",
+      "input_sha256": "2fbb2259c16e942d4576dea14504f5cb042608f3f25fd5b004bcd6399f47d803",
+      "output_file": "iqtree_tp53_family_overtrim.treefile",
+      "output_sha256": "235acc3a5da7cac3c6e4faa04c820e493e113ced62c3f1a2dd5c84fa3bbbae30",
+      "args": [
+        "-m",
+        "MFP",
+        "-T",
+        "AUTO",
+        "-seed",
+        "42",
+        "-redo",
+        "-B",
+        "1000",
+        "-alrt",
+        "1000",
+        "-bnni"
+      ],
+      "cache_key": "52fe80d88e817f1c3e00c7f48a07dcaeea7dc26ef92480488479ef73e88b16aa"
+    }
+  },
+  "updated_utc": "2027-01-01T19:14:40.816475+00:00"
+}

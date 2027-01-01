@@ -1,30 +1,26 @@
 #!/usr/bin/env python3
 """
 Stage 05: Generate 4 Publication-Grade Q1 Figures (300 DPI PNG + Vector SVG).
-Uses the colorblind-safe Okabe-Ito palette and clean typographic hierarchy.
-
-Figures:
-  1. fig1_phylo_lba_paralog_audit.{png,svg}
-  2. fig2_alphafold_pae_vs_wwpdb_traps.{png,svg}
-  3. fig3_logo_benchmark_and_ablation.{png,svg}
-  4. fig4_clinical_vus_3d_phylo_triage.{png,svg}
+Uses the colorblind-safe Okabe-Ito palette and reads ALL model predictions directly
+from Stage 04 CSV outputs (zero duplicate model training inside plotting code).
 """
 
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict
 
 import matplotlib
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from adjustText import adjust_text
-from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score, roc_curve
+from sklearn.calibration import calibration_curve
+from sklearn.metrics import roc_auc_score, roc_curve
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = REPO_ROOT / "data" / "raw"
@@ -32,8 +28,7 @@ PROC_DIR = REPO_ROOT / "data" / "processed"
 TABLES_DIR = REPO_ROOT / "results" / "tables"
 FIG_DIR = REPO_ROOT / "results" / "figures"
 
-# Colorblind-safe Okabe-Ito Palette
-OI = {
+OI: Dict[str, str] = {
     "blue": "#0072B2",
     "vermilion": "#D55E00",
     "green": "#009E73",
@@ -104,10 +99,10 @@ def make_fig1() -> None:
     # Panel A: Dual node-support & PI-site retention across IQ-TREE2 designs
     ax = axes[0, 0]
     short_names = [
-        "Ref\n(Proximal\nSmartGap)",
-        "LBA\n(Distant\nPoisson)",
-        "Distant\nOutgroup\n(MFP)",
-        "Over-Trim\n(>=95% Occ\nMFP)",
+        f"Ref\n(Proximal\nSmartGap, n={int(lba['n_tips'].iloc[0])})",
+        f"LBA\n(Distant\nPoisson, n={int(lba['n_tips'].iloc[1])})",
+        f"Distant\nOutgroup\n(MFP, n={int(lba['n_tips'].iloc[2])})",
+        f"Over-Trim\n(>=95% Occ\nn={int(lba['n_tips'].iloc[3])})",
     ]
     x = np.arange(len(lba))
     w = 0.27
@@ -119,17 +114,17 @@ def make_fig1() -> None:
             h = bar.get_height()
             ax.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.0f}", ha="center", va="bottom", fontsize=7.0, color=OI["black"])
     ax.set_xticks(x)
-    ax.set_xticklabels(short_names, fontsize=8.0)
+    ax.set_xticklabels(short_names, fontsize=7.6)
     ax.set_ylim(0, 116)
     ax.set_ylabel("Percentage (%)")
     ax.set_title("A. TP53/TP63/TP73 Trimming & Outgroup Support Metrics", loc="left")
     ax.axhline(95, color=OI["blue"], ls="--", lw=0.8, alpha=0.6)
     ax.axhline(80, color=OI["vermilion"], ls=":", lw=0.9, alpha=0.7)
-    ax.legend(loc="lower left", ncol=3, fontsize=7.3)
+    ax.legend(loc="lower left", ncol=3, fontsize=7.2)
     ax.grid(axis="y", alpha=0.6)
     clean_spines(ax)
 
-    # Panel B: Branch-length saturation (Outgroup terminal BL vs median ingroup tip BL)
+    # Panel B: Branch-length saturation
     ax = axes[0, 1]
     ing_bl = lba["median_ingroup_tip_bl"].values
     ch_bl = lba["chordate_outgroup_bl"].values
@@ -141,7 +136,7 @@ def make_fig1() -> None:
     for i, val in enumerate(dr_bl):
         if not np.isnan(val):
             ax.scatter([val], [y_pos[i] + 0.18], color=OI["vermilion"], s=85, zorder=5, marker="D", label="Drosophila p53 Outgroup BL" if i == 1 else "")
-            ax.text(val, y_pos[i] - 0.05, f"Dros={val:.2f}", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=OI["vermilion"])
+            ax.text(val, y_pos[i] - 0.06, f"Dros={val:.2f}", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=OI["vermilion"])
     for i, val in enumerate(ch_plot):
         if val > 0:
             ax.text(val + 0.06, y_pos[i] + 0.18, f"{val:.2f}", va="center", fontsize=7.3, color=OI["black"])
@@ -175,14 +170,14 @@ def make_fig1() -> None:
         )
     ax.set_yticks(y_g)
     ax.set_yticklabels([f"{r['gene']} (+{r['n_human_paralogs_added']} {'paralog' if int(r['n_human_paralogs_added']) == 1 else 'paralogs'})" for _, r in order.iterrows()], fontsize=8.5)
-    ax.set_xlim(min(-0.02, float(order["mean_delta_entropy"].min()) - 0.03), float(order["mean_delta_entropy"].max()) + 0.19)
+    ax.set_xlim(min(-0.02, float(order["mean_delta_entropy"].min()) - 0.03), float(order["mean_delta_entropy"].max()) + 0.21)
     ax.axvline(0, color=OI["slate"], lw=0.9)
     ax.set_xlabel("Mean Entropy Shift ΔH = H(Paralog-Mixed) − H(Ortholog-Clean) [bits]")
     ax.set_title("C. Paralog Contamination Inflates Site Shannon Entropy (H1)", loc="left")
     ax.grid(axis="x", alpha=0.6)
     clean_spines(ax)
 
-    # Panel D: TP53 residue-wise entropy profile comparing Ortholog-Clean vs Paralog-Mixed
+    # Panel D: TP53 residue-wise entropy profile
     ax = axes[1, 1]
     tp = phylo[phylo["gene"] == "TP53"].sort_values("aa_pos")
     win = 7
@@ -207,24 +202,28 @@ def make_fig1() -> None:
 
 
 def make_fig2() -> None:
-    """Figure 2: AlphaFold v6 pLDDT/PAE IDR Trap, GRIN2B TM Paradox & Kabsch wwPDB Superposition."""
+    """Figure 2: AlphaFold pLDDT/PAE IDR Trap, GRIN2B TM Paradox, Kabsch RMSD & CMH-Stratified Holo Enrichment."""
+    panel = pd.read_csv(PROC_DIR / "gene_panel_manifest.csv")
+    brca_ver = int(panel.loc[panel["gene"] == "BRCA1", "alphafold_version"].iloc[0])
     s3d = pd.read_csv(PROC_DIR / "per_residue_3d_features.csv")
     sup = pd.read_csv(TABLES_DIR / "structural_superposition_summary.csv")
     traps = pd.read_csv(TABLES_DIR / "structural_traps_audit.csv")
     clin = pd.read_csv(PROC_DIR / "clinvar_5gene_annotated.csv")
+    holo_strat = pd.read_csv(TABLES_DIR / "holo_enrichment_stratified.csv")
+    cmh_row = holo_strat[holo_strat["analysis"] == "cmh_stratified_by_gene"].iloc[0]
 
     fig, axes = plt.subplots(2, 2, figsize=(14.0, 8.8))
     fig.suptitle(
-        "AlphaFold DB v6 pLDDT/PAE Quality Gating vs. Experimental wwPDB Holo-Complex Mapping (H3)",
+        f"AlphaFold DB v{brca_ver} pLDDT/PAE Quality Gating vs. Experimental wwPDB Holo-Complex Mapping (H3)",
         fontsize=12.5,
         fontweight="bold",
         y=0.985,
         color=OI["black"],
     )
 
-    # Panel A: BRCA1 PAE matrix (downsampled 6x6 for crisp rendering)
+    # Panel A: BRCA1 PAE matrix (dynamic AF version; RING label shifted right away from y-axis)
     ax = axes[0, 0]
-    pae_path = RAW_DIR / "AF-P38398-F1-predicted_aligned_error_v6.json"
+    pae_path = RAW_DIR / f"AF-P38398-F1-predicted_aligned_error_v{brca_ver}.json"
     pae_raw = json.loads(pae_path.read_text(encoding="utf-8"))
     if isinstance(pae_raw, list):
         pae_raw = pae_raw[0]
@@ -234,37 +233,41 @@ def make_fig2() -> None:
     im = ax.imshow(mat_ds, cmap="viridis_r", vmin=0, vmax=30, origin="upper", extent=[1, len(mat), len(mat), 1])
     cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
     cbar.set_label("PAE (Å; lower = confident)", fontsize=8.0)
-    # Mark RING and BRCT structured domains
-    for start, end, lbl in [(1, 109, "RING"), (1646, 1859, "BRCT")]:
-        rect = mpatches.Rectangle((start, start), end - start, end - start, fill=False, edgecolor=OI["vermilion"], lw=1.6)
-        ax.add_patch(rect)
-        ax.text(start + (end - start) / 2, start - 35 if start > 500 else end + 120, lbl, ha="center", color=OI["vermilion"], fontsize=8.0, fontweight="bold")
+
+    rect_ring = mpatches.Rectangle((1, 1), 108, 108, fill=False, edgecolor=OI["vermilion"], lw=1.6)
+    ax.add_patch(rect_ring)
+    ax.text(145, 70, "RING\n(1–109)", ha="left", va="center", color=OI["vermilion"], fontsize=8.0, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.18", facecolor="white", alpha=0.85, edgecolor="none"))
+
+    rect_brct = mpatches.Rectangle((1646, 1646), 213, 213, fill=False, edgecolor=OI["vermilion"], lw=1.6)
+    ax.add_patch(rect_brct)
+    ax.text(1752, 1595, "BRCT", ha="center", va="bottom", color=OI["vermilion"], fontsize=8.0, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.15", facecolor="white", alpha=0.85, edgecolor="none"))
+
     brca_trap = traps[traps["gene"] == "BRCA1"].iloc[0]
     ax.text(
         930, 930,
         f"Central IDR\n({brca_trap['pct_idr_res']:.0f}% pLDDT<50)\n{int(brca_trap['idr_res_with_naive_contacts_ge4'])} res w/ false\nCβ contacts ≥4",
         ha="center", va="center", color="white", fontsize=8.0, fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor=OI["black"], alpha=0.65, edgecolor="none"),
+        bbox=dict(boxstyle="round,pad=0.35", facecolor=OI["black"], alpha=0.68, edgecolor="none"),
     )
     ax.set_xlabel("BRCA1 Scored Residue (1–1,863)")
     ax.set_ylabel("BRCA1 Aligned Residue")
-    ax.set_title("A. BRCA1 AlphaFold v6 PAE Matrix & IDR Trap", loc="left")
+    ax.set_title(f"A. BRCA1 AlphaFold v{brca_ver} PAE Matrix & IDR Trap", loc="left")
 
-    # Panel B: GRIN2B Transmembrane/Pore pLDDT profile + Lipid-Bilayer Burial Paradox inset bar
+    # Panel B: GRIN2B Transmembrane/Pore pLDDT profile
     ax = axes[0, 1]
     g2 = s3d[s3d["gene"] == "GRIN2B"].sort_values("aa_pos")
-    tm_mask = g2["is_tm_or_pore"].values
-    # Shade TM segments
     in_seg = False
     seg_s = 0
-    for idx, row in g2.iterrows():
+    for _, row in g2.iterrows():
         if row["is_tm_or_pore"] and not in_seg:
             seg_s = int(row["aa_pos"])
             in_seg = True
         elif not row["is_tm_or_pore"] and in_seg:
             ax.axvspan(seg_s, int(row["aa_pos"]), color=OI["orange"], alpha=0.28, label="TM / Pore" if seg_s < 600 else "")
             in_seg = False
-    ax.plot(g2["aa_pos"], g2["plddt"], color=OI["blue"], lw=1.15, label="AlphaFold v6 pLDDT")
+    ax.plot(g2["aa_pos"], g2["plddt"], color=OI["blue"], lw=1.15, label=f"AlphaFold v{brca_ver} pLDDT")
     ax.axhline(70, color=OI["green"], ls="--", lw=0.9, label="Confidence Gate (pLDDT=70)")
     ax.axhline(50, color=OI["vermilion"], ls=":", lw=0.9, label="IDR Threshold (pLDDT=50)")
 
@@ -286,7 +289,7 @@ def make_fig2() -> None:
     ax.grid(alpha=0.5)
     clean_spines(ax)
 
-    # Panel C: Kabsch 3D Superposition RMSD across all 6 wwPDB complexes
+    # Panel C: Kabsch 3D Superposition RMSD across all 6 primary wwPDB complexes
     ax = axes[1, 0]
     sup_ord = sup.sort_values("kabsch_rmsd_A", ascending=True)
     y_s = np.arange(len(sup_ord))
@@ -296,29 +299,38 @@ def make_fig2() -> None:
         ax.text(r["kabsch_rmsd_A"] + 0.05, i, f"{r['kabsch_rmsd_A']:.2f} Å  (n={int(r['n_aligned_ca'])} Cα)", va="center", fontsize=7.8, color=OI["black"])
     ax.set_yticks(y_s)
     ax.set_yticklabels([f"{r['gene']} · {r['pdb_id']} ({r['best_chain']})" for _, r in sup_ord.iterrows()], fontsize=8.4)
-    ax.set_xlim(0, float(sup_ord["kabsch_rmsd_A"].max()) + 1.0)
+    ax.set_xlim(0, float(sup_ord["kabsch_rmsd_A"].max()) + 1.05)
     ax.axvline(2.0, color=OI["slate"], ls="--", lw=0.8, alpha=0.7, label="2.0 Å High-Fidelity Benchmark")
-    ax.set_xlabel("Kabsch SVD Cα RMSD: Experimental wwPDB vs. AlphaFold v6 (Å)")
+    ax.set_xlabel(f"Kabsch SVD Cα RMSD: Experimental wwPDB vs. AlphaFold v{brca_ver} (Å)")
     ax.set_title("C. Rigid-Body 3D Superposition Across 6 Holo Complexes", loc="left")
     ax.legend(loc="lower right", fontsize=7.6)
     ax.grid(axis="x", alpha=0.6)
     clean_spines(ax)
 
-    # Panel D: Functional pocket/interface enrichment (<=6 Å in wwPDB holo complexes)
+    # Panel D: Non-self holo enrichment (<=6 Å) with per-gene OR & CMH stratified annotation
     ax = axes[1, 1]
     xg = np.arange(len(traps))
     w = 0.36
-    ax.bar(xg - w / 2, traps["plp_within_6A_pct"], w, color=OI["vermilion"], label="ClinVar P/LP ≤ 6 Å from Holo Target")
-    ax.bar(xg + w / 2, traps["blb_within_6A_pct"], w, color=OI["blue"], label="ClinVar B/LB ≤ 6 Å from Holo Target")
+    ax.bar(xg - w / 2, traps["plp_within_6A_pct"], w, color=OI["vermilion"], label="ClinVar P/LP ≤ 6 Å (non-self)")
+    ax.bar(xg + w / 2, traps["blb_within_6A_pct"], w, color=OI["blue"], label="ClinVar B/LB ≤ 6 Å (non-self)")
+    per_g_or = holo_strat[holo_strat["analysis"] == "per_gene_fisher"].set_index("scope")
     for i, (_, r) in enumerate(traps.iterrows()):
-        ax.text(i - w / 2, r["plp_within_6A_pct"] + 1.2, f"{r['plp_within_6A_pct']:.0f}%", ha="center", va="bottom", fontsize=7.4, color=OI["vermilion"], fontweight="bold")
-        ax.text(i + w / 2, r["blb_within_6A_pct"] + 1.2, f"{r['blb_within_6A_pct']:.0f}%", ha="center", va="bottom", fontsize=7.4, color=OI["blue"])
+        g = r["gene"]
+        ax.text(i - w / 2, r["plp_within_6A_pct"] + 1.0, f"{r['plp_within_6A_pct']:.0f}%", ha="center", va="bottom", fontsize=7.2, color=OI["vermilion"], fontweight="bold")
+        ax.text(i + w / 2, r["blb_within_6A_pct"] + 1.0, f"{r['blb_within_6A_pct']:.0f}%", ha="center", va="bottom", fontsize=7.2, color=OI["blue"])
+        if g in per_g_or.index:
+            or_v = per_g_or.loc[g, "odds_ratio"]
+            or_txt = "OR=∞" if not np.isfinite(or_v) else f"OR={or_v:.1f}"
+            ax.text(i, max(r["plp_within_6A_pct"], r["blb_within_6A_pct"]) + 5.8, or_txt, ha="center", va="bottom", fontsize=6.9, color=OI["slate"])
     ax.set_xticks(xg)
     ax.set_xticklabels(traps["gene"].tolist(), fontsize=8.8)
-    ax.set_ylim(0, max(float(traps["plp_within_6A_pct"].max()) + 14, 55))
+    ax.set_ylim(0, max(float(traps["plp_within_6A_pct"].max()) + 16, 56))
     ax.set_ylabel("Share of Resolved Variants Within 6 Å (%)")
-    ax.set_title("D. Pathogenic Enrichment in Holo Functional Shells (≤6 Å)", loc="left")
-    ax.legend(loc="upper right", fontsize=7.5)
+    ax.set_title(
+        f"D. Holo Functional Shells (CMH OR={cmh_row['odds_ratio']:.2f}, p={cmh_row['p_value']:.1e})",
+        loc="left",
+    )
+    ax.legend(loc="upper right", fontsize=7.3)
     ax.grid(axis="y", alpha=0.6)
     clean_spines(ax)
 
@@ -327,50 +339,16 @@ def make_fig2() -> None:
 
 
 def make_fig3() -> None:
-    """Figure 3: Strict Leave-One-Gene-Out (LOGO) Benchmark, Per-Gene Heatmap & Perturbation Audit."""
+    """Figure 3: Strict LOGO ROC, OOF Calibration Curve, Per-Gene + External Heatmap & Dual-CI Ablation."""
     bm = pd.read_csv(TABLES_DIR / "logo_model_benchmark.csv")
     pg = pd.read_csv(TABLES_DIR / "per_gene_logo_performance.csv")
     clin = pd.read_csv(PROC_DIR / "clinvar_5gene_annotated.csv")
-    pm_path = REPO_ROOT / "results" / "audits" / "02_hypothesis_auditor" / "hypothesis_perturbation_matrix.csv"
-
-    # Recompute exact OOF curves deterministically from Stage 04 logic for plotting
-    from sklearn.impute import SimpleImputer
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.pipeline import Pipeline
-    from sklearn.preprocessing import StandardScaler
+    cal = pd.read_csv(TABLES_DIR / "model_calibration_summary.csv")
+    ext_path = TABLES_DIR / "external_validation_summary.csv"
 
     bench = clin[clin["clnsig_category"].isin(["Pathogenic_LP", "Benign_LB"])].copy().reset_index(drop=True)
     y = (bench["clnsig_category"] == "Pathogenic_LP").astype(int).values
-    genes_arr = bench["gene"].values
-    unique_genes = sorted(bench["gene"].unique())
-
-    feature_sets = {
-        "M1_Biochem": ["blosum62", "grantham"],
-        "M2_Paralog_MSA": ["blosum62", "grantham", "shannon_entropy_paralog", "gap_frac_paralog"],
-        "M3_Clean_Phylo": ["blosum62", "grantham", "shannon_entropy", "gap_frac", "log1p_ml_rate"],
-        "M4_Naive_AF3D": ["blosum62", "grantham", "shannon_entropy", "gap_frac", "log1p_ml_rate", "n_cb_naive_8A"],
-        "M5_Gated_Phylo_Holo3D": [
-            "blosum62", "grantham", "shannon_entropy", "gap_frac", "log1p_ml_rate",
-            "n_cb_gated_8A", "plddt", "log1p_d_func_3d", "in_wwpdb_num", "is_tm_num", "is_dom_num",
-        ],
-    }
-    oofs: Dict[str, np.ndarray] = {}
-    for mname, cols in feature_sets.items():
-        oof = np.zeros(len(bench), dtype=np.float64)
-        for hg in unique_genes:
-            tr = genes_arr != hg
-            te = genes_arr == hg
-            pipe = Pipeline([
-                ("imp", SimpleImputer(strategy="median")),
-                ("sc", StandardScaler()),
-                ("clf", LogisticRegression(C=1.0, max_iter=2000, random_state=42, class_weight="balanced")),
-            ])
-            pipe.fit(bench.loc[tr, cols], y[tr])
-            oof[te] = pipe.predict_proba(bench.loc[te, cols])[:, 1]
-        oofs[mname] = oof
-
     am_mask = bench["am_pathogenicity"].notna().values
-    oofs["M6_AlphaMissense_Ref"] = bench["am_pathogenicity"].values
 
     model_styles = [
         ("M1_Biochem", "M1: Biochem Only", OI["muted"], ":"),
@@ -378,23 +356,25 @@ def make_fig3() -> None:
         ("M3_Clean_Phylo", "M3: Ortholog-Clean Phylo", OI["sky"], "-."),
         ("M4_Naive_AF3D", "M4: + Naive AF3D Cβ", OI["purple"], "--"),
         ("M5_Gated_Phylo_Holo3D", "M5: Gated Phylo + Holo 3D", OI["blue"], "-"),
-        ("M6_AlphaMissense_Ref", "M6: AlphaMissense v6 (Ext)", OI["green"], "-"),
+        ("M6_AlphaMissense_Ref", "M6: AlphaMissense (Ext)", OI["green"], "-"),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(14.0, 8.8))
+    fig, axes = plt.subplots(2, 2, figsize=(14.2, 9.0))
     fig.suptitle(
-        f"Strict Leave-One-Gene-Out (K=5) Variant Classification Benchmark (n={len(bench):,} ClinVar Missense)",
-        fontsize=12.5,
+        f"Strict Leave-One-Gene-Out (K=5) Benchmark, Calibration & External Validation (n={len(bench):,} Primary Variants)",
+        fontsize=12.4,
         fontweight="bold",
         y=0.985,
         color=OI["black"],
     )
 
-    # Panel A: ROC Curves
+    # Panel A: ROC Curves (read directly from saved OOF predictions — zero duplicate training!)
     ax = axes[0, 0]
     for mkey, mlbl, col, ls in model_styles:
-        yt = y[am_mask] if mkey == "M6_AlphaMissense_Ref" else y
-        sc = oofs[mkey][am_mask] if mkey == "M6_AlphaMissense_Ref" else oofs[mkey]
+        if mkey == "M6_AlphaMissense_Ref":
+            yt, sc = y[am_mask], bench["am_pathogenicity"].values[am_mask]
+        else:
+            yt, sc = y, bench[f"pred_{mkey}"].values
         fpr, tpr, _ = roc_curve(yt, sc)
         auc = roc_auc_score(yt, sc)
         lw = 2.2 if mkey in ("M5_Gated_Phylo_Holo3D", "M6_AlphaMissense_Ref") else 1.4
@@ -403,144 +383,187 @@ def make_fig3() -> None:
     ax.set_xlabel("False Positive Rate (1 − Specificity)")
     ax.set_ylabel("True Positive Rate (Sensitivity)")
     ax.set_title("A. Pooled LOGO Out-of-Fold ROC Curves", loc="left")
-    ax.legend(loc="lower right", fontsize=7.4)
+    ax.legend(loc="lower right", fontsize=7.3)
     ax.grid(alpha=0.5)
     clean_spines(ax)
 
-    # Panel B: Precision-Recall Curves
+    # Panel B: Reliability Diagram / Calibration Curve (Raw vs Nested Platt M5)
     ax = axes[0, 1]
-    for mkey, mlbl, col, ls in model_styles:
-        yt = y[am_mask] if mkey == "M6_AlphaMissense_Ref" else y
-        sc = oofs[mkey][am_mask] if mkey == "M6_AlphaMissense_Ref" else oofs[mkey]
-        prec, rec, _ = precision_recall_curve(yt, sc)
-        ap = average_precision_score(yt, sc)
-        lw = 2.2 if mkey in ("M5_Gated_Phylo_Holo3D", "M6_AlphaMissense_Ref") else 1.4
-        ax.plot(rec, prec, color=col, ls=ls, lw=lw, label=f"{mlbl} ({ap:.3f})")
-    prev = y.mean()
-    ax.axhline(prev, color="#CBD5E1", ls=":", lw=1.0, label=f"Baseline Prevalence ({prev:.2f})")
-    ax.set_xlabel("Recall (Sensitivity)")
-    ax.set_ylabel("Precision (PPV)")
-    ax.set_ylim(0.3, 1.03)
-    ax.set_title("B. Pooled LOGO Out-of-Fold Precision-Recall Curves", loc="left")
-    ax.legend(loc="lower left", fontsize=7.3)
+    raw_row = cal[(cal["model_variant"] == "M5_Raw_Balanced") & (cal["scope"] == "POOLED")].iloc[0]
+    pl_row = cal[(cal["model_variant"] == "M5_Nested_Platt") & (cal["scope"] == "POOLED")].iloc[0]
+    pt_raw, pp_raw = calibration_curve(y, bench["pred_M5_Gated_Phylo_Holo3D"].values, n_bins=10, strategy="quantile")
+    pt_pl, pp_pl = calibration_curve(y, bench["pred_M5_oof_calibrated"].values, n_bins=10, strategy="quantile")
+    ax.plot([0, 1], [0, 1], color="#94A3B8", ls="--", lw=1.1, label="Perfect Calibration")
+    ax.plot(pp_raw, pt_raw, "o--", color=OI["orange"], lw=1.6, markersize=5.5,
+            label=f"M5 Raw Balanced (Brier={raw_row['brier_score']:.3f}, ECE={raw_row['ece_10bin']:.3f})")
+    ax.plot(pp_pl, pt_pl, "s-", color=OI["blue"], lw=2.0, markersize=5.8,
+            label=f"M5 Nested Platt (Brier={pl_row['brier_score']:.3f}, ECE={pl_row['ece_10bin']:.3f})")
+    ax.set_xlim(-0.02, 1.02)
+    ax.set_ylim(-0.02, 1.02)
+    ax.set_xlabel("Mean Predicted Score (10 Quantile Bins)")
+    ax.set_ylabel("Observed ClinVar P/LP Fraction")
+    ax.set_title("B. OOF Calibration Curve (Raw vs. Nested Platt M5)", loc="left")
+    ax.legend(loc="upper left", fontsize=7.4)
     ax.grid(alpha=0.5)
     clean_spines(ax)
 
-    # Panel C: Per-Gene LOGO AUROC Heatmap
+    # Panel C: Per-Gene LOGO + External Validation (VHL, MLH1) Heatmap
     ax = axes[1, 0]
     m_cols = [f"auroc_{k}" for k, _, _, _ in model_styles]
-    mat = pg[m_cols].values
-    im = ax.imshow(mat, cmap="YlGnBu", vmin=0.55, vmax=0.98, aspect="auto")
+    mat_list = [pg[m_cols].values]
+    row_labels = [f"{r['gene']} ({int(r['n_plp'])}/{int(r['n_blb'])})" for _, r in pg.iterrows()]
+    if ext_path.exists():
+        edf = pd.read_csv(ext_path)
+        for eg in sorted(g for g in edf["scope"].unique() if g != "POOLED_EXT"):
+            sub = edf[edf["scope"] == eg].set_index("model")
+            vals = []
+            for k, _, _, _ in model_styles:
+                vals.append(float(sub.loc[k, "auroc"]) if k in sub.index else np.nan)
+            mat_list.append(np.array([vals]))
+            n_p = int(sub["n_plp"].iloc[0])
+            n_b = int(sub["n_blb"].iloc[0])
+            row_labels.append(f"{eg} [EXT] ({n_p}/{n_b})")
+    mat = np.vstack(mat_list)
+    im = ax.imshow(mat, cmap="YlGnBu", vmin=0.55, vmax=0.99, aspect="auto")
     cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
     cbar.set_label("AUROC", fontsize=8.0)
     ax.set_xticks(np.arange(len(model_styles)))
     ax.set_xticklabels(["M1", "M2", "M3", "M4", "M5", "M6\n(AM)"], fontsize=8.4)
-    ax.set_yticks(np.arange(len(pg)))
-    ax.set_yticklabels([f"{r['gene']} ({int(r['n_plp'])}/{int(r['n_blb'])})" for _, r in pg.iterrows()], fontsize=8.4)
+    ax.set_yticks(np.arange(len(row_labels)))
+    ax.set_yticklabels(row_labels, fontsize=8.0)
+    if len(row_labels) > len(pg):
+        ax.axhline(len(pg) - 0.5, color=OI["vermilion"], lw=1.6, ls="--")
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
             v = mat[i, j]
-            tc = "white" if v >= 0.84 else OI["black"]
-            ax.text(j, i, f"{v:.3f}", ha="center", va="center", color=tc, fontsize=7.7, fontweight="bold" if j >= 4 else "normal")
-    ax.set_title("C. Per-Gene LOGO AUROC (P/LP / B/LB Counts)", loc="left")
+            if np.isnan(v):
+                ax.text(j, i, "—", ha="center", va="center", color=OI["slate"], fontsize=8.0)
+            else:
+                tc = "white" if v >= 0.84 else OI["black"]
+                ax.text(j, i, f"{v:.3f}", ha="center", va="center", color=tc, fontsize=7.5, fontweight="bold" if j >= 4 else "normal")
+    ax.set_title("C. Per-Gene LOGO & Untouched External Validation AUROC", loc="left")
 
-    # Panel D: Pooled AUROC with 95% Bootstrap CIs
+    # Panel D: Pooled AUROC with BOTH Variant-level CI (thick) and Gene-cluster CI (thin whisker)
     ax = axes[1, 1]
     y_m = np.arange(len(bm))
     short_m = ["M1: Biochem", "M2: Paralog MSA", "M3: Clean Phylo", "M4: + Naive AF3D", "M5: Gated+Holo3D", "M6: AlphaMissense"]
     cols_m = [OI["muted"], OI["orange"], OI["sky"], OI["purple"], OI["blue"], OI["green"]]
-    errs_lo = bm["auroc"] - bm["auroc_ci_lo"]
-    errs_hi = bm["auroc_ci_hi"] - bm["auroc"]
-    ax.errorbar(bm["auroc"], y_m, xerr=[errs_lo, errs_hi], fmt="o", markersize=8, capsize=4, elinewidth=1.8, ecolor=OI["slate"], color=OI["black"], zorder=3)
+    g_lo = bm["auroc"] - bm["gene_ci_lo"]
+    g_hi = bm["gene_ci_hi"] - bm["auroc"]
+    v_lo = bm["auroc"] - bm["auroc_ci_lo"]
+    v_hi = bm["auroc_ci_hi"] - bm["auroc"]
+    ax.errorbar(bm["auroc"], y_m, xerr=[g_lo, g_hi], fmt="none", capsize=3.5, elinewidth=1.0, ecolor=OI["muted"], label="Gene-cluster 95% CI (K=5)", zorder=2)
+    ax.errorbar(bm["auroc"], y_m, xerr=[v_lo, v_hi], fmt="o", markersize=7.5, capsize=4.5, elinewidth=2.1, ecolor=OI["black"], color=OI["black"], label="Variant-level 95% CI", zorder=3)
     for i, (val, c) in enumerate(zip(bm["auroc"], cols_m)):
-        ax.scatter([val], [i], color=c, s=90, zorder=4, edgecolor=OI["black"], linewidth=0.7)
-        ax.text(bm["auroc_ci_hi"].iloc[i] + 0.008, i, f"{val:.3f} [{bm['auroc_ci_lo'].iloc[i]:.3f}–{bm['auroc_ci_hi'].iloc[i]:.3f}]", va="center", fontsize=7.6, color=OI["black"])
+        ax.scatter([val], [i], color=c, s=86, zorder=4, edgecolor=OI["black"], linewidth=0.7)
+        x_txt = max(bm["auroc_ci_hi"].iloc[i], bm["gene_ci_hi"].iloc[i]) + 0.008
+        ax.text(x_txt, i, f"{val:.3f} (macro {bm['macro_gene_auroc'].iloc[i]:.3f})", va="center", fontsize=7.2, color=OI["black"])
     ax.set_yticks(y_m)
-    ax.set_yticklabels(short_m, fontsize=8.4)
+    ax.set_yticklabels(short_m, fontsize=8.3)
     ax.invert_yaxis()
-    ax.set_xlim(0.55, 1.07)
-    ax.set_xlabel("Out-of-Fold AUROC (95% Bootstrap CI, n=2,000)")
-    ax.set_title("D. Model Ablation & External Reference Comparison", loc="left")
+    ax.set_xlim(0.54, 1.12)
+    ax.set_xlabel("Out-of-Fold AUROC (Variant CI + Gene-Cluster CI)")
+    ax.set_title("D. Model Ablation & Dual-Level Uncertainty", loc="left")
+    ax.legend(loc="lower left", fontsize=7.1)
     ax.grid(axis="x", alpha=0.6)
     clean_spines(ax)
 
-    fig.subplots_adjust(left=0.08, right=0.97, top=0.91, bottom=0.08, hspace=0.38, wspace=0.42)
+    fig.subplots_adjust(left=0.09, right=0.97, top=0.91, bottom=0.08, hspace=0.38, wspace=0.36)
     save_fig(fig, "fig3_logo_benchmark_and_ablation")
 
 
 def make_fig4() -> None:
-    """Figure 4: Clinical VUS 2D Decision Landscape & Per-Gene Bayesian ACMG Triage."""
+    """Figure 4: Research Priority 2D Landscape & Per-Gene Non-Additive Tiering (RUO)."""
     vus = pd.read_csv(TABLES_DIR / "clinvar_vus_prioritized_full.csv")
-    summary = json.loads((TABLES_DIR / "pipeline_summary_metrics.json").read_text(encoding="utf-8"))
+    summary = json.loads((TABLES_DIR / "key_metrics.json").read_text(encoding="utf-8"))
 
     tier_order = [
         "Tier1_HighPriority_Assay",
-        "Tier2_Moderate_Suspicion",
+        "Tier2_Elevated_Molecular_Signal",
         "Tier3_Indeterminate_VUS",
-        "Tier4_BenignLeaning",
+        "Tier4_Low_Molecular_Signal",
     ]
     tier_labels = {
-        "Tier1_HighPriority_Assay": "Tier 1: High-Priority Assay (+4)",
-        "Tier2_Moderate_Suspicion": "Tier 2: Moderate (+2 to +3)",
-        "Tier3_Indeterminate_VUS": "Tier 3: Indeterminate (−1 to +1)",
-        "Tier4_BenignLeaning": "Tier 4: Benign-Leaning (≤−2)",
+        "Tier1_HighPriority_Assay": "Tier 1: High-Priority Assay",
+        "Tier2_Elevated_Molecular_Signal": "Tier 2: Elevated Signal (≥0.65)",
+        "Tier3_Indeterminate_VUS": "Tier 3: Indeterminate (0.30–0.65)",
+        "Tier4_Low_Molecular_Signal": "Tier 4: Low Signal (≤0.30)",
     }
     tier_colors = {
         "Tier1_HighPriority_Assay": OI["vermilion"],
-        "Tier2_Moderate_Suspicion": OI["orange"],
+        "Tier2_Elevated_Molecular_Signal": OI["orange"],
         "Tier3_Indeterminate_VUS": OI["muted"],
-        "Tier4_BenignLeaning": OI["blue"],
+        "Tier4_Low_Molecular_Signal": OI["blue"],
     }
 
-    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.8), gridspec_kw={"width_ratios": [1.28, 1.0]})
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.9), gridspec_kw={"width_ratios": [1.30, 1.0]})
     fig.suptitle(
-        f"Bayesian ACMG / Tavtigian VUS Triage Across All {len(vus):,} Real ClinVar Missense VUS (5-Gene Panel)",
+        f"Zero-Double-Counting Research Priority Triage Across {len(vus):,} ClinVar Missense VUS (RUO)",
         fontsize=12.4,
         fontweight="bold",
         y=0.985,
         color=OI["black"],
     )
 
-    # Panel A: 2D Landscape — Clean Conservation (1-H/log2(20)) vs AlphaMissense / M5 Score
+    # Panel A: 2D Landscape — Conservation vs Calibrated OOF LOGO M5 Research Priority Score
     ax = axes[0]
     rng = np.random.default_rng(42)
     for t in reversed(tier_order):
-        sub = vus[vus["vus_priority_tier"] == t]
+        sub = vus[vus["research_priority_tier"] == t]
         if sub.empty:
             continue
-        xvals = sub["conservation_norm"].fillna(0.0).values + rng.normal(0, 0.006, len(sub))
-        yvals = sub["pred_M5_Gated_Phylo_Holo3D"].values
-        sz = 26 if t == "Tier1_HighPriority_Assay" else 13
-        alpha = 0.85 if t == "Tier1_HighPriority_Assay" else 0.42
+        xvals = sub["conservation_norm"].fillna(0.0).values + rng.normal(0, 0.008, len(sub))
+        yvals = sub["research_priority_score"].values
+        sz = 26 if t == "Tier1_HighPriority_Assay" else 12
+        alpha = 0.85 if t == "Tier1_HighPriority_Assay" else 0.40
         ax.scatter(xvals, yvals, s=sz, c=tier_colors[t], alpha=alpha, edgecolors="none", label=f"{tier_labels[t]} (n={len(sub):,})", zorder=3 if t == "Tier1_HighPriority_Assay" else 2)
 
-    # Annotate top 1 sentinel high-priority VUS per gene (holo-resolved <=6A) using adjustText
+    # Place 5 sentinel top-gene labels with fixed non-overlapping fan offsets so none pile up or clip
+    genes_fan = [
+        ("TP53", (-0.18, 0.99)),
+        ("PTEN", (-0.34, 0.90)),
+        ("BRCA1", (-0.18, 0.82)),
+        ("GRIN2B", (-0.36, 0.72)),
+        ("MSH2", (-0.18, 0.62)),
+    ]
     texts = []
-    for g in ["TP53", "PTEN", "BRCA1", "GRIN2B", "MSH2"]:
-        sub = vus[(vus["gene"] == g) & (vus["vus_priority_tier"] == "Tier1_HighPriority_Assay")].sort_values("pred_M5_Gated_Phylo_Holo3D", ascending=False)
+    for g, (dx, y_anchor) in genes_fan:
+        sub = vus[(vus["gene"] == g) & (vus["research_priority_tier"] == "Tier1_HighPriority_Assay")].sort_values("research_priority_score", ascending=False)
         if sub.empty:
-            sub = vus[vus["gene"] == g].sort_values("pred_M5_Gated_Phylo_Holo3D", ascending=False)
+            sub = vus[vus["gene"] == g].sort_values("research_priority_score", ascending=False)
         top = sub.iloc[0]
         tx = float(top["conservation_norm"])
-        ty = float(top["pred_M5_Gated_Phylo_Holo3D"])
-        ax.scatter([tx], [ty], s=60, facecolor="none", edgecolor=OI["black"], lw=1.2, zorder=5)
-        texts.append(ax.text(tx, ty, f"{g} {top['protein_variant']}", fontsize=7.6, fontweight="bold", color=OI["black"], bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#CBD5E1", alpha=0.9)))
-    adjust_text(texts, ax=ax, arrowprops=dict(arrowstyle="-", color=OI["slate"], lw=0.7), force_text=(0.8, 0.8), expand=(1.2, 1.3))
+        ty = float(top["research_priority_score"])
+        ax.scatter([tx], [ty], s=60, facecolor="none", edgecolor=OI["black"], lw=1.1, zorder=5)
+        ax.annotate(
+            f"{g} {top['protein_variant']} ({ty:.2f})",
+            xy=(tx, ty),
+            xytext=(max(0.32, tx + dx), y_anchor),
+            fontsize=7.3,
+            fontweight="bold",
+            color=OI["black"],
+            bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#CBD5E1", alpha=0.93),
+            arrowprops=dict(arrowstyle="-", color=OI["slate"], lw=0.75, shrinkA=0, shrinkB=2),
+            zorder=6,
+        )
+    if texts:
+        adjust_text(texts, ax=ax)
 
     ax.axhline(0.85, color=OI["vermilion"], ls="--", lw=0.9, alpha=0.7)
-    ax.axhline(0.15, color=OI["blue"], ls="--", lw=0.9, alpha=0.7)
+    ax.axhline(0.65, color=OI["orange"], ls=":", lw=0.9, alpha=0.7)
+    ax.axhline(0.30, color=OI["blue"], ls="--", lw=0.9, alpha=0.7)
     ax.set_xlabel("Ortholog-Clean Conservation (1 − H / log₂20)")
-    ax.set_ylabel("White-Box M5 Pathogenicity Probability (LOGO Model)")
-    ax.set_ylim(-0.02, 1.04)
-    ax.set_title("A. 2D Evolutionary–Structural VUS Prioritization Landscape", loc="left")
-    ax.legend(loc="lower left", fontsize=7.3)
+    ax.set_ylabel("Calibrated OOF LOGO M5 Research Priority Score")
+    ax.set_ylim(-0.02, 1.07)
+    ax.set_title("A. 2D Evolutionary–Structural Prioritization Landscape", loc="left")
+    ax.legend(loc="lower left", fontsize=7.2)
     ax.grid(alpha=0.45)
     clean_spines(ax)
 
-    # Panel B: Per-gene VUS tier stacked bar (%) + concordance annotation
+    # Panel B: Per-gene stacked bar
     ax = axes[1]
     genes = ["TP53", "PTEN", "BRCA1", "GRIN2B", "MSH2"]
-    ct = pd.crosstab(vus["gene"], vus["vus_priority_tier"]).reindex(index=genes, columns=tier_order, fill_value=0)
+    ct = pd.crosstab(vus["gene"], vus["research_priority_tier"]).reindex(index=genes, columns=tier_order, fill_value=0)
     pct = ct.div(ct.sum(axis=1), axis=0) * 100.0
     left = np.zeros(len(genes))
     yg = np.arange(len(genes))
@@ -556,7 +579,7 @@ def make_fig4() -> None:
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Share of ClinVar Missense VUS (%)")
-    ax.set_title(f"B. Per-Gene VUS Tiering  (M5 vs. AlphaMissense ρ = {summary['vus_spearman_m5_vs_alphamissense']:.3f})", loc="left")
+    ax.set_title(f"B. Per-Gene Research Tiers  (M5 vs. AM ρ = {summary['vus_spearman_m5_vs_alphamissense']:.3f})", loc="left")
     ax.legend(loc="upper center", bbox_to_anchor=(0.48, -0.15), ncol=2, fontsize=7.2)
     ax.grid(axis="x", alpha=0.4)
     clean_spines(ax)

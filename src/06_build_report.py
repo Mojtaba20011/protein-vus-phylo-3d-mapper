@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Stage 06: Build Standalone HTML Report (results/report.html) in DocOnce Tactile Black style.
-All table data cells carry class attributes and asymptotic/bootstrap p-values report explicit floors.
+Reads all summary numbers from results/tables/key_metrics.json (Single Source of Truth).
 """
 
 from __future__ import annotations
@@ -20,7 +20,11 @@ REPORT_PATH = REPO_ROOT / "results" / "report.html"
 def fmt_val(v: object) -> str:
     if pd.isna(v):
         return "-"
+    if isinstance(v, bool):
+        return "Yes" if v else "No"
     if isinstance(v, float):
+        if abs(v) == float("inf"):
+            return "∞" if v > 0 else "-∞"
         if abs(v) < 0.0001 and v != 0.0:
             return f"{v:.2e}"
         if abs(v) >= 100:
@@ -32,11 +36,12 @@ def fmt_val(v: object) -> str:
 
 
 def df_to_html_table(df: pd.DataFrame, cols: list[tuple[str, str]]) -> str:
-    th = "".join(f'<th>{html.escape(label)}</th>' for _, label in cols)
+    present = [(k, lbl) for k, lbl in cols if k in df.columns]
+    th = "".join(f"<th>{html.escape(label)}</th>" for _, label in present)
     rows = []
     for _, r in df.iterrows():
         tds = []
-        for key, _ in cols:
+        for key, _ in present:
             val = r[key]
             cls = "num" if isinstance(val, (int, float)) and not isinstance(val, bool) else "txt"
             tds.append(f'<td class="{cls}">{fmt_val(val)}</td>')
@@ -45,15 +50,21 @@ def df_to_html_table(df: pd.DataFrame, cols: list[tuple[str, str]]) -> str:
 
 
 def main() -> int:
-    summary = json.loads((TABLES_DIR / "pipeline_summary_metrics.json").read_text(encoding="utf-8"))
+    km = json.loads((TABLES_DIR / "key_metrics.json").read_text(encoding="utf-8"))
     ch1 = pd.read_csv(TABLES_DIR / "ch1_coordinate_forensics_summary.csv")
+    orth = pd.read_csv(TABLES_DIR / "ortholog_provenance_audit.csv")
     par = pd.read_csv(TABLES_DIR / "paralog_conservation_audit.csv")
     lba = pd.read_csv(TABLES_DIR / "phylo_trimming_lba_audit.csv")
     sup = pd.read_csv(TABLES_DIR / "structural_superposition_summary.csv")
     traps = pd.read_csv(TABLES_DIR / "structural_traps_audit.csv")
+    holo_strat = pd.read_csv(TABLES_DIR / "holo_enrichment_stratified.csv")
     bm = pd.read_csv(TABLES_DIR / "logo_model_benchmark.csv")
     pw = pd.read_csv(TABLES_DIR / "logo_pairwise_tests.csv")
+    cal = pd.read_csv(TABLES_DIR / "model_calibration_summary.csv")
+    lr_df = pd.read_csv(TABLES_DIR / "model_likelihood_ratios.csv")
     top_vus = pd.read_csv(TABLES_DIR / "top_actionable_vus_candidates.csv")
+    ext_path = TABLES_DIR / "external_validation_summary.csv"
+    ext_sup_path = TABLES_DIR / "external_structural_superposition.csv"
 
     t_ch1 = df_to_html_table(ch1, [
         ("gene", "Gene"),
@@ -64,28 +75,40 @@ def main() -> int:
         ("cat_VUS", "VUS"),
         ("pitfall_overlapping_gene_outside_mane_cds", "Overlap Trap"),
         ("pitfall_alt_isoform_only_outside_mane_cds", "Alt-Isoform Trap"),
-        ("af_hg38_concordance_pct", "AF hg38 Match %"),
+        ("af_hg38_concordance_pct", "AF hg38 %"),
+    ])
+
+    t_orth = df_to_html_table(orth, [
+        ("gene", "Gene"),
+        ("cohort_role", "Cohort"),
+        ("n_orthologs_kept", "Kept"),
+        ("n_swissprot", "Swiss-Prot"),
+        ("n_trembl", "TrEMBL"),
+        ("n_compara_confirmed", "Compara OK"),
+        ("n_paralog_margin_excluded", "Excluded (Margin≤0)"),
+        ("min_paralog_margin", "Min Margin"),
     ])
 
     t_par = df_to_html_table(par, [
         ("gene", "Gene"),
         ("n_orthologs", "Orthologs"),
-        ("n_human_paralogs_added", "Paralogs Added"),
-        ("mean_entropy_clean", "Mean H (Clean)"),
-        ("mean_entropy_paralog", "Mean H (Paralog)"),
+        ("n_human_paralogs_added", "Paralogs"),
+        ("mean_entropy_clean", "Mean H Clean"),
+        ("mean_entropy_paralog", "Mean H Paralog"),
         ("mean_delta_entropy", "Mean ΔH (bits)"),
-        ("pct_residues_abs_delta_ge_020", "% Sites |ΔH|≥0.20"),
+        ("mean_ml_rate", "Mean ML Rate"),
         ("spearman_rho_clean_vs_paralog", "Spearman ρ"),
     ])
 
     t_lba = df_to_html_table(lba, [
         ("design", "IQ-TREE2 Design"),
+        ("n_tips", "Tips"),
         ("best_model_bic", "BIC Model"),
-        ("retained_cols", "Retained Cols"),
         ("retained_pi_sites", "PI Sites"),
         ("total_tree_length", "Tree Length"),
-        ("mean_sh_alrt", "Mean SH-aLRT %"),
-        ("mean_ufboot", "Mean UFBoot %"),
+        ("median_ingroup_tip_bl", "Med Ingroup BL"),
+        ("mean_sh_alrt", "SH-aLRT %"),
+        ("mean_ufboot", "UFBoot %"),
         ("pct_dual_strong", "Dual-Strong %"),
     ])
 
@@ -93,30 +116,47 @@ def main() -> int:
         ("gene", "Gene"),
         ("pdb_id", "wwPDB"),
         ("best_chain", "Chain"),
+        ("mapping_method", "Mapping"),
         ("n_aligned_ca", "Aligned Cα"),
-        ("seq_identity_pct", "Seq ID %"),
-        ("kabsch_rmsd_A", "Kabsch RMSD (Å)"),
-        ("functional_sources", "Holo Targets"),
-        ("n_residues_within_6A", "Residues ≤6 Å"),
+        ("seq_identity_pct", "ID %"),
+        ("kabsch_rmsd_A", "RMSD (Å)"),
+        ("n_residues_within_6A", "Non-Self ≤6 Å"),
+        ("n_residues_direct_within_6A", "Direct ≤6 Å"),
     ])
 
     t_traps = df_to_html_table(traps, [
         ("gene", "Gene"),
-        ("protein_len", "Length (aa)"),
-        ("pct_idr_res", "IDR % (pLDDT<50)"),
+        ("protein_len", "Length"),
+        ("pct_idr_res", "IDR %"),
         ("idr_res_with_naive_contacts_ge4", "IDR False Cβ≥4"),
-        ("blb_idr_false_contacts_ge4", "B/LB IDR False Cβ≥4"),
+        ("blb_idr_false_contacts_ge4", "B/LB IDR False"),
         ("plp_within_6A_pct", "P/LP ≤6 Å %"),
         ("blb_within_6A_pct", "B/LB ≤6 Å %"),
+    ])
+
+    hs_view = holo_strat[holo_strat["analysis"].isin(["per_gene_fisher", "pooled_unstratified", "cmh_stratified_by_gene", "residue_collapsed_cmh"])]
+    t_holo = df_to_html_table(hs_view, [
+        ("scope", "Scope / Test"),
+        ("plp_le6", "P/LP ≤6 Å"),
+        ("plp_pct_le6", "P/LP %"),
+        ("blb_le6", "B/LB ≤6 Å"),
+        ("blb_pct_le6", "B/LB %"),
+        ("odds_ratio", "OR"),
+        ("ci_lo", "CI Low"),
+        ("ci_hi", "CI High"),
+        ("p_value", "p-value"),
+        ("homogeneity_p", "BD Homog. p"),
     ])
 
     t_bm = df_to_html_table(bm, [
         ("model", "Model"),
         ("n_eval", "n"),
         ("auroc", "AUROC"),
-        ("auroc_ci_lo", "CI Low"),
-        ("auroc_ci_hi", "CI High"),
-        ("auprc", "AUPRC"),
+        ("auroc_ci_lo", "Var CI Lo"),
+        ("auroc_ci_hi", "Var CI Hi"),
+        ("gene_ci_lo", "Gene CI Lo"),
+        ("gene_ci_hi", "Gene CI Hi"),
+        ("macro_gene_auroc", "Macro AUROC"),
         ("brier_score", "Brier"),
     ])
 
@@ -127,21 +167,80 @@ def main() -> int:
         ("ci_lo", "CI Low"),
         ("ci_hi", "CI High"),
         ("paired_bootstrap_p", "Bootstrap p"),
-        ("p_floor_note", "Floor"),
+        ("p_floor_note", "Two-Sided Floor"),
     ])
 
-    t_top = df_to_html_table(top_vus.head(15), [
+    t_cal = df_to_html_table(cal[cal["scope"] == "POOLED"], [
+        ("model_variant", "Variant"),
+        ("n_eval", "n"),
+        ("obs_prevalence", "Prevalence"),
+        ("mean_pred", "Mean Pred"),
+        ("brier_score", "Brier"),
+        ("ece_10bin", "ECE (10-bin)"),
+        ("cal_slope", "Slope"),
+        ("cal_intercept", "Intercept"),
+    ])
+
+    t_lr = df_to_html_table(lr_df, [
+        ("model", "Model"),
+        ("score_band", "Score Band"),
+        ("n_variants", "n"),
+        ("n_plp", "P/LP"),
+        ("n_blb", "B/LB"),
+        ("obs_plp_frac", "Obs P/LP"),
+        ("empirical_lr", "Empirical LR"),
+        ("svi_lr_band", "SVI-Inspired Band"),
+    ])
+
+    ext_section = ""
+    if ext_path.exists():
+        edf = pd.read_csv(ext_path)
+        t_ext = df_to_html_table(edf[edf["model"].isin(["M1_Biochem", "M3_Clean_Phylo", "M5_Gated_Phylo_Holo3D", "M6_AlphaMissense_Ref"])], [
+            ("scope", "Scope"),
+            ("model", "Model"),
+            ("n_eval", "n"),
+            ("n_plp", "P/LP"),
+            ("n_blb", "B/LB"),
+            ("auroc", "AUROC"),
+            ("auroc_ci_lo", "CI Low"),
+            ("auroc_ci_hi", "CI High"),
+            ("brier_score", "Brier"),
+            ("ece_10bin", "ECE"),
+        ])
+        ext_sup_html = ""
+        if ext_sup_path.exists():
+            esup = pd.read_csv(ext_sup_path)
+            ext_sup_html = df_to_html_table(esup, [
+                ("gene", "Gene"),
+                ("pdb_id", "wwPDB"),
+                ("best_chain", "Chain"),
+                ("mapping_method", "Mapping"),
+                ("n_aligned_ca", "Aligned Cα"),
+                ("seq_identity_pct", "ID %"),
+                ("kabsch_rmsd_A", "RMSD (Å)"),
+                ("n_residues_within_6A", "Non-Self ≤6 Å"),
+            ])
+        ext_section = f"""
+<h2 id="sec-ext">5. Independent External Validation (VHL + MLH1)</h2>
+<p>The frozen 5-gene models were evaluated zero-shot on <b>{km['external_n_eval']:,}</b> unambiguous ClinVar variants in two untouched genes (<code>VHL</code> and <code>MLH1</code>) that were never used in training, feature selection, or calibration.</p>
+{ext_sup_html}
+{t_ext}
+"""
+
+    # Show ALL 25 rows (5 top candidates x 5 genes) — fixes old head(15) bug that dropped PTEN and TP53!
+    t_top = df_to_html_table(top_vus, [
         ("gene", "Gene"),
         ("protein_variant", "Variant"),
-        ("shannon_entropy", "H (bits)"),
+        ("shannon_entropy", "H"),
+        ("ml_rate", "ML Rate"),
         ("plddt", "pLDDT"),
-        ("d_func_3d_A", "d_func (Å)"),
+        ("d_direct_func_A", "d_direct (Å)"),
+        ("d_partner_A", "d_partner (Å)"),
         ("d_func_source_pdb", "wwPDB"),
-        ("pred_M5_Gated_Phylo_Holo3D", "M5 Prob"),
+        ("research_priority_score", "Priority Score"),
         ("am_pathogenicity", "AM v6"),
-        ("pm1_code", "PM1"),
-        ("comp_code", "PP3/BP4"),
-        ("tavtigian_pts_no_pm2", "Pts (no PM2)"),
+        ("research_priority_tier", "Tier"),
+        ("exploratory_evo_only_code", "Evo-Only (No Struct)"),
     ])
 
     doc = f"""<!DOCTYPE html>
@@ -149,7 +248,7 @@ def main() -> int:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>protein-vus-phylo-3d-mapper: Analysis Report</title>
+<title>protein-vus-phylo-3d-mapper: v2.0 Research Analysis Report</title>
 <style>
   *, *::before, *::after {{ box-sizing: border-box; }}
   html {{ scroll-behavior: smooth; }}
@@ -203,9 +302,9 @@ def main() -> int:
   .table-wrap {{ width: 100%; overflow-x: auto; margin: 12px 0 22px; }}
   table {{
     width: 100%; border-collapse: collapse; border: 2px solid #d4d4d4;
-    background: #f4f4f4; font-size: 12.5px; font-variant-numeric: tabular-nums; text-shadow: none;
+    background: #f4f4f4; font-size: 12px; font-variant-numeric: tabular-nums; text-shadow: none;
   }}
-  th, td {{ border: 2px solid #dcdcdc; padding: 6px 7px; text-align: center; color: #303030; vertical-align: middle; }}
+  th, td {{ border: 2px solid #dcdcdc; padding: 5px 6px; text-align: center; color: #303030; vertical-align: middle; }}
   td.num {{ text-align: right; white-space: nowrap; }}
   th {{ font-weight: 700; background: #ebebeb; white-space: nowrap; }}
   tbody tr:hover td {{ background: #ffffff; }}
@@ -247,14 +346,18 @@ def main() -> int:
 <body>
 
 <div class="doc-title-block">
-  <h1>Protein VUS Phylogenetic and 3D Structural Mapper</h1>
+  <h1>Protein VUS Phylogenetic and 3D Structural Mapper (v2.0)</h1>
   <p class="doc-author"><b>Mojtaba Rahmati</b> (<a href="mailto:mojtaba.rahmati.2001@gmail.com">mojtaba.rahmati.2001@gmail.com</a>)</p>
-  <p class="doc-affiliation">Genes: <code>TP53</code>, <code>PTEN</code>, <code>BRCA1</code>, <code>GRIN2B</code>, <code>MSH2</code> &middot; <code>MAFFT L-INS-i</code> / <code>IQ-TREE2</code> / <code>AlphaFold v6</code> / <code>wwPDB</code></p>
-  <p class="doc-date">Reproducible VUS Triage Report &middot; <button type="button" class="print-link" onclick="window.print()">Print / Save PDF</button></p>
+  <p class="doc-affiliation">Primary: <code>TP53</code>, <code>PTEN</code>, <code>BRCA1</code>, <code>GRIN2B</code>, <code>MSH2</code> &middot; External Validation: <code>VHL</code>, <code>MLH1</code></p>
+  <p class="doc-date">Research Use Only &middot; Reproducible VUS Prioritization Report &middot; <button type="button" class="print-link" onclick="window.print()">Print / Save PDF</button></p>
+</div>
+
+<div class="alert">
+  <b>Research Use Only (Non-Clinical).</b> This report separates <b>Predicted Molecular Impact</b>, <b>Non-Self Structural Context</b>, and <b>Research Priority</b> from clinical variant classification. It eliminates ACMG double-counting by removing <code>PM1</code> point stacking on top of <code>M5</code> and reports evolutionary-only exploratory scores (<code>M3</code>) separately. External population frequency (<code>gnomAD v4.1</code>), splicing (<code>SpliceAI</code>), segregation, and orthogonal functional assays remain mandatory before any clinical interpretation.
 </div>
 
 <p>
-<b>Summary.</b> This report maps <b>{summary['total_canonical_missense']:,}</b> canonical ClinVar missense SNVs across <code>TP53</code>, <code>PTEN</code>, <code>BRCA1</code>, <code>GRIN2B</code>, and <code>MSH2</code> with <b>{summary['total_af_hg38_concordance_pct']:.2f}%</b> concordance against <code>AlphaFold hg38</code>. Under strict <code>K=5</code> Leave-One-Gene-Out evaluation (<code>n = {summary['benchmark_n_total']:,}</code>; {summary['benchmark_n_plp']:,} P/LP vs. {summary['benchmark_n_blb']:,} B/LB), the gated phylogenetic and holo-structure model (<code>M5</code>) achieves AUROC <b>{summary['logo_auroc_M5_Gated_Phylo_Holo3D']:.4f}</b>, compared with <b>{summary['logo_auroc_M6_AlphaMissense_Ref']:.4f}</b> for <code>AlphaMissense v6</code>. Across <b>{summary['n_vus_total']:,}</b> real ClinVar missense VUS, <code>M5</code> correlates with <code>AlphaMissense v6</code> at Spearman ρ = <b>{summary['vus_spearman_m5_vs_alphamissense']:.3f}</b>.
+<b>Summary.</b> This report maps <b>{km['total_canonical_missense']:,}</b> canonical ClinVar missense SNVs across <code>TP53</code>, <code>PTEN</code>, <code>BRCA1</code>, <code>GRIN2B</code>, and <code>MSH2</code> with <b>{km['total_af_hg38_concordance_pct']:.2f}%</b> concordance against <code>AlphaFold hg38</code>. Under strict <code>K=5</code> Leave-One-Gene-Out evaluation (<code>n = {km['benchmark_n_total']:,}</code>; {km['benchmark_n_plp']:,} P/LP vs. {km['benchmark_n_blb']:,} B/LB), the gated phylogenetic and holo-structure model (<code>M5</code>) achieves pooled AUROC <b>{km['logo_auroc_M5_Gated_Phylo_Holo3D']:.4f}</b> (variant CI <code>{km['logo_auroc_M5_var_ci_lo']:.4f}–{km['logo_auroc_M5_var_ci_hi']:.4f}</code>; gene-cluster CI <code>{km['logo_auroc_M5_gene_ci_lo']:.4f}–{km['logo_auroc_M5_gene_ci_hi']:.4f}</code>), with nested Platt Brier <b>{km['m5_brier_platt']:.4f}</b> and ECE <b>{km['m5_ece_platt']:.4f}</b>. On the untouched external validation cohort (<code>VHL</code> + <code>MLH1</code>, <code>n = {km['external_n_eval']:,}</code>), frozen <code>M5</code> achieves AUROC <b>{km['external_auroc_M5']:.4f}</b>. Across <b>{km['n_vus_total']:,}</b> real ClinVar missense VUS scored strictly out-of-fold, <code>M5</code> correlates with <code>AlphaMissense v6</code> at Spearman ρ = <b>{km['vus_spearman_m5_vs_alphamissense']:.4f}</b>.
 </p>
 
 <div class="table-wrap">
@@ -264,19 +367,19 @@ def main() -> int:
         <th>Missense Mapped</th>
         <th>LOGO n</th>
         <th>M5 AUROC</th>
-        <th>AlphaMissense v6</th>
+        <th>Platt Brier / ECE</th>
+        <th>Ext AUROC (VHL+MLH1)</th>
         <th>VUS Triaged</th>
-        <th>IDR Traps Cut</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td class="val">{summary['total_canonical_missense']:,}</td>
-        <td class="val">{summary['benchmark_n_total']:,}</td>
-        <td class="val">{summary['logo_auroc_M5_Gated_Phylo_Holo3D']:.4f}</td>
-        <td class="val">{summary['logo_auroc_M6_AlphaMissense_Ref']:.4f}</td>
-        <td class="val">{summary['n_vus_total']:,}</td>
-        <td class="val">{summary['total_idr_false_contacts_res']:,}</td>
+        <td class="val">{km['total_canonical_missense']:,}</td>
+        <td class="val">{km['benchmark_n_total']:,}</td>
+        <td class="val">{km['logo_auroc_M5_Gated_Phylo_Holo3D']:.4f}</td>
+        <td class="val">{km['m5_brier_platt']:.4f} / {km['m5_ece_platt']:.4f}</td>
+        <td class="val">{km['external_auroc_M5']:.4f}</td>
+        <td class="val">{km['n_vus_total']:,}</td>
       </tr>
     </tbody>
   </table>
@@ -285,54 +388,62 @@ def main() -> int:
 <div class="toc">
   <h2 id="table_of_contents">Table of contents</h2>
   <div class="toc-links">
-    <a href="#sec-1">1. Three-layer coordinate forensics</a><br>
+    <a href="#sec-1">1. Coordinate forensics and orthology provenance</a><br>
     <a href="#sec-2">2. Phylogenetics: paralog contamination and LBA</a><br>
-    <a href="#sec-3">3. AlphaFold v6 gating and wwPDB holo complexes</a><br>
-    <a href="#sec-4">4. Strict Leave-One-Gene-Out benchmark</a><br>
-    <a href="#sec-5">5. Clinical VUS triage (Bayesian Tavtigian ACMG)</a><br>
+    <a href="#sec-3">3. Hardened mmCIF, AlphaFold gating, and CMH holo enrichment</a><br>
+    <a href="#sec-4">4. Strict LOGO benchmark, calibration, and likelihood ratios</a><br>
+    <a href="#sec-ext">5. Independent external validation (VHL + MLH1)</a><br>
+    <a href="#sec-6">6. Zero-double-counting VUS research priority triage (all 5 genes)</a><br>
   </div>
 </div>
 
-<h2 id="sec-1">1. Three-layer coordinate forensics</h2>
-<p>Each ClinVar SNV mentioning the 5 target genes was spliced on the canonical <code>MANE Select</code> strand, checked for an ATG start codon, in-frame terminal stop, and 100.0% amino-acid identity across Ensembl, UniProt, and AlphaFold DB v6, then verified against <code>AF-*-F1-hg38.csv</code>.</p>
+<h2 id="sec-1">1. Coordinate forensics and orthology provenance</h2>
+<p>Each ClinVar SNV was translated on the canonical <code>MANE Select</code> strand, cross-checked against UniProt and AlphaFold DB, and verified against <code>AF-*-F1-hg38.csv</code>. Ortholog sequences were audited for <code>Swiss-Prot</code> vs. <code>TrEMBL</code> provenance, optional <code>Ensembl Compara</code> confirmation, and a local <code>BLOSUM62</code> paralog-margin guard.</p>
 {t_ch1}
+{t_orth}
 
 <h2 id="sec-2">2. Phylogenetics: paralog contamination (H1) and LBA / over-trimming (H2)</h2>
 <figure>
   <img src="figures/fig1_phylo_lba_paralog_audit.png" alt="Figure 1: Phylogenetic LBA and Paralog Audit">
-  <figcaption><b>Figure 1.</b> MAFFT L-INS-i and IQ-TREE v2.4.0 audit on the <code>TP53/TP63/TP73</code> family (Panels A-B) and site Shannon entropy shifts after adding human out-paralogs across all 5 genes (Panels C-D). <a href="figures/fig1_phylo_lba_paralog_audit.svg" target="_blank">[Vector SVG]</a></figcaption>
+  <figcaption><b>Figure 1.</b> MAFFT L-INS-i and IQ-TREE v2.4.0 audit on the <code>TP53/TP63/TP73</code> family (Panels A-B, corrected terminal tip counts) and site Shannon entropy shifts after adding human out-paralogs across all 5 primary genes (Panels C-D). <a href="figures/fig1_phylo_lba_paralog_audit.svg" target="_blank">[Vector SVG]</a></figcaption>
 </figure>
 {t_par}
 {t_lba}
 
-<h2 id="sec-3">3. AlphaFold v6 gating and wwPDB holo complexes (H3)</h2>
+<h2 id="sec-3">3. Hardened mmCIF, AlphaFold gating, and CMH holo enrichment (H3)</h2>
+<p>The mmCIF parser handles insertion codes, occupancy-based alternate conformers, and modified polymer amino acids (rescuing <code>SEP</code> in <code>1T29</code> and <code>HYP</code> in <code>1LM8</code>). Self-chain motif ranges are stored as boolean annotations only, removing the covalent peptide-bond 1.33 Å artifact. Holo enrichment is stratified by gene using Cochran–Mantel–Haenszel (CMH) and Breslow–Day homogeneity testing.</p>
 <figure>
   <img src="figures/fig2_alphafold_pae_vs_wwpdb_traps.png" alt="Figure 2: AlphaFold PAE vs wwPDB Traps">
-  <figcaption><b>Figure 2.</b> BRCA1 PAE matrix showing false IDR contacts (Panel A), GRIN2B transmembrane/pore pLDDT topology and burial profile (Panel B), rigid-body Kabsch SVD Cα RMSD across 6 experimental wwPDB complexes (Panel C), and pathogenic enrichment inside ≤6 Å holo functional shells (Panel D). <a href="figures/fig2_alphafold_pae_vs_wwpdb_traps.svg" target="_blank">[Vector SVG]</a></figcaption>
+  <figcaption><b>Figure 2.</b> BRCA1 PAE matrix showing false IDR contacts (Panel A), GRIN2B transmembrane/pore topology (Panel B), Kabsch SVD Cα RMSD across 6 primary wwPDB complexes (Panel C), and non-self holo enrichment with per-gene Fisher OR and CMH stratified test (Panel D). <a href="figures/fig2_alphafold_pae_vs_wwpdb_traps.svg" target="_blank">[Vector SVG]</a></figcaption>
 </figure>
 {t_sup}
 {t_traps}
+{t_holo}
 
-<h2 id="sec-4">4. Strict Leave-One-Gene-Out benchmark</h2>
+<h2 id="sec-4">4. Strict LOGO benchmark, calibration, and likelihood ratios</h2>
 <figure>
-  <img src="figures/fig3_logo_benchmark_and_ablation.png" alt="Figure 3: LOGO Benchmark">
-  <figcaption><b>Figure 3.</b> Out-of-fold ROC (Panel A), Precision-Recall (Panel B), per-gene AUROC across all 5 archetypes (Panel C), and pooled AUROC with 95% bootstrap confidence intervals (Panel D). <a href="figures/fig3_logo_benchmark_and_ablation.svg" target="_blank">[Vector SVG]</a></figcaption>
+  <img src="figures/fig3_logo_benchmark_and_ablation.png" alt="Figure 3: LOGO Benchmark and Calibration">
+  <figcaption><b>Figure 3.</b> Out-of-fold ROC curves (Panel A), nested Platt calibration reliability diagram (Panel B), per-gene LOGO and untouched external validation AUROC heatmap (Panel C), and dual-level uncertainty ablation showing both variant-level and K=5 gene-cluster 95% CIs (Panel D). <a href="figures/fig3_logo_benchmark_and_ablation.svg" target="_blank">[Vector SVG]</a></figcaption>
 </figure>
 {t_bm}
 {t_pw}
+<h3>Calibration summary (nested OOF)</h3>
+{t_cal}
+<h3>Empirical likelihood ratios across score bands</h3>
+{t_lr}
 
-<h2 id="sec-5">5. Clinical VUS triage (Bayesian Tavtigian ACMG, H4)</h2>
-<div class="alert">
-  <b>Clinical disclaimer.</b> Tavtigian point totals here intentionally exclude <code>PM2_Supporting (+1)</code> because external <code>gnomAD v4.1</code> allele-frequency absence must be verified before clinical reporting.
-</div>
+{ext_section}
+
+<h2 id="sec-6">6. Zero-double-counting VUS research priority triage (all 5 genes)</h2>
+<p>Every VUS in gene <code>G</code> is scored strictly out-of-fold using the LOGO model trained without gene <code>G</code>. Below are the top 5 candidates per gene (25 total across <code>BRCA1</code>, <code>GRIN2B</code>, <code>MSH2</code>, <code>PTEN</code>, and <code>TP53</code>). Structural context is reported separately without stacking <code>PM1</code> points onto <code>M5</code>.</p>
 <figure>
-  <img src="figures/fig4_clinical_vus_3d_phylo_triage.png" alt="Figure 4: Clinical VUS Triage">
-  <figcaption><b>Figure 4.</b> 2D evolutionary and structural prioritization landscape across {summary['n_vus_total']:,} real ClinVar missense VUS (Panel A), alongside per-gene tier composition and Spearman concordance with AlphaMissense v6 (Panel B). <a href="figures/fig4_clinical_vus_3d_phylo_triage.svg" target="_blank">[Vector SVG]</a></figcaption>
+  <img src="figures/fig4_clinical_vus_3d_phylo_triage.png" alt="Figure 4: Research Priority Triage">
+  <figcaption><b>Figure 4.</b> 2D evolutionary and structural prioritization landscape across {km['n_vus_total']:,} real ClinVar missense VUS (Panel A), alongside per-gene research tier composition and Spearman concordance with AlphaMissense v6 (Panel B). <a href="figures/fig4_clinical_vus_3d_phylo_triage.svg" target="_blank">[Vector SVG]</a></figcaption>
 </figure>
 {t_top}
 
 <footer>
-  Generated by <code>src/06_build_report.py</code> &middot; Offline reproducible pipeline &middot; 300 DPI PNG + vector SVG<br>
+  Generated by <code>src/06_build_report.py</code> &middot; Research Use Only &middot; 300 DPI PNG + vector SVG<br>
   <a href="https://github.com/Mojtaba20011/protein-vus-phylo-3d-mapper">Source repository</a>
 </footer>
 

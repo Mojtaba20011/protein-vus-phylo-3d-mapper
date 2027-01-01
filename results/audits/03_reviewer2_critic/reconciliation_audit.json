@@ -1,200 +1,362 @@
 {
   "schema_version": "3.0",
-  "stage": "03_reviewer2_critic",
-  "project_dir": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\protein-vus-phylo-3d-mapper",
+  "project": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\protein-vus-phylo-3d-mapper",
   "severity_counts": {
     "BLOCKER": 0,
     "MAJOR": 0,
     "MINOR": 0
   },
+  "checks_passed": 60,
+  "checks_total": 60,
   "blockers": [],
-  "handoff_items": {
-    "tracked_file_sha256": {
-      "docs/PIPELINE_SPEC.md": "0122b6f4ebdc54cc4cf02df15802f4b1f73135d085cb33d350d92d533e15291d",
-      "docs/STUDY_DESIGN.md": "e7cb97302d13e8ef04e4fec081e66c16347908dd473a691d0fa35b4b6486da1f",
-      "README.md": "ee6e43f9ecd1591ae7e5a9e129e9cce092966a1b835b93fc2a1a3338f12f35f5",
-      "results/figures/fig1_phylo_lba_paralog_audit.png": "303f6e58617bf86bbc6f7573d2303dd8b7439d331dbb3ff00af347fa361bbe5b",
-      "results/figures/fig1_phylo_lba_paralog_audit.svg": "6ea5edb7f1b535d400e9bcb567e9d5a700b0569bc706e8c5b8d02488a2a87254",
-      "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png": "e68d286a2ba337cba798c8a8300b698c0639eb76a2b4840cceae9cc682f0848f",
-      "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.svg": "c2a8f5b269d72d221a5c7502428d63ca1199b26a2ecd868e87fea87a6ccd6211",
-      "results/figures/fig3_logo_benchmark_and_ablation.png": "1b99ecae321ef8d0e6327fa8ecc4a3aae66ac48429debfab7a9e80d04a703c35",
-      "results/figures/fig3_logo_benchmark_and_ablation.svg": "d53d9001212462b3b41365431d5f50ced31920283f19e3e05f2c9dbab2e60f0d",
-      "results/figures/fig4_clinical_vus_3d_phylo_triage.png": "c7936a1cfd71607791c195d6b06dc41920f7d45cc85f94a8e12ac2ecaa012d85",
-      "results/figures/fig4_clinical_vus_3d_phylo_triage.svg": "49f37e4cc2f0e9483ecd3a716cd767148e9c5680e3037a1e9961289df9c46b32",
-      "results/report.html": "a6172034426452fdae5339438120b3e8d2d694b86598bee543c8ad365d119df2",
-      "results/tables/ch1_coordinate_forensics_summary.csv": "129c9643499b5082729c130509207a37dd8da0cd76a57b2dec4105ce1a90c43e",
-      "results/tables/clinvar_vus_prioritized_full.csv": "feeff9345da955d0282ee282dcd230f7206853aeedd456c0277cfbb895edaa98",
-      "results/tables/iqtree_gene_models.csv": "ad4da3ae1c3818488a642000755dde2e87ce15afed5db26727527e54e9cdf03e",
-      "results/tables/logo_model_benchmark.csv": "99077353fd94037a0873337ab3600397a06ad7022d677ea8f33046985f1519b7",
-      "results/tables/logo_pairwise_tests.csv": "90fee987f4c98ce24227d54dea383fd5c437b31758ec701716d59eae0df1f492",
-      "results/tables/paralog_conservation_audit.csv": "7419296f3b9fdb9b2244a0736f7d5e8467ee6f23ec53774d0d6a81b56dc11445",
-      "results/tables/per_gene_logo_performance.csv": "0207c567a3ea34ca3826bcf20d971a7d521bed15c911c0f4543866d788597eaf",
-      "results/tables/phylo_trimming_lba_audit.csv": "bedb7ff2929814f5994dee2ae85c86cf29de75080a4ba700fa2f17340d8e7ab3",
-      "results/tables/pipeline_summary_metrics.json": "d4c9fe89fad0de19371fd3ea9b22cece4da32b24739ac0fd6958dae57db2b6eb",
-      "results/tables/structural_superposition_summary.csv": "e330dd0e25925fda06e4d91a306870b6a0d74ed6552b91ed78f2bab7432704a8",
-      "results/tables/structural_traps_audit.csv": "2a20e22ecd464b26b557c90f85873cc7708bf23d8abd4e5ac632d77973c392d1",
-      "results/tables/top_actionable_vus_candidates.csv": "1e0d20659c54d493a4ae3b521a646d9f08937479e566df44a7d2d0c32049f3e7",
-      "src/01_fetch_and_verify.py": "10a27f11509fc6d180ac343d576bb3fd39510d86a1c0d0a11595ee4f95c57096",
-      "src/02_msa_phylo_conservation.py": "acaf6927539679c03f6d240c2c2d8627cdbbc5554e860a11ee47e43764daf649",
-      "src/03_structural_3d_mapping.py": "9dcd3b0c11a9c633776e50d0d683c2ecda2cebbe7b6fd764f127d7f37b354e0b",
-      "src/04_vus_benchmark_triage.py": "1ed300171a2e0057b4f8d2d2de767731da7fd46a18e22fc0669c8dcdb9948e27",
-      "src/05_generate_figures.py": "1edf4dc2a4c0b70c1de49fbe7e003c6ae5ecb2fcc0333f2fae69bcb714875f71",
-      "src/06_build_report.py": "5e3897c9e06ae45aec3512d6311ad4217cc0f7a01c61caef5de59548ebf7e16f",
-      "src/07_scientific_audit.py": "8e497ff4a9429fce2184fbfc28754f8c81f7cfad95db52b09742eaa608bc664b"
+  "majors": [],
+  "minors": [],
+  "checks": [
+    {
+      "check": "key_metrics_exists",
+      "pass": true,
+      "detail": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\protein-vus-phylo-3d-mapper\\results\\tables\\key_metrics.json"
     },
-    "unresolved_blockers": 0
-  },
-  "discovered_audit_ledgers": {
-    "stage1_forensics": [],
-    "stage2_hypothesis": [
-      "results/audits/02_hypothesis_auditor/hypothesis_audit_report.json"
-    ],
-    "critic_reports": [
-      "results/audits/03_reviewer2_critic/reviewer2_critic_report.md"
-    ]
-  },
-  "issues": [],
-  "figure_format_audit": {
-    "fig1_phylo_lba_paralog_audit": {
-      "png_kb": 686.0,
-      "has_svg": true,
-      "has_pdf": false
+    {
+      "check": "exists::config/panel_config.json",
+      "pass": true,
+      "detail": "size=6651"
     },
-    "fig2_alphafold_pae_vs_wwpdb_traps": {
-      "png_kb": 1404.0,
-      "has_svg": true,
-      "has_pdf": false
+    {
+      "check": "exists::config/dataset_manifest.lock.json",
+      "pass": true,
+      "detail": "size=19790"
     },
-    "fig3_logo_benchmark_and_ablation": {
-      "png_kb": 755.3,
-      "has_svg": true,
-      "has_pdf": false
+    {
+      "check": "exists::requirements.txt",
+      "pass": true,
+      "detail": "size=152"
     },
-    "fig4_clinical_vus_3d_phylo_triage": {
-      "png_kb": 779.2,
-      "has_svg": true,
-      "has_pdf": false
+    {
+      "check": "exists::environment.yml",
+      "pass": true,
+      "detail": "size=342"
+    },
+    {
+      "check": "exists::ruff.toml",
+      "pass": true,
+      "detail": "size=163"
+    },
+    {
+      "check": "exists::Dockerfile",
+      "pass": true,
+      "detail": "size=638"
+    },
+    {
+      "check": "exists::README.md",
+      "pass": true,
+      "detail": "size=18246"
+    },
+    {
+      "check": "exists::docs/STUDY_DESIGN.md",
+      "pass": true,
+      "detail": "size=5643"
+    },
+    {
+      "check": "exists::docs/PIPELINE_SPEC.md",
+      "pass": true,
+      "detail": "size=5284"
+    },
+    {
+      "check": "exists::results/report.html",
+      "pass": true,
+      "detail": "size=45333"
+    },
+    {
+      "check": "exists::results/tables/key_metrics.json",
+      "pass": true,
+      "detail": "size=2843"
+    },
+    {
+      "check": "exists::results/tables/pipeline_summary_metrics.json",
+      "pass": true,
+      "detail": "size=2843"
+    },
+    {
+      "check": "exists::results/tables/ch1_coordinate_forensics_summary.csv",
+      "pass": true,
+      "detail": "size=787"
+    },
+    {
+      "check": "exists::results/tables/external_coordinate_forensics_summary.csv",
+      "pass": true,
+      "detail": "size=581"
+    },
+    {
+      "check": "exists::results/tables/ortholog_provenance_audit.csv",
+      "pass": true,
+      "detail": "size=879"
+    },
+    {
+      "check": "exists::results/tables/paralog_conservation_audit.csv",
+      "pass": true,
+      "detail": "size=747"
+    },
+    {
+      "check": "exists::results/tables/iqtree_gene_models.csv",
+      "pass": true,
+      "detail": "size=497"
+    },
+    {
+      "check": "exists::results/tables/phylo_trimming_lba_audit.csv",
+      "pass": true,
+      "detail": "size=1117"
+    },
+    {
+      "check": "exists::results/tables/structural_superposition_summary.csv",
+      "pass": true,
+      "detail": "size=1125"
+    },
+    {
+      "check": "exists::results/tables/external_structural_superposition.csv",
+      "pass": true,
+      "detail": "size=590"
+    },
+    {
+      "check": "exists::results/tables/structural_traps_audit.csv",
+      "pass": true,
+      "detail": "size=772"
+    },
+    {
+      "check": "exists::results/tables/logo_model_benchmark.csv",
+      "pass": true,
+      "detail": "size=866"
+    },
+    {
+      "check": "exists::results/tables/logo_pairwise_tests.csv",
+      "pass": true,
+      "detail": "size=588"
+    },
+    {
+      "check": "exists::results/tables/per_gene_logo_performance.csv",
+      "pass": true,
+      "detail": "size=461"
+    },
+    {
+      "check": "exists::results/tables/model_calibration_summary.csv",
+      "pass": true,
+      "detail": "size=1069"
+    },
+    {
+      "check": "exists::results/tables/model_likelihood_ratios.csv",
+      "pass": true,
+      "detail": "size=841"
+    },
+    {
+      "check": "exists::results/tables/external_validation_summary.csv",
+      "pass": true,
+      "detail": "size=1360"
+    },
+    {
+      "check": "exists::results/tables/holo_enrichment_stratified.csv",
+      "pass": true,
+      "detail": "size=2122"
+    },
+    {
+      "check": "exists::results/tables/clinvar_vus_prioritized_full.csv",
+      "pass": true,
+      "detail": "size=3429546"
+    },
+    {
+      "check": "exists::results/tables/top_actionable_vus_candidates.csv",
+      "pass": true,
+      "detail": "size=5693"
+    },
+    {
+      "check": "exists::results/audits/02_hypothesis_auditor/hypothesis_audit_report.json",
+      "pass": true,
+      "detail": "size=4334"
+    },
+    {
+      "check": "exists::results/audits/02_hypothesis_auditor/hypothesis_perturbation_matrix.csv",
+      "pass": true,
+      "detail": "size=982"
+    },
+    {
+      "check": "exists::results/demo_triage/prioritized_variants.csv",
+      "pass": true,
+      "detail": "size=3291"
+    },
+    {
+      "check": "exists::results/demo_triage/triage_summary.json",
+      "pass": true,
+      "detail": "size=796"
+    },
+    {
+      "check": "exists::results/demo_triage/structural_interpretation_report.html",
+      "pass": true,
+      "detail": "size=4557"
+    },
+    {
+      "check": "exists::results/demo_triage/chimerax_visualize.cxc",
+      "pass": true,
+      "detail": "size=1255"
+    },
+    {
+      "check": "exists::results/figures/fig1_phylo_lba_paralog_audit.png",
+      "pass": true,
+      "detail": "size=706592"
+    },
+    {
+      "check": "exists::results/figures/fig1_phylo_lba_paralog_audit.svg",
+      "pass": true,
+      "detail": "size=92724"
+    },
+    {
+      "check": "exists::results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png",
+      "pass": true,
+      "detail": "size=1441075"
+    },
+    {
+      "check": "exists::results/figures/fig2_alphafold_pae_vs_wwpdb_traps.svg",
+      "pass": true,
+      "detail": "size=273958"
+    },
+    {
+      "check": "exists::results/figures/fig3_logo_benchmark_and_ablation.png",
+      "pass": true,
+      "detail": "size=778814"
+    },
+    {
+      "check": "exists::results/figures/fig3_logo_benchmark_and_ablation.svg",
+      "pass": true,
+      "detail": "size=146054"
+    },
+    {
+      "check": "exists::results/figures/fig4_clinical_vus_3d_phylo_triage.png",
+      "pass": true,
+      "detail": "size=921421"
+    },
+    {
+      "check": "exists::results/figures/fig4_clinical_vus_3d_phylo_triage.svg",
+      "pass": true,
+      "detail": "size=952395"
+    },
+    {
+      "check": "paralog_no_nan_ml_rate",
+      "pass": true,
+      "detail": "n_nan=0"
+    },
+    {
+      "check": "iqtree_pi_sites_positive",
+      "pass": true,
+      "detail": "[180, 43, 1218, 117, 250]"
+    },
+    {
+      "check": "lba_n_tips_reasonable",
+      "pass": true,
+      "detail": "[21, 22, 22, 21]"
+    },
+    {
+      "check": "no_covalent_motif_artifacts",
+      "pass": true,
+      "detail": "count_lt_1.8A=0"
+    },
+    {
+      "check": "bootstrap_p_floor_consistent",
+      "pass": true,
+      "detail": "bad=[]"
+    },
+    {
+      "check": "km_m5_auroc_sync",
+      "pass": true,
+      "detail": "0.9176 vs 0.9176"
+    },
+    {
+      "check": "readme_has_m5_auroc",
+      "pass": true,
+      "detail": "expected 0.9176 in README.md"
+    },
+    {
+      "check": "report_has_m5_auroc",
+      "pass": true,
+      "detail": "expected 0.9176 in report.html"
+    },
+    {
+      "check": "readme_no_reviewer2_badge",
+      "pass": true,
+      "detail": "must stay local-only"
+    },
+    {
+      "check": "readme_has_total_vus",
+      "pass": true,
+      "detail": "expected 5,562"
+    },
+    {
+      "check": "report_has_all_5_genes",
+      "pass": true,
+      "detail": "all 5 genes in report.html"
+    },
+    {
+      "check": "report_has_top_vus_all_5_genes",
+      "pass": true,
+      "detail": "all 5 genes in report tables"
+    },
+    {
+      "check": "zero_double_counting_audit",
+      "pass": true,
+      "detail": "all rows tagged NONE"
+    },
+    {
+      "check": "readme_has_ruo",
+      "pass": true,
+      "detail": "explicit RUO boundary in README.md"
+    },
+    {
+      "check": "report_has_ruo",
+      "pass": true,
+      "detail": "explicit RUO boundary in report.html"
     }
-  },
-  "table_sha256_prefix16": {
-    "ch1_coordinate_forensics_summary.csv": "129c9643499b5082",
-    "clinvar_vus_prioritized_full.csv": "feeff9345da955d0",
-    "iqtree_gene_models.csv": "ad4da3ae1c381848",
-    "logo_model_benchmark.csv": "99077353fd94037a",
-    "logo_pairwise_tests.csv": "90fee987f4c98ce2",
-    "paralog_conservation_audit.csv": "7419296f3b9fdb9b",
-    "per_gene_logo_performance.csv": "0207c567a3ea34ca",
-    "phylo_trimming_lba_audit.csv": "bedb7ff2929814f5",
-    "pipeline_summary_metrics.json": "d4c9fe89fad0de19",
-    "structural_superposition_summary.csv": "e330dd0e25925fda",
-    "structural_traps_audit.csv": "2a20e22ecd464b26",
-    "top_actionable_vus_candidates.csv": "1e0d20659c54d493"
-  },
+  ],
   "tracked_file_sha256": {
-    "docs/PIPELINE_SPEC.md": "0122b6f4ebdc54cc4cf02df15802f4b1f73135d085cb33d350d92d533e15291d",
-    "docs/STUDY_DESIGN.md": "e7cb97302d13e8ef04e4fec081e66c16347908dd473a691d0fa35b4b6486da1f",
-    "README.md": "ee6e43f9ecd1591ae7e5a9e129e9cce092966a1b835b93fc2a1a3338f12f35f5",
-    "results/figures/fig1_phylo_lba_paralog_audit.png": "303f6e58617bf86bbc6f7573d2303dd8b7439d331dbb3ff00af347fa361bbe5b",
-    "results/figures/fig1_phylo_lba_paralog_audit.svg": "6ea5edb7f1b535d400e9bcb567e9d5a700b0569bc706e8c5b8d02488a2a87254",
-    "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png": "e68d286a2ba337cba798c8a8300b698c0639eb76a2b4840cceae9cc682f0848f",
-    "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.svg": "c2a8f5b269d72d221a5c7502428d63ca1199b26a2ecd868e87fea87a6ccd6211",
-    "results/figures/fig3_logo_benchmark_and_ablation.png": "1b99ecae321ef8d0e6327fa8ecc4a3aae66ac48429debfab7a9e80d04a703c35",
-    "results/figures/fig3_logo_benchmark_and_ablation.svg": "d53d9001212462b3b41365431d5f50ced31920283f19e3e05f2c9dbab2e60f0d",
-    "results/figures/fig4_clinical_vus_3d_phylo_triage.png": "c7936a1cfd71607791c195d6b06dc41920f7d45cc85f94a8e12ac2ecaa012d85",
-    "results/figures/fig4_clinical_vus_3d_phylo_triage.svg": "49f37e4cc2f0e9483ecd3a716cd767148e9c5680e3037a1e9961289df9c46b32",
-    "results/report.html": "a6172034426452fdae5339438120b3e8d2d694b86598bee543c8ad365d119df2",
-    "results/tables/ch1_coordinate_forensics_summary.csv": "129c9643499b5082729c130509207a37dd8da0cd76a57b2dec4105ce1a90c43e",
-    "results/tables/clinvar_vus_prioritized_full.csv": "feeff9345da955d0282ee282dcd230f7206853aeedd456c0277cfbb895edaa98",
-    "results/tables/iqtree_gene_models.csv": "ad4da3ae1c3818488a642000755dde2e87ce15afed5db26727527e54e9cdf03e",
-    "results/tables/logo_model_benchmark.csv": "99077353fd94037a0873337ab3600397a06ad7022d677ea8f33046985f1519b7",
-    "results/tables/logo_pairwise_tests.csv": "90fee987f4c98ce24227d54dea383fd5c437b31758ec701716d59eae0df1f492",
-    "results/tables/paralog_conservation_audit.csv": "7419296f3b9fdb9b2244a0736f7d5e8467ee6f23ec53774d0d6a81b56dc11445",
-    "results/tables/per_gene_logo_performance.csv": "0207c567a3ea34ca3826bcf20d971a7d521bed15c911c0f4543866d788597eaf",
-    "results/tables/phylo_trimming_lba_audit.csv": "bedb7ff2929814f5994dee2ae85c86cf29de75080a4ba700fa2f17340d8e7ab3",
-    "results/tables/pipeline_summary_metrics.json": "d4c9fe89fad0de19371fd3ea9b22cece4da32b24739ac0fd6958dae57db2b6eb",
-    "results/tables/structural_superposition_summary.csv": "e330dd0e25925fda06e4d91a306870b6a0d74ed6552b91ed78f2bab7432704a8",
-    "results/tables/structural_traps_audit.csv": "2a20e22ecd464b26b557c90f85873cc7708bf23d8abd4e5ac632d77973c392d1",
-    "results/tables/top_actionable_vus_candidates.csv": "1e0d20659c54d493a4ae3b521a646d9f08937479e566df44a7d2d0c32049f3e7",
-    "src/01_fetch_and_verify.py": "10a27f11509fc6d180ac343d576bb3fd39510d86a1c0d0a11595ee4f95c57096",
-    "src/02_msa_phylo_conservation.py": "acaf6927539679c03f6d240c2c2d8627cdbbc5554e860a11ee47e43764daf649",
-    "src/03_structural_3d_mapping.py": "9dcd3b0c11a9c633776e50d0d683c2ecda2cebbe7b6fd764f127d7f37b354e0b",
-    "src/04_vus_benchmark_triage.py": "1ed300171a2e0057b4f8d2d2de767731da7fd46a18e22fc0669c8dcdb9948e27",
-    "src/05_generate_figures.py": "1edf4dc2a4c0b70c1de49fbe7e003c6ae5ecb2fcc0333f2fae69bcb714875f71",
-    "src/06_build_report.py": "5e3897c9e06ae45aec3512d6311ad4217cc0f7a01c61caef5de59548ebf7e16f",
-    "src/07_scientific_audit.py": "8e497ff4a9429fce2184fbfc28754f8c81f7cfad95db52b09742eaa608bc664b"
-  },
-  "ground_truth_snapshots": {
-    "pipeline_summary_metrics.json": {
-      "n_genes": 5,
-      "genes": [
-        "BRCA1",
-        "GRIN2B",
-        "MSH2",
-        "PTEN",
-        "TP53"
-      ],
-      "total_canonical_missense": 13391,
-      "benchmark_n_total": 2147,
-      "benchmark_n_plp": 1065,
-      "benchmark_n_blb": 1082,
-      "n_vus_total": 5562,
-      "n_conflicting_total": 4565,
-      "logo_auroc_M1_Biochem": 0.695,
-      "logo_auroc_M2_Paralog_MSA": 0.9184,
-      "logo_auroc_M3_Clean_Phylo": 0.8732,
-      "logo_auroc_M4_Naive_AF3D": 0.904,
-      "logo_auroc_M5_Gated_Phylo_Holo3D": 0.9377,
-      "logo_auroc_M6_AlphaMissense_Ref": 0.9619,
-      "vus_spearman_m5_vs_alphamissense": 0.7554,
-      "vus_spearman_p": 0.0,
-      "vus_tier_counts": {
-        "Tier4_BenignLeaning": 2595,
-        "Tier3_Indeterminate_VUS": 2004,
-        "Tier2_Moderate_Suspicion": 692,
-        "Tier1_HighPriority_Assay": 271
-      },
-      "vus_tier_by_gene": {
-        "BRCA1": {
-          "Tier1_HighPriority_Assay": 53,
-          "Tier2_Moderate_Suspicion": 124,
-          "Tier3_Indeterminate_VUS": 250,
-          "Tier4_BenignLeaning": 1516
-        },
-        "GRIN2B": {
-          "Tier1_HighPriority_Assay": 26,
-          "Tier2_Moderate_Suspicion": 41,
-          "Tier3_Indeterminate_VUS": 232,
-          "Tier4_BenignLeaning": 261
-        },
-        "MSH2": {
-          "Tier1_HighPriority_Assay": 87,
-          "Tier2_Moderate_Suspicion": 212,
-          "Tier3_Indeterminate_VUS": 913,
-          "Tier4_BenignLeaning": 488
-        },
-        "PTEN": {
-          "Tier1_HighPriority_Assay": 62,
-          "Tier2_Moderate_Suspicion": 208,
-          "Tier3_Indeterminate_VUS": 420,
-          "Tier4_BenignLeaning": 88
-        },
-        "TP53": {
-          "Tier1_HighPriority_Assay": 43,
-          "Tier2_Moderate_Suspicion": 107,
-          "Tier3_Indeterminate_VUS": 189,
-          "Tier4_BenignLeaning": 242
-        }
-      },
-      "total_idr_false_contacts_res": 65,
-      "total_blb_idr_false_contacts": 13,
-      "mean_kabsch_rmsd_A": 1.782,
-      "max_kabsch_rmsd_A": 3.035,
-      "min_kabsch_rmsd_A": 0.688,
-      "mean_paralog_delta_entropy": 0.2366,
-      "total_af_hg38_concordance_pct": 100.0,
-      "total_alt_isoform_pitfall": 149,
-      "total_overlap_gene_pitfall": 82,
-      "n_phylo_designs": 4
-    }
+    "config/panel_config.json": "c88fcc89814d2945b5159047f4355a632550cbfbc58535f7da9f7ae854daf5de",
+    "config/dataset_manifest.lock.json": "b645e7515af6d6edb2085f7d1ab6340824cea6401df84623f0e4b30111f63b7b",
+    "requirements.txt": "29de66f2b4342f01e54d734aac87176558b0b3c04ba7b952b7c472021dd8ef5b",
+    "environment.yml": "1eb53e7eecc7c15b3093989e0c6186c5dee192d74fb1fada91fccf4e1bf773b7",
+    "ruff.toml": "bff24839ff51d7686325146e9fbca9d82667edf2e4dee750b4260c0abb99c17b",
+    "Dockerfile": "1c933132d6872c370df034e30073d73d7da9e57582386641c766c23be32bf5d1",
+    "README.md": "0da76cc2a836590debf193d585aaeddf9b19360281dfb4129bc915ab5c129ed6",
+    "docs/STUDY_DESIGN.md": "1298b5cb135b7a88138adab3bfe974dc13f3d742a840764df3d883bc441756b1",
+    "docs/PIPELINE_SPEC.md": "85e272b893ee1a8d7b844dacd4bc192b551e9a870d67a305a329c79b2016e58a",
+    "results/report.html": "4a83cb8cd28f52e3cff6e5905b3fa13a32dac9e80f2907039dedc21e25656216",
+    "results/tables/key_metrics.json": "0a4aacbae4ecd644dd9f92a86c75f6a6955f6cf0790a7cc456e47a529121ef93",
+    "results/tables/pipeline_summary_metrics.json": "0a4aacbae4ecd644dd9f92a86c75f6a6955f6cf0790a7cc456e47a529121ef93",
+    "results/tables/ch1_coordinate_forensics_summary.csv": "987a45eea3977159b6ab9e92a8dda661cb2fdf65893fe6728e24fd9b6d82a934",
+    "results/tables/external_coordinate_forensics_summary.csv": "7babd524026152a9fb8cdbf8ef3731adaf55bcfb2774582effcdf8c4df7ea252",
+    "results/tables/ortholog_provenance_audit.csv": "1c29fe8858fef1d0b18ed40f89131a5e030508997b77691d6acf3c98d6e8fd0b",
+    "results/tables/paralog_conservation_audit.csv": "4d1fe0f809f2a6289353b3289a68cdd2c19f27bb5ba3af091d2c62ea2672a241",
+    "results/tables/iqtree_gene_models.csv": "a6fc3759639d596649f083c4f5ea98879fd28e0ad03e3dddf2ebf7653e35e84f",
+    "results/tables/phylo_trimming_lba_audit.csv": "244878b02faa0bc5e6e6dfb2fe0a55ca97af579d69ec79b308b7ca0c9ea7051d",
+    "results/tables/structural_superposition_summary.csv": "5702dcbb7a63ff4f04620a6d10d902a4a565d01576c055fc9ff97e44cca64476",
+    "results/tables/external_structural_superposition.csv": "1ca2d37b9249d7f814f142157e1f88b641e1de45431bfcadb0ad86a2d8ef6dd2",
+    "results/tables/structural_traps_audit.csv": "da40f2b70381cc9f2dcf4185eb1935f48262328510217374b5b358902981c6b6",
+    "results/tables/logo_model_benchmark.csv": "f57daea62735eb821f79720174cad5b7641605767135e4f0c5ab3d2f37f35dfb",
+    "results/tables/logo_pairwise_tests.csv": "de92be3caae54bbf57740b087bab58e381ae7379c94ac862622b4af1d48c2bc5",
+    "results/tables/per_gene_logo_performance.csv": "357dd28a5c7045432abf55e4ae601fe27ffc84d751887c4843991e11db0a68a0",
+    "results/tables/model_calibration_summary.csv": "a9813cdbf89d1b265ad205b088285f7cdd9d73094022b98bc8c9030baf8fd3c1",
+    "results/tables/model_likelihood_ratios.csv": "dbb98524eafd2451eaa36e08ca0e4b0d90494c4bbf1066b16d2cf428ee81abc6",
+    "results/tables/external_validation_summary.csv": "6a6a082d82753e9c988da868c08c0b3740728f12ef323807fcdadf1f513cbbb4",
+    "results/tables/holo_enrichment_stratified.csv": "b7466c26b9c88be4f3d3738db4fb2a32e1da42a3b108839aa68f073cab6766cf",
+    "results/tables/clinvar_vus_prioritized_full.csv": "80fff49384f46fb13f3067eed42c24d0d317be96e7d73139ffa9870a0765818e",
+    "results/tables/top_actionable_vus_candidates.csv": "8b28a6c2e00e87e5e60ceef00cb01d4bfd92ca4e9e210aac4d9d11791133310e",
+    "results/audits/02_hypothesis_auditor/hypothesis_audit_report.json": "a7208299e4b1abb3dbcf0464faa5fe3352402216b99120778403ac452258c9f0",
+    "results/audits/02_hypothesis_auditor/hypothesis_perturbation_matrix.csv": "35c4608914d451cbfebb41cb247b7d8606086e4fd93134ac2f642f22d80e31f4",
+    "results/demo_triage/prioritized_variants.csv": "4fd4dafd94e533e76207f7c26a78472ab6191a7b9598b7b751ffc25969830203",
+    "results/demo_triage/triage_summary.json": "9f4e1ba8a01c8dcda3414bf9d6a474b4325e79cdbb8880f69875be06fff83be1",
+    "results/demo_triage/structural_interpretation_report.html": "d3df8e62e28cc05d55c6c3cfcc683e07b6158f406e54b9d5fef29793d08e604a",
+    "results/demo_triage/chimerax_visualize.cxc": "a873c5de0e0b9567c07f11b5d8f2a827f18b1a75c721b82a56bf1dbfc743e615",
+    "results/figures/fig1_phylo_lba_paralog_audit.png": "56a1d96abb759292e1917bd8a06e222124d393861e70f013078eeb6e2c8b1e2b",
+    "results/figures/fig1_phylo_lba_paralog_audit.svg": "dcd09aab6f86219feb096212b00f10c75520df78aac8ffd528d97b36e283db49",
+    "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.png": "b35a7e3cdc9dac794454df3e144f51a8cfb1f6c4efa77039885cb27db5e997a4",
+    "results/figures/fig2_alphafold_pae_vs_wwpdb_traps.svg": "289606ccf138711c64235db8506ce51fd5c2a9bf0cc6a4e627e5051829a789ce",
+    "results/figures/fig3_logo_benchmark_and_ablation.png": "3313726b971c66832b799d4e4567824f5f57caf847bd2cdee3b40cbd5375eb58",
+    "results/figures/fig3_logo_benchmark_and_ablation.svg": "2b11408ecf883837b9df4281070cca8aef29051727c7ea4fa61c77dce41af064",
+    "results/figures/fig4_clinical_vus_3d_phylo_triage.png": "d386a0c77d6f73485793c2e76949316cfd00efb7ceda8f5d646ebe2ff8238f9e",
+    "results/figures/fig4_clinical_vus_3d_phylo_triage.svg": "0c8607fd3f8b65de59b463d1cdd77886c99f540db71aabb6660aae0720298d28"
   }
 }

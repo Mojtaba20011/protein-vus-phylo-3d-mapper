@@ -1,0 +1,11 @@
+model,score_band,n_variants,n_plp,n_blb,obs_plp_frac,empirical_lr,svi_lr_band
+M5_Nested_Platt,ge_0.85,574,537,37,0.9355,14.7452,PP3_Moderate_Band(+2)
+M5_Nested_Platt,0.65_to_0.85,400,282,118,0.705,2.428,PP3_Supporting_Band(+1)
+M5_Nested_Platt,0.30_to_0.65,420,174,246,0.4143,0.7186,Indeterminate(0)
+M5_Nested_Platt,0.15_to_0.30,196,33,163,0.1684,0.2057,BP4_Moderate_Band(-2)
+M5_Nested_Platt,le_0.15,557,39,518,0.07,0.0765,BP4_Moderate_Band(-2)
+M3_Clean_Phylo_Platt,ge_0.85,81,72,9,0.8889,8.1277,PP3_Moderate_Band(+2)
+M3_Clean_Phylo_Platt,0.65_to_0.85,823,624,199,0.7582,3.1857,PP3_Supporting_Band(+1)
+M3_Clean_Phylo_Platt,0.30_to_0.65,798,276,522,0.3459,0.5372,Indeterminate(0)
+M3_Clean_Phylo_Platt,0.15_to_0.30,286,35,251,0.1224,0.1417,BP4_Moderate_Band(-2)
+M3_Clean_Phylo_Platt,le_0.15,159,58,101,0.3648,0.5834,Indeterminate(0)

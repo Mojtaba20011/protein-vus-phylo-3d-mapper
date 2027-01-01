@@ -1,6 +1,8 @@
-gene,archetype,disease_area,uniprot,refseq_mrna,refseq_prot,enst,chrom,strand,n_exons,cds_nt_len,protein_aa_len,has_atg_start,has_stop_codon,cds_eq_uniprot,alphafold_eq_uniprot,alphafold_version,wwpdb_ids,n_orthologs,n_human_paralogs,paralog_genes
-TP53,DNA-binding Zn2+ TF,Oncology (Li-Fraumeni / Somatic),P04637,NM_000546.6,NP_000537.3,ENST00000269305,17,-1,11,1182,393,True,True,True,True,6,1TUP,16,2,TP63;TP73
-PTEN,Phosphatase (P-loop active site),Oncology / Cowden Syndrome,P60484,NM_000314.8,NP_000305.3,ENST00000371953,10,1,9,1212,403,True,True,True,True,6,1D5R,15,2,TPTE;TPTE2
-BRCA1,IDR-rich Scaffold (RING/BRCT),Hereditary Breast/Ovarian Cancer,P38398,NM_007294.4,NP_009225.1,ENST00000357654,17,-1,23,5592,1863,True,True,True,True,6,1JM7;1T29,13,1,BARD1
-GRIN2B,Transmembrane Ion Channel (NMDA),Neurogenetics (Epilepsy / NDD),Q13224,NM_000834.5,NP_000825.2,ENST00000609686,12,-1,14,4455,1484,True,True,True,True,6,7EU8,16,3,GRIN2A;GRIN2C;GRIN2D
-MSH2,ATPase Repair Clamp (MutS-alpha),Lynch Syndrome / MMR,P43246,NM_000251.3,NP_000242.1,ENST00000233146,2,1,16,2805,934,True,True,True,True,6,2O8B,16,2,MSH6;MSH3
+gene,cohort_role,archetype,disease_area,uniprot,ensg,refseq_mrna,refseq_prot,enst,chrom,strand,n_exons,cds_nt_len,protein_aa_len,has_atg_start,has_stop_codon,cds_eq_uniprot,alphafold_eq_uniprot,alphafold_version,wwpdb_ids,n_orthologs,n_human_paralogs,paralog_genes
+TP53,primary,DNA-binding Zn2+ TF,Oncology (Li-Fraumeni / Somatic),P04637,ENSG00000141510,NM_000546.6,NP_000537.3,ENST00000269305,17,-1,11,1182,393,True,True,True,True,6,1TUP,15,2,TP63;TP73
+PTEN,primary,Phosphatase (P-loop active site),Oncology / Cowden Syndrome,P60484,ENSG00000171862,NM_000314.8,NP_000305.3,ENST00000371953,10,1,9,1212,403,True,True,True,True,6,1D5R,15,2,TPTE;TPTE2
+BRCA1,primary,IDR-rich Scaffold (RING/BRCT),Hereditary Breast/Ovarian Cancer,P38398,ENSG00000012048,NM_007294.4,NP_009225.1,ENST00000357654,17,-1,23,5592,1863,True,True,True,True,6,1JM7;1T29,13,1,BARD1
+GRIN2B,primary,Transmembrane Ion Channel (NMDA),Neurogenetics (Epilepsy / NDD),Q13224,ENSG00000273079,NM_000834.5,NP_000825.2,ENST00000609686,12,-1,14,4455,1484,True,True,True,True,6,7EU8,16,3,GRIN2A;GRIN2C;GRIN2D
+MSH2,primary,ATPase Repair Clamp (MutS-alpha),Lynch Syndrome / MMR,P43246,ENSG00000095002,NM_000251.3,NP_000242.1,ENST00000233146,2,1,16,2805,934,True,True,True,True,6,2O8B,16,2,MSH6;MSH3
+VHL,external_validation,E3 Ubiquitin Ligase Substrate Receptor (pVHL-ElonginB/C),Von Hippel-Lindau Syndrome / Renal Cell Carcinoma,P40337,ENSG00000134086,NM_000551.4,NP_000542.1,ENST00000256474,3,1,3,642,213,True,True,True,True,6,1LM8,16,0,
+MLH1,external_validation,MutL ATPase Mismatch-Repair Subunit,Lynch Syndrome / MMR,P40692,ENSG00000076242,NM_000249.4,NP_000240.1,ENST00000231790,3,1,19,2271,756,True,True,True,True,6,4P7A,16,1,PMS2

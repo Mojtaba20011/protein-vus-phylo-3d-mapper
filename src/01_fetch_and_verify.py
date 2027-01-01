@@ -29,23 +29,26 @@ import hashlib
 import json
 import os
 import re
-import sys
 import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import numpy as np
 import pandas as pd
 import requests
+from Bio.Align import PairwiseAligner, substitution_matrices
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = REPO_ROOT / "data" / "raw"
 PROC_DIR = REPO_ROOT / "data" / "processed"
 TABLES_DIR = REPO_ROOT / "results" / "tables"
 AUDIT_DIR = REPO_ROOT / "results" / "audits" / "01_coordinate_forensics"
+CONFIG_PATH = REPO_ROOT / "config" / "panel_config.json"
+LOCK_PATH = REPO_ROOT / "config" / "dataset_manifest.lock.json"
 
-HEADERS = {"User-Agent": "protein-vus-phylo-3d-mapper/1.0 (bioinformatics portfolio)"}
+HEADERS = {"User-Agent": "protein-vus-phylo-3d-mapper/2.0 (bioinformatics portfolio)"}
 
 GENETIC_CODE: Dict[str, str] = {
     "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L",
@@ -612,17 +615,217 @@ def rev_stars(raw: str) -> int:
     return 0
 
 
+def load_panel_config(config_path: Path) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    cfg = json.loads(config_path.read_text(encoding="utf-8"))
+    primary = []
+    for item in cfg["primary_panel"]:
+        entry = dict(item)
+        entry["cohort_role"] = "primary"
+        entry["paralogs"] = [tuple(p) for p in entry.get("paralogs", [])]
+        primary.append(entry)
+    external = []
+    for item in cfg.get("external_validation_panel", []):
+        entry = dict(item)
+        entry["cohort_role"] = "external_validation"
+        entry["paralogs"] = [tuple(p) for p in entry.get("paralogs", [])]
+        external.append(entry)
+    return primary, external
+
+
+def make_identity_aligner() -> PairwiseAligner:
+    aligner = PairwiseAligner()
+    aligner.mode = "global"
+    aligner.substitution_matrix = substitution_matrices.load("BLOSUM62")
+    aligner.open_gap_score = -10.0
+    aligner.extend_gap_score = -0.5
+    return aligner
+
+
+def sanitize_aa_for_blosum(seq: str) -> str:
+    valid = set("ARNDCQEGHILKMFPSTWYVBZX*")
+    return "".join(c if c in valid else "X" for c in seq.upper())
+
+
+def pairwise_seq_identity(seq_a: str, seq_b: str, aligner: PairwiseAligner) -> float:
+    sa = sanitize_aa_for_blosum(seq_a)
+    sb = sanitize_aa_for_blosum(seq_b)
+    if not sa or not sb:
+        return 0.0
+    aln = aligner.align(sa, sb)[0]
+    matches = 0
+    for (a_s, a_e), (b_s, b_e) in zip(aln.aligned[0], aln.aligned[1]):
+        for i, j in zip(range(a_s, a_e), range(b_s, b_e)):
+            if sa[i] == sb[j]:
+                matches += 1
+    return matches / max(min(len(sa), len(sb)), 1)
+
+
+def fetch_ensembl_compara_ortholog_species(
+    gene: str,
+    ensg: str,
+    verify_only: bool = False,
+) -> Tuple[set[str], str, Optional[Dict[str, Any]]]:
+    """Fetch and cache Ensembl Compara ortholog species names for independent orthology verification."""
+    cache = RAW_DIR / f"ensembl_compara_{gene}.json"
+    url = f"https://rest.ensembl.org/homology/id/human/{ensg}?type=orthologues&format=condensed"
+    if not cache.exists() or cache.stat().st_size == 0:
+        if verify_only:
+            return set(), "unavailable_verify_only", None
+        try:
+            print(f"  [API] ensembl_compara_{gene}.json", flush=True)
+            r = http_get_with_retry(url, headers={"Content-Type": "application/json"}, timeout=45, retries=2)
+            cache.write_text(r.text, encoding="utf-8")
+        except Exception as exc:
+            print(f"  [WARN] Ensembl Compara unavailable for {gene} ({ensg}): {exc}", flush=True)
+            return set(), "api_unavailable", None
+    try:
+        payload = json.loads(cache.read_text(encoding="utf-8"))
+        homologies = payload.get("data", [{}])[0].get("homologies", [])
+        species_set = {
+            str(h.get("species") or (h.get("target", {}) or {}).get("species") or "").lower().replace("_", " ").strip()
+            for h in homologies
+            if h.get("species") or (h.get("target", {}) or {}).get("species")
+        }
+        meta = {
+            "name": cache.name,
+            "rel_path": str(cache.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "url": url,
+            "size_bytes": cache.stat().st_size,
+            "sha256": sha256_file(cache),
+            "status": "verified",
+        }
+        return species_set, "compara_cached", meta
+    except Exception as exc:
+        print(f"  [WARN] Could not parse Ensembl Compara cache for {gene}: {exc}", flush=True)
+        return set(), "parse_error", None
+
+
+def audit_and_filter_orthologs(
+    gene: str,
+    human_acc: str,
+    human_seq: str,
+    orth_entries: List[Dict[str, Any]],
+    paralog_seqs: List[Tuple[str, str]],
+    compara_species: set[str],
+    compara_status: str,
+    aligner: PairwiseAligner,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Verify orthology provenance (Swiss-Prot/TrEMBL, Ensembl Compara, Paralog-Margin Guard)."""
+    kept: List[Dict[str, Any]] = []
+    n_sp = 0
+    n_tr = 0
+    n_compara_confirmed = 0
+    n_non_human = 0
+    n_paralog_margin_pass = 0
+    n_paralog_margin_excluded = 0
+    min_margin: Optional[float] = None
+    max_par_id_seen: Optional[float] = None
+    min_target_id_seen: Optional[float] = None
+
+    for oe in orth_entries:
+        acc = oe["primaryAccession"]
+        org_sci = str(oe.get("organism", {}).get("scientificName", "")).lower().strip()
+        et = str(oe.get("entryType", ""))
+        seq = str(oe.get("sequence", {}).get("value", ""))
+        is_sp = "Swiss-Prot" in et
+
+        if acc == human_acc:
+            kept.append(oe)
+            n_sp += int(is_sp)
+            n_tr += int(not is_sp)
+            continue
+
+        n_non_human += 1
+        # Check Ensembl Compara species match (exact or genus+species prefix)
+        org_norm = org_sci.replace("_", " ")
+        tokens = org_norm.split()
+        org_binom = " ".join(tokens[:2]) if len(tokens) >= 2 else org_norm
+        if org_norm in compara_species or org_binom in compara_species:
+            n_compara_confirmed += 1
+
+        # Paralog-Margin Guard: target identity must exceed max human out-paralog identity
+        id_target = pairwise_seq_identity(seq, human_seq, aligner)
+        if paralog_seqs:
+            id_par_max = max(pairwise_seq_identity(seq, pseq, aligner) for _, pseq in paralog_seqs)
+            margin = id_target - id_par_max
+        else:
+            id_par_max = float("nan")
+            margin = 1.0
+
+        min_target_id_seen = id_target if min_target_id_seen is None else min(min_target_id_seen, id_target)
+        if not np.isnan(id_par_max):
+            max_par_id_seen = id_par_max if max_par_id_seen is None else max(max_par_id_seen, id_par_max)
+            min_margin = margin if min_margin is None else min(min_margin, margin)
+
+        if margin <= 0.0:
+            n_paralog_margin_excluded += 1
+            print(f"    [EXCLUDE ORTHOLOG] {gene} {acc} ({org_sci}): paralog_margin={margin:+.3f} (target={id_target:.3f} <= paralog={id_par_max:.3f})", flush=True)
+            continue
+
+        n_paralog_margin_pass += 1
+        n_sp += int(is_sp)
+        n_tr += int(not is_sp)
+        kept.append(oe)
+
+    summary = {
+        "gene": gene,
+        "n_orthologs_kept": len(kept),
+        "n_non_human_checked": n_non_human,
+        "n_swissprot": n_sp,
+        "n_trembl": n_tr,
+        "pct_swissprot": round(100.0 * n_sp / max(len(kept), 1), 1),
+        "compara_status": compara_status,
+        "n_compara_species_available": len(compara_species),
+        "n_compara_confirmed": n_compara_confirmed,
+        "pct_compara_confirmed": round(100.0 * n_compara_confirmed / max(n_non_human, 1), 1) if compara_species else float("nan"),
+        "n_paralog_margin_pass": n_paralog_margin_pass,
+        "n_paralog_margin_excluded": n_paralog_margin_excluded,
+        "min_target_identity": round(float(min_target_id_seen), 4) if min_target_id_seen is not None else float("nan"),
+        "max_paralog_identity": round(float(max_par_id_seen), 4) if max_par_id_seen is not None else float("nan"),
+        "min_paralog_margin": round(float(min_margin), 4) if min_margin is not None else float("nan"),
+    }
+    return kept, summary
+
+
+def verify_against_lockfile(manifest_files: List[Dict[str, Any]], lock_path: Path) -> None:
+    if not lock_path.exists():
+        raise FileNotFoundError(f"Lockfile missing in --verify-only mode: {lock_path}")
+    lock_data = json.loads(lock_path.read_text(encoding="utf-8"))
+    locked = {f["name"]: f for f in lock_data.get("files", [])}
+    errors: List[str] = []
+    for entry in manifest_files:
+        name = entry["name"]
+        if name not in locked:
+            errors.append(f"UNTRACKED: {name} not present in {lock_path.name}")
+            continue
+        exp = locked[name]
+        if entry["sha256"] != exp["sha256"]:
+            errors.append(f"SHA256_MISMATCH: {name} got={entry['sha256'][:16]} != lock={exp['sha256'][:16]}")
+        if entry["size_bytes"] != exp["size_bytes"]:
+            errors.append(f"SIZE_MISMATCH: {name} got={entry['size_bytes']} != lock={exp['size_bytes']}")
+    if errors:
+        raise RuntimeError(f"Dataset lockfile verification FAILED ({len(errors)} issue(s)):\n  - " + "\n  - ".join(errors))
+    print(f"[LOCK VERIFIED] {len(manifest_files)}/{len(manifest_files)} raw files match {lock_path.name} SHA-256 and byte sizes.", flush=True)
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Stage 01: Fetch, verify, and audit 5-gene panel.")
-    parser.add_argument("--verify-only", action="store_true", help="Fail instead of downloading missing files.")
+    parser = argparse.ArgumentParser(description="Stage 01: Fetch, verify, and audit primary + external validation panels.")
+    parser.add_argument("--config", type=Path, default=CONFIG_PATH, help="Path to panel_config.json")
+    parser.add_argument("--verify-only", action="store_true", help="Fail instead of downloading missing files and verify SHA-256 against lockfile.")
+    parser.add_argument("--write-lock", action="store_true", help="Write/update config/dataset_manifest.lock.json with current verified SHA-256 digests.")
     args = parser.parse_args()
 
     for d in (RAW_DIR, PROC_DIR, TABLES_DIR, AUDIT_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
+    primary_panel, external_panel = load_panel_config(args.config)
+    all_panel = primary_panel + external_panel
+    aligner = make_identity_aligner()
+
     manifest_files: List[Dict[str, Any]] = []
     panel_rows: List[Dict[str, Any]] = []
     domain_rows: List[Dict[str, Any]] = []
+    ortholog_audit_rows: List[Dict[str, Any]] = []
 
     print("[Stage 01] Locating ClinVar GRCh38 VCF...", flush=True)
     clinvar_path, clinvar_source = locate_clinvar_vcf(verify_only=args.verify_only)
@@ -645,11 +848,12 @@ def main() -> int:
     af_aa_lookup: Dict[Tuple[str, str], Tuple[float, str]] = {}
     paralog_records_by_gene: Dict[str, List[Tuple[str, str]]] = {}
 
-    for item in GENE_PANEL:
+    for item in all_panel:
         gene = item["gene"]
         acc = item["uniprot"]
         enst = item["enst"]
-        print(f"\n[Stage 01] Processing {gene} ({acc} / {enst})...", flush=True)
+        cohort_role = item["cohort_role"]
+        print(f"\n[Stage 01] Processing {gene} [{cohort_role}] ({acc} / {enst})...", flush=True)
 
         # 1. UniProtKB canonical JSON
         up_url = f"https://rest.uniprot.org/uniprotkb/{acc}.json"
@@ -766,29 +970,53 @@ def main() -> int:
             p_recs.append((f"{psym}_HUMAN_{pacc}_PARALOG", pdata["sequence"]["value"]))
         paralog_records_by_gene[gene] = p_recs
 
-        # 6. Curated vertebrate ortholog panel
+        # 6. Curated vertebrate ortholog panel + provenance & paralog-margin verification
         orth_entries = fetch_uniprot_orthologs(gene, acc, len(up_seq), item["ortholog_alt_genes"], verify_only=args.verify_only)
+        compara_species, compara_status, compara_meta = fetch_ensembl_compara_ortholog_species(
+            gene, item["ensg"], verify_only=args.verify_only
+        )
+        if compara_meta is not None:
+            manifest_files.append(compara_meta)
+        p_raw_seqs = [(ps, json.loads((RAW_DIR / f"uniprot_paralog_{ps}_{pa}.json").read_text(encoding="utf-8"))["sequence"]["value"]) for ps, pa in item["paralogs"]]
+        orth_entries_clean, orth_audit = audit_and_filter_orthologs(
+            gene=gene,
+            human_acc=acc,
+            human_seq=up_seq,
+            orth_entries=orth_entries,
+            paralog_seqs=p_raw_seqs,
+            compara_species=compara_species,
+            compara_status=compara_status,
+            aligner=aligner,
+        )
+        orth_audit["cohort_role"] = cohort_role
+        ortholog_audit_rows.append(orth_audit)
+
         orth_recs: List[Tuple[str, str]] = []
-        for oe in orth_entries:
+        for oe in orth_entries_clean:
             oacc = oe["primaryAccession"]
             sci = sanitize_label(oe["organism"]["scientificName"])
             oseq = oe["sequence"]["value"]
             orth_recs.append((f"{gene}_{sci}_{oacc}", oseq))
         orth_fa = RAW_DIR / f"orthologs_{gene}.fasta"
         with_par_fa = RAW_DIR / f"with_paralogs_{gene}.fasta"
-        write_fasta(orth_recs, orth_fa)
-        write_fasta(orth_recs + p_recs, with_par_fa)
+        if not args.verify_only or not orth_fa.exists():
+            write_fasta(orth_recs, orth_fa)
+        if not args.verify_only or not with_par_fa.exists():
+            write_fasta(orth_recs + p_recs, with_par_fa)
         print(
             f"  [OK] {gene}: CDS={len(cds_seq)} nt, AA={len(up_seq)}, ATG={has_atg}, Stop={has_stop}, "
-            f"CDS==UniProt==AFv{af_ver}: TRUE | Orthologs={len(orth_recs)} | Paralogs={len(p_recs)}",
+            f"CDS==UniProt==AFv{af_ver}: TRUE | Orthologs={len(orth_recs)} (SP={orth_audit['n_swissprot']}, "
+            f"Compara={orth_audit['n_compara_confirmed']}, excluded_margin={orth_audit['n_paralog_margin_excluded']}) | Paralogs={len(p_recs)}",
             flush=True,
         )
 
         panel_rows.append({
             "gene": gene,
+            "cohort_role": cohort_role,
             "archetype": item["archetype"],
             "disease_area": item["disease_area"],
             "uniprot": acc,
+            "ensg": item["ensg"],
             "refseq_mrna": item["refseq_mrna"],
             "refseq_prot": item["refseq_prot"],
             "enst": enst,
@@ -839,8 +1067,9 @@ def main() -> int:
     print(f"\n[Stage 01] Saved TP53/TP63/TP73 phylogeny panel: {len(phylo_recs)} sequences (proximal={prox_label})", flush=True)
 
     # 8. Stream ClinVar GRCh38 VCF and run Chapter 1 3-layer coordinate forensics
-    print("\n[Stage 01] Streaming ClinVar VCF for 5-gene missense extraction & coordinate audit...", flush=True)
-    target_genes = {item["gene"] for item in GENE_PANEL}
+    print("\n[Stage 01] Streaming ClinVar VCF for primary + external missense extraction & coordinate audit...", flush=True)
+    target_genes = {item["gene"] for item in all_panel}
+    role_by_gene = {item["gene"]: item["cohort_role"] for item in all_panel}
     gene_variants: List[Dict[str, Any]] = []
     forensics_stats: Dict[str, Counter] = {g: Counter() for g in target_genes}
     total_vcf_records = 0
@@ -949,6 +1178,7 @@ def main() -> int:
                 gene_variants.append({
                     "variation_id": var_id,
                     "gene": g,
+                    "cohort_role": role_by_gene[g],
                     "chrom": chrom,
                     "pos_grch38": pos,
                     "ref": ref,
@@ -975,8 +1205,11 @@ def main() -> int:
                 })
 
     # Deduplicate same (gene, pos_grch38, ref, alt) if ever repeated
-    vdf = pd.DataFrame(gene_variants).drop_duplicates(subset=["gene", "pos_grch38", "ref", "alt"]).reset_index(drop=True)
+    vdf_all = pd.DataFrame(gene_variants).drop_duplicates(subset=["gene", "pos_grch38", "ref", "alt"]).reset_index(drop=True)
+    vdf = vdf_all[vdf_all["cohort_role"] == "primary"].reset_index(drop=True)
+    vdf_ext = vdf_all[vdf_all["cohort_role"] == "external_validation"].reset_index(drop=True)
     vdf.to_csv(PROC_DIR / "clinvar_5gene_missense_canonical.csv", index=False)
+    vdf_ext.to_csv(PROC_DIR / "clinvar_external_missense_canonical.csv", index=False)
 
     panel_df = pd.DataFrame(panel_rows)
     panel_df.to_csv(PROC_DIR / "gene_panel_manifest.csv", index=False)
@@ -984,17 +1217,22 @@ def main() -> int:
     dom_df = pd.DataFrame(domain_rows)
     dom_df.to_csv(PROC_DIR / "uniprot_domain_features.csv", index=False)
 
-    # Coordinate forensics summary table
+    orth_df = pd.DataFrame(ortholog_audit_rows)
+    orth_df.to_csv(TABLES_DIR / "ortholog_provenance_audit.csv", index=False)
+
+    # Coordinate forensics summary table (primary 5 genes)
     f_rows = []
-    for item in GENE_PANEL:
+    f_rows_all = []
+    for item in all_panel:
         g = item["gene"]
         c = forensics_stats[g]
         mapped = c["canonical_mane_missense_mapped"]
         af_m = c["af_hg38_exact_match"]
         af_d = c["af_hg38_discordant"]
         af_pct = round(100.0 * af_m / max(af_m + af_d, 1), 3)
-        f_rows.append({
+        rec = {
             "gene": g,
+            "cohort_role": item["cohort_role"],
             "clinvar_geneinfo_missense_total": c["clinvar_geneinfo_missense_total"],
             "canonical_mane_missense_mapped": mapped,
             "pitfall_overlapping_gene_outside_mane_cds": c["pitfall_overlapping_gene_outside_mane_cds"],
@@ -1012,21 +1250,45 @@ def main() -> int:
             "cat_VUS": c["cat_VUS"],
             "cat_Conflicting": c["cat_Conflicting"],
             "cat_Other": c["cat_Other"],
-        })
+        }
+        f_rows_all.append(rec)
+        if item["cohort_role"] == "primary":
+            f_rows.append(rec)
     f_df = pd.DataFrame(f_rows)
     f_df.to_csv(TABLES_DIR / "ch1_coordinate_forensics_summary.csv", index=False)
+    f_df_ext = pd.DataFrame([r for r in f_rows_all if r["cohort_role"] == "external_validation"])
+    f_df_ext.to_csv(TABLES_DIR / "external_coordinate_forensics_summary.csv", index=False)
 
-    # Save manifests
+    # Save manifests & optional lockfile write/verify
     manifest = {
+        "schema_version": "2.0",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "clinvar_source": clinvar_source,
         "clinvar_total_records_streamed": total_vcf_records,
-        "n_genes": len(GENE_PANEL),
+        "n_primary_genes": len(primary_panel),
+        "n_external_genes": len(external_panel),
         "files": manifest_files,
     }
     (RAW_DIR / "download_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
+    if args.write_lock:
+        LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+        lock_payload = {
+            "schema_version": "2.0",
+            "locked_utc": datetime.now(timezone.utc).isoformat(),
+            "clinvar_total_records_streamed": total_vcf_records,
+            "files": [
+                {"name": f["name"], "rel_path": f["rel_path"], "size_bytes": f["size_bytes"], "sha256": f["sha256"]}
+                for f in manifest_files
+            ],
+        }
+        LOCK_PATH.write_text(json.dumps(lock_payload, indent=2), encoding="utf-8")
+        print(f"[LOCK WRITTEN] {LOCK_PATH} ({len(manifest_files)} files locked).", flush=True)
+    elif args.verify_only:
+        verify_against_lockfile(manifest_files, LOCK_PATH)
+
     audit_payload = {
+        "schema_version": "3.0",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "clinvar_total_records_streamed": total_vcf_records,
         "all_cds_eq_uniprot": bool(panel_df["cds_eq_uniprot"].all()),
@@ -1042,13 +1304,18 @@ def main() -> int:
         "total_nonsense_on_mane": int(f_df["pitfall_nonsense_on_mane_select"].sum()),
         "total_af_hg38_exact_match": int(f_df["af_hg38_exact_match"].sum()),
         "total_af_hg38_discordant": int(f_df["af_hg38_discordant"].sum()),
+        "external_validation_mapped": int(f_df_ext["canonical_mane_missense_mapped"].sum()) if len(f_df_ext) else 0,
         "per_gene": f_rows,
+        "external_per_gene": f_df_ext.to_dict(orient="records"),
     }
     (AUDIT_DIR / "coordinate_forensics_report.json").write_text(json.dumps(audit_payload, indent=2), encoding="utf-8")
 
-    print("\n=== STAGE 01 COORDINATE FORENSICS SUMMARY ===")
+    print("\n=== STAGE 01 COORDINATE FORENSICS SUMMARY (PRIMARY 5 GENES) ===")
     print(f_df[["gene", "canonical_mane_missense_mapped", "cat_Pathogenic_LP", "cat_Benign_LB", "cat_VUS", "pitfall_overlapping_gene_outside_mane_cds", "pitfall_alt_isoform_only_outside_mane_cds", "af_hg38_concordance_pct"]].to_string(index=False))
-    print(f"\n[DONE] Total ClinVar records streamed: {total_vcf_records:,} | Mapped canonical missense: {len(vdf):,}")
+    if len(f_df_ext):
+        print("\n=== STAGE 01 EXTERNAL VALIDATION PANEL (UNTOUCHED BY TRAINING) ===")
+        print(f_df_ext[["gene", "canonical_mane_missense_mapped", "cat_Pathogenic_LP", "cat_Benign_LB", "cat_VUS", "af_hg38_concordance_pct"]].to_string(index=False))
+    print(f"\n[DONE] Total ClinVar records streamed: {total_vcf_records:,} | Primary mapped: {len(vdf):,} | External mapped: {len(vdf_ext):,}")
     return 0
 
 

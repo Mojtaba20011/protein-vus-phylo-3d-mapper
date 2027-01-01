@@ -1,6 +1,6 @@
-gene,n_orthologs,msa_cols,best_model_bic,total_tree_length,log_likelihood,iqtree_pi_sites
-TP53,16,473,Q.mammal+I+G4,5.1033,-6067.4773,-1
-PTEN,15,587,VT+I,0.3106,-2425.5058,-1
-BRCA1,13,2120,Q.bird+F+I+G4,6.8432,-31235.6675,-1
-GRIN2B,16,1550,JTT+G4,0.3616,-7361.714,-1
-MSH2,16,1021,Q.plant+G4,1.3656,-8288.6496,-1
+gene,cohort_role,n_orthologs,msa_cols,mafft_method_clean,mafft_method_paralog,best_model_bic,total_tree_length,log_likelihood,iqtree_pi_sites
+TP53,primary,15,470,L-INS-i,L-INS-i,Q.mammal+I+G4,4.0522,-5497.0812,180
+PTEN,primary,15,587,L-INS-i,L-INS-i,VT+G4,0.3112,-2425.9288,43
+BRCA1,primary,13,2120,L-INS-i,L-INS-i,Q.bird+F+I+G4,6.8432,-31235.6675,1218
+GRIN2B,primary,16,1550,L-INS-i,L-INS-i,JTT+G4,0.3616,-7361.7136,117
+MSH2,primary,16,1021,L-INS-i,L-INS-i,Q.plant+G4,1.3656,-8288.6495,250

@@ -1,0 +1,3 @@
+gene,cohort_role,n_orthologs,msa_cols,mafft_method_clean,best_model_bic,total_tree_length,log_likelihood,iqtree_pi_sites
+VHL,external_validation,16,245,L-INS-i,Q.mammal+G4,9.0151,-3012.1708,85
+MLH1,external_validation,16,947,L-INS-i,Q.mammal+G4,3.1715,-9329.3592,248

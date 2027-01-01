@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0",
+  "n_genes": 5,
+  "genes": [
+    "BRCA1",
+    "GRIN2B",
+    "MSH2",
+    "PTEN",
+    "TP53"
+  ],
+  "total_canonical_missense": 13391,
+  "benchmark_n_total": 2147,
+  "benchmark_n_plp": 1065,
+  "benchmark_n_blb": 1082,
+  "n_vus_total": 5562,
+  "n_conflicting_total": 4565,
+  "logo_auroc_M1_Biochem": 0.695,
+  "logo_auroc_M2_Paralog_MSA": 0.9177,
+  "logo_auroc_M3_Clean_Phylo": 0.8371,
+  "logo_auroc_M4_Naive_AF3D": 0.8725,
+  "logo_auroc_M5_Gated_Phylo_Holo3D": 0.9176,
+  "logo_auroc_M5_var_ci_lo": 0.9057,
+  "logo_auroc_M5_var_ci_hi": 0.9281,
+  "logo_auroc_M5_gene_ci_lo": 0.8498,
+  "logo_auroc_M5_gene_ci_hi": 0.9549,
+  "logo_macro_gene_auroc_M5": 0.9367,
+  "logo_auroc_M6_AlphaMissense_Ref": 0.9619,
+  "m5_brier_raw": 0.1189,
+  "m5_ece_raw": 0.0489,
+  "m5_brier_platt": 0.1317,
+  "m5_ece_platt": 0.0379,
+  "m5_brier_iso": 0.1308,
+  "m5_ece_iso": 0.0569,
+  "vus_spearman_m5_vs_alphamissense": 0.7031,
+  "vus_spearman_p": 0.0,
+  "vus_tier_counts": {
+    "Tier4_Low_Molecular_Signal": 2578,
+    "Tier2_Elevated_Molecular_Signal": 1536,
+    "Tier3_Indeterminate_VUS": 1313,
+    "Tier1_HighPriority_Assay": 135
+  },
+  "vus_tier_by_gene": {
+    "BRCA1": {
+      "Tier1_HighPriority_Assay": 18,
+      "Tier2_Elevated_Molecular_Signal": 148,
+      "Tier3_Indeterminate_VUS": 176,
+      "Tier4_Low_Molecular_Signal": 1601
+    },
+    "GRIN2B": {
+      "Tier1_HighPriority_Assay": 1,
+      "Tier2_Elevated_Molecular_Signal": 64,
+      "Tier3_Indeterminate_VUS": 264,
+      "Tier4_Low_Molecular_Signal": 231
+    },
+    "MSH2": {
+      "Tier1_HighPriority_Assay": 43,
+      "Tier2_Elevated_Molecular_Signal": 988,
+      "Tier3_Indeterminate_VUS": 444,
+      "Tier4_Low_Molecular_Signal": 225
+    },
+    "PTEN": {
+      "Tier1_HighPriority_Assay": 9,
+      "Tier2_Elevated_Molecular_Signal": 209,
+      "Tier3_Indeterminate_VUS": 271,
+      "Tier4_Low_Molecular_Signal": 289
+    },
+    "TP53": {
+      "Tier1_HighPriority_Assay": 64,
+      "Tier2_Elevated_Molecular_Signal": 127,
+      "Tier3_Indeterminate_VUS": 158,
+      "Tier4_Low_Molecular_Signal": 232
+    }
+  },
+  "double_counting_audit": "NONE_STRUCT_EXCLUDED_FROM_EVO_SCORE",
+  "vus_scoring_mode": "strict_out_of_fold_logo_calibrated",
+  "total_idr_false_contacts_res": 65,
+  "total_blb_idr_false_contacts": 13,
+  "mean_kabsch_rmsd_A": 1.782,
+  "max_kabsch_rmsd_A": 3.035,
+  "min_kabsch_rmsd_A": 0.688,
+  "mean_paralog_delta_entropy": 0.2401,
+  "total_af_hg38_concordance_pct": 100.0,
+  "total_alt_isoform_pitfall": 149,
+  "total_overlap_gene_pitfall": 82,
+  "n_phylo_designs": 4,
+  "external_n_eval": 448,
+  "external_n_plp": 367,
+  "external_n_blb": 81,
+  "external_auroc_M5": 0.8899,
+  "external_brier_M5": 0.1537,
+  "external_ece_M5": 0.2318,
+  "external_auroc_M6": 0.9422
+}

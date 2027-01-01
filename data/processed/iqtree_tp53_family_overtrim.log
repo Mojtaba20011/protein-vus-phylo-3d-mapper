@@ -3,18 +3,18 @@ Developed by Bui Quang Minh, Nguyen Lam Tung, Olga Chernomor, Heiko Schmidt,
 Dominik Schrempf, Michael Woodhams, Ly Trong Nhan, Thomas Wong
 
 Host:    Mojtaba (AVX2, FMA3, 15 GB RAM)
-Command: C:\Users\xerkx\AppData\Local\bio_tools\iqtree-2.4.0-Windows\bin\iqtree2.exe -s C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\msa_tp53_family_prox_overtrimmed.fasta -m MFP -T AUTO -seed 42 -redo -pre C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim -B 1000 -alrt 1000 -bnni
+Command: C:\Users\xerkx\AppData\Local\bio_tools\iqtree-2.4.0-Windows\bin\iqtree2.exe -s C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\msa_tp53_family_prox_overtrimmed.fasta -m MFP -T AUTO -seed 42 -redo -B 1000 -alrt 1000 -bnni -pre C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim
 Seed:    42 (Using SPRNG - Scalable Parallel Random Number Generator)
-Time:    Thu Dec 24 23:53:49 2026
+Time:    Fri Jan 01 22:41:15 2027
 Kernel:  AVX+FMA - auto-detect threads (12 CPU cores detected)
 
 Reading alignment file C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\msa_tp53_family_prox_overtrimmed.fasta ... Fasta format detected
-Reading fasta file: done in 0.0002913 secs
+Reading fasta file: done in 0.0003971 secs
 Alignment most likely contains protein sequences
 Alignment has 21 sequences with 345 columns, 292 distinct patterns
 224 parsimony-informative, 50 singleton sites, 71 constant sites
                                              Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 2.82e-005 secs
+Analyzing sequences: done in 3.26e-005 secs
    1  TP53_Homo_sapiens_P04637                       0.00%    passed     94.17%
    2  TP53_Bos_taurus_P67939                         0.00%    passed     56.36%
    3  TP53_Canis_lupus_familiaris_Q29537             0.58%    passed     64.90%
@@ -39,16 +39,14 @@ Analyzing sequences: done in 2.82e-005 secs
 ****  TOTAL                                          0.95%  2 sequences failed composition chi2 test (p-value<5%; df=19)
 
 
-Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.001 seconds
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.002 seconds
 Measuring multi-threading efficiency up to 12 CPU cores
 Increase to 10 rounds for branch lengths
-122 trees examined
-Threads: 1 / Time: 12.016 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -8483
-Threads: 2 / Time: 7.943 sec / Speedup: 1.513 / Efficiency: 76% / LogL: -8483
-Threads: 3 / Time: 6.446 sec / Speedup: 1.864 / Efficiency: 62% / LogL: -8483
-Threads: 4 / Time: 5.932 sec / Speedup: 2.026 / Efficiency: 51% / LogL: -8483
-Threads: 5 / Time: 6.523 sec / Speedup: 1.842 / Efficiency: 37% / LogL: -8483
-BEST NUMBER OF THREADS: 4
+83 trees examined
+Threads: 1 / Time: 12.107 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -8539
+Threads: 2 / Time: 11.474 sec / Speedup: 1.055 / Efficiency: 53% / LogL: -8539
+Threads: 3 / Time: 11.827 sec / Speedup: 1.024 / Efficiency: 34% / LogL: -8539
+BEST NUMBER OF THREADS: 2
 
 Perform fast likelihood tree search using LG+I+G model...
 Estimate model parameters (epsilon = 5.000)
@@ -58,8 +56,8 @@ Estimate model parameters (epsilon = 1.000)
 Optimal log-likelihood: -5768.788
 Proportion of invariable sites: 0.102
 Gamma shape alpha: 1.165
-Parameters optimization took 1 rounds (0.015 sec)
-Time for fast ML tree search: 0.150 seconds
+Parameters optimization took 1 rounds (0.043 sec)
+Time for fast ML tree search: 0.367 seconds
 
 NOTE: ModelFinder requires 11 MB RAM!
 ModelFinder will test up to 1232 protein models (sample size: 345 epsilon: 0.100) ...
@@ -69,8 +67,8 @@ ModelFinder will test up to 1232 protein models (sample size: 345 epsilon: 0.100
   3  LG+G4         5770.999     40  11621.998    11632.788    11775.740
   4  LG+I+G4       5768.790     41  11619.579    11630.945    11777.164
   5  LG+R2         5783.048     41  11648.095    11659.462    11805.681
-  6  LG+R3         5769.499     43  11624.997    11637.569    11790.270
-  7  LG+R4         5769.063     45  11628.127    11641.973    11801.086
+  6  LG+R3         5769.499     43  11624.998    11637.570    11790.271
+  7  LG+R4         5769.064     45  11628.127    11641.973    11801.087
  14  LG+I+R2       5772.146     42  11628.292    11640.252    11789.721
  15  LG+I+R3       5764.084     44  11616.167    11629.367    11785.283
  16  LG+I+R4       5764.124     46  11620.248    11634.758    11797.051
@@ -281,8 +279,8 @@ Bayesian Information Criterion:         Q.mammal+G4
 Best-fit model: Q.mammal+G4 chosen according to BIC
 
 All model information printed to C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim.model.gz
-CPU time for ModelFinder: 134.188 seconds (0h:2m:14s)
-Wall-clock time for ModelFinder: 49.690 seconds (0h:0m:49s)
+CPU time for ModelFinder: 78.797 seconds (0h:1m:18s)
+Wall-clock time for ModelFinder: 63.344 seconds (0h:1m:3s)
 Generating 1000 samples for ultrafast bootstrap (seed: 42)...
 WARNING: Normalizing state frequencies so that sum of them equals to 1
 
@@ -292,44 +290,44 @@ Estimate model parameters (epsilon = 0.100)
 2. Current log-likelihood: -5670.051
 Optimal log-likelihood: -5670.030
 Gamma shape alpha: 0.731
-Parameters optimization took 2 rounds (0.051 sec)
+Parameters optimization took 2 rounds (0.119 sec)
 Wrote distance file to... 
 Computing ML distances based on estimated model parameters...
-Calculating distance matrix: done in 0.0120657 secs using 518% CPU
-Computing ML distances took 0.012251 sec (of wall-clock time) 0.062500 sec (of CPU time)
-Setting up auxiliary I and S matrices: done in 6.77e-005 secs
-Computing RapidNJ tree took 0.000213 sec (of wall-clock time) 0.000000 sec (of CPU time)
+Calculating distance matrix: done in 0.0275669 secs using 113.4% CPU
+Computing ML distances took 0.027899 sec (of wall-clock time) 0.031250 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 7.99e-005 secs
+Computing RapidNJ tree took 0.000259 sec (of wall-clock time) 0.000000 sec (of CPU time)
 Log-likelihood of RapidNJ tree: -5682.088
 --------------------------------------------------------------------
 |             INITIALIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Generating 98 parsimony trees... 0.205 second
-Computing log-likelihood of 98 initial trees ... 0.595 seconds
+Generating 98 parsimony trees... 0.333 second
+Computing log-likelihood of 98 initial trees ... 1.654 seconds
 Current best score: -5670.030
 
 Do NNI search on 20 best initial trees
 Estimate model parameters (epsilon = 0.100)
 BETTER TREE FOUND at iteration 1: -5669.763
-Iteration 10 / LogL: -5670.242 / Time: 0h:0m:52s
-Iteration 20 / LogL: -5670.252 / Time: 0h:0m:53s
+Iteration 10 / LogL: -5670.242 / Time: 0h:1m:9s
+Iteration 20 / LogL: -5670.252 / Time: 0h:1m:13s
 Finish initializing candidate tree set (2)
-Current best tree score: -5669.763 / CPU time: 3.788
+Current best tree score: -5669.763 / CPU time: 9.689
 Number of iterations: 20
 --------------------------------------------------------------------
 |               OPTIMIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-UPDATE BEST LOG-LIKELIHOOD: -5669.763
 UPDATE BEST LOG-LIKELIHOOD: -5669.762
-Iteration 30 / LogL: -5669.762 / Time: 0h:0m:55s (0h:0m:13s left)
-Iteration 40 / LogL: -5685.483 / Time: 0h:0m:57s (0h:0m:11s left)
-Iteration 50 / LogL: -5669.762 / Time: 0h:0m:59s (0h:0m:9s left)
+Iteration 30 / LogL: -5675.573 / Time: 0h:1m:18s (0h:0m:36s left)
 UPDATE BEST LOG-LIKELIHOOD: -5669.762
-Iteration 60 / LogL: -5669.762 / Time: 0h:1m:0s (0h:0m:7s left)
-Iteration 70 / LogL: -5676.573 / Time: 0h:1m:2s (0h:0m:5s left)
-Iteration 80 / LogL: -5669.764 / Time: 0h:1m:4s (0h:0m:3s left)
-Iteration 90 / LogL: -5670.238 / Time: 0h:1m:6s (0h:0m:2s left)
+Iteration 40 / LogL: -5690.041 / Time: 0h:1m:23s (0h:0m:31s left)
+Iteration 50 / LogL: -5669.762 / Time: 0h:1m:28s (0h:0m:26s left)
 UPDATE BEST LOG-LIKELIHOOD: -5669.762
-Iteration 100 / LogL: -5669.762 / Time: 0h:1m:7s (0h:0m:0s left)
+Iteration 60 / LogL: -5669.763 / Time: 0h:1m:33s (0h:0m:20s left)
+UPDATE BEST LOG-LIKELIHOOD: -5669.762
+Iteration 70 / LogL: -5670.255 / Time: 0h:1m:37s (0h:0m:15s left)
+Iteration 80 / LogL: -5669.762 / Time: 0h:1m:42s (0h:0m:10s left)
+Iteration 90 / LogL: -5676.132 / Time: 0h:1m:47s (0h:0m:5s left)
+Iteration 100 / LogL: -5669.762 / Time: 0h:1m:52s (0h:0m:0s left)
 Refining ufboot trees with NNI 1 branch...
 WARNING: Normalizing state frequencies so that sum of them equals to 1
 WARNING: Normalizing state frequencies so that sum of them equals to 1
@@ -1341,8 +1339,8 @@ WARNING: Normalizing state frequencies so that sum of them equals to 1
 WARNING: Normalizing state frequencies so that sum of them equals to 1
 WARNING: Normalizing state frequencies so that sum of them equals to 1
 1000 samples done
-Total 950 ufboot trees refined
-TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:1m:47s
+Total 939 ufboot trees refined
+TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:3m:24s
 
 --------------------------------------------------------------------
 |                    FINALIZING TREE SEARCH                        |
@@ -1352,25 +1350,25 @@ Estimate model parameters (epsilon = 0.010)
 1. Initial log-likelihood: -5669.762
 Optimal log-likelihood: -5669.761
 Gamma shape alpha: 0.735
-Parameters optimization took 1 rounds (0.015 sec)
+Parameters optimization took 1 rounds (0.037 sec)
 BEST SCORE FOUND : -5669.761
 
 Testing tree branches by SH-like aLRT with 1000 replicates...
-0.086 sec.
+0.189 sec.
 Creating bootstrap support values...
 Split supports printed to NEXUS file C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim.splits.nex
-Total tree length: 6.163
+Total tree length: 6.162
 
 Total number of iterations: 102
-CPU time used for tree search: 195.703 sec (0h:3m:15s)
-Wall-clock time used for tree search: 57.343 sec (0h:0m:57s)
-Total CPU time used: 331.078 sec (0h:5m:31s)
-Total wall-clock time used: 107.414 sec (0h:1m:47s)
+CPU time used for tree search: 158.500 sec (0h:2m:38s)
+Wall-clock time used for tree search: 140.386 sec (0h:2m:20s)
+Total CPU time used: 238.250 sec (0h:3m:58s)
+Total wall-clock time used: 204.435 sec (0h:3m:24s)
 UFBoot trees printed to C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim.ufboot
 
 Computing bootstrap consensus tree...
 Reading input file C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim.splits.nex...
-21 taxa and 137 splits.
+21 taxa and 138 splits.
 Consensus tree written to C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim.contree
 Reading input trees file C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim.contree
 Log-likelihood of consensus tree: -5670.240
@@ -1386,4 +1384,4 @@ Ultrafast bootstrap approximation results written to:
   UFBoot trees:                  C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim.ufboot
   Screen log file:               C:\Users\xerkx\OneDrive\Desktop\bioinformatic\github_portfolio\protein-vus-phylo-3d-mapper\data\processed\iqtree_tp53_family_overtrim.log
 
-Date and Time: Thu Dec 24 23:55:37 2026
+Date and Time: Fri Jan 01 22:44:40 2027

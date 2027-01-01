@@ -1,8 +1,10 @@
 {
-  "generated_utc": "2026-12-24T20:01:17.141936+00:00",
+  "schema_version": "2.0",
+  "generated_utc": "2027-01-01T18:44:45.663967+00:00",
   "clinvar_source": "sibling_project2_cache",
   "clinvar_total_records_streamed": 4628437,
-  "n_genes": 5,
+  "n_primary_genes": 5,
+  "n_external_genes": 2,
   "files": [
     {
       "name": "clinvar.vcf.gz",
@@ -458,6 +460,158 @@
       "url": "https://rest.uniprot.org/uniprotkb/P20585.json",
       "size_bytes": 64049,
       "sha256": "a59fa2f232e6f1f942942568e4372dd5e64c786bab20a13af73a748852323506",
+      "status": "verified"
+    },
+    {
+      "name": "uniprot_P40337.json",
+      "rel_path": "data/raw/uniprot_P40337.json",
+      "url": "https://rest.uniprot.org/uniprotkb/P40337.json",
+      "size_bytes": 183669,
+      "sha256": "81ffe0f89f9e7c6f754d53b68aa1aa9226286e9b97817c987e8a825fdafc9548",
+      "status": "verified"
+    },
+    {
+      "name": "ensembl_ENST00000256474_lookup.json",
+      "rel_path": "data/raw/ensembl_ENST00000256474_lookup.json",
+      "url": "https://rest.ensembl.org/lookup/id/ENST00000256474?expand=1",
+      "size_bytes": 1200,
+      "sha256": "160f4bc16b638244ec01344761fe1bff38541b617caeafb8c45dcd6c428f3ff1",
+      "status": "verified"
+    },
+    {
+      "name": "ensembl_ENST00000256474_cds.json",
+      "rel_path": "data/raw/ensembl_ENST00000256474_cds.json",
+      "url": "https://rest.ensembl.org/sequence/id/ENST00000256474?type=cds",
+      "size_bytes": 742,
+      "sha256": "a6e350e09a68d0791135f4d0fa82e4d8158a8a046bd5361899db123a0cc7b889",
+      "status": "verified"
+    },
+    {
+      "name": "alphafold_api_P40337.json",
+      "rel_path": "data/raw/alphafold_api_P40337.json",
+      "url": "https://alphafold.ebi.ac.uk/api/prediction/P40337",
+      "size_bytes": 5557,
+      "sha256": "910a1cbe0baf13c6d59db5c9db446c15ea9bd57faba84294caf0acad8e937c26",
+      "status": "verified"
+    },
+    {
+      "name": "AF-P40337-F1-model_v6.pdb",
+      "rel_path": "data/raw/AF-P40337-F1-model_v6.pdb",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40337-F1-model_v6.pdb",
+      "size_bytes": 143207,
+      "sha256": "b5a4f421a043defe40a3f839704329156c6085572460612cb60ecde1af296448",
+      "status": "verified"
+    },
+    {
+      "name": "AF-P40337-F1-predicted_aligned_error_v6.json",
+      "rel_path": "data/raw/AF-P40337-F1-predicted_aligned_error_v6.json",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40337-F1-predicted_aligned_error_v6.json",
+      "size_bytes": 112401,
+      "sha256": "cef7e9cc6ab05c79ee740e120e39abb4f77bba1b3121dacd7ded1e622f0db89b",
+      "status": "verified"
+    },
+    {
+      "name": "AF-P40337-F1-hg38.csv",
+      "rel_path": "data/raw/AF-P40337-F1-hg38.csv",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40337-F1-hg38.csv",
+      "size_bytes": 105252,
+      "sha256": "95359aeeb247f1a30a798072ff8e79eb9ca240609c07db9417447c188a3e8a93",
+      "status": "verified"
+    },
+    {
+      "name": "AF-P40337-F1-aa-substitutions.csv",
+      "rel_path": "data/raw/AF-P40337-F1-aa-substitutions.csv",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40337-F1-aa-substitutions.csv",
+      "size_bytes": 76129,
+      "sha256": "2970584ea20d3934d8b572f89a0eb0cf8a59e9654485c63b2b1f17daf89aed6d",
+      "status": "verified"
+    },
+    {
+      "name": "1LM8.cif.gz",
+      "rel_path": "data/raw/1LM8.cif.gz",
+      "url": "https://files.rcsb.org/download/1LM8.cif.gz",
+      "size_bytes": 100967,
+      "sha256": "1a99e80c4f3713c35e2fac1e4b46753d926443b8f09df2ceba1e0a17dd5570da",
+      "status": "verified"
+    },
+    {
+      "name": "uniprot_P40692.json",
+      "rel_path": "data/raw/uniprot_P40692.json",
+      "url": "https://rest.uniprot.org/uniprotkb/P40692.json",
+      "size_bytes": 253454,
+      "sha256": "e071382200e140e9dc98bf4bcf31afca95592cc9cf346b4772fcc0614d5abff4",
+      "status": "verified"
+    },
+    {
+      "name": "ensembl_ENST00000231790_lookup.json",
+      "rel_path": "data/raw/ensembl_ENST00000231790_lookup.json",
+      "url": "https://rest.ensembl.org/lookup/id/ENST00000231790?expand=1",
+      "size_bytes": 4241,
+      "sha256": "d454399dbf6bb689280ef4556dce7a441ec320dc54e4659c2b30321b0e06fdd3",
+      "status": "verified"
+    },
+    {
+      "name": "ensembl_ENST00000231790_cds.json",
+      "rel_path": "data/raw/ensembl_ENST00000231790_cds.json",
+      "url": "https://rest.ensembl.org/sequence/id/ENST00000231790?type=cds",
+      "size_bytes": 2371,
+      "sha256": "24b81ccf2ffeb3d6510da8088a0158a9eac8e23932320c7d3692244d47d42815",
+      "status": "verified"
+    },
+    {
+      "name": "alphafold_api_P40692.json",
+      "rel_path": "data/raw/alphafold_api_P40692.json",
+      "url": "https://alphafold.ebi.ac.uk/api/prediction/P40692",
+      "size_bytes": 8303,
+      "sha256": "6138b5e915815e8ded9fe54c4b20b5a070fcc2ee484033145cf992e4da0cef00",
+      "status": "verified"
+    },
+    {
+      "name": "AF-P40692-F1-model_v6.pdb",
+      "rel_path": "data/raw/AF-P40692-F1-model_v6.pdb",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40692-F1-model_v6.pdb",
+      "size_bytes": 490454,
+      "sha256": "b7c131559fcdbdd70c4b93c34085e0ea3a14b934be732a7f6d6e73af68bf58fe",
+      "status": "verified"
+    },
+    {
+      "name": "AF-P40692-F1-predicted_aligned_error_v6.json",
+      "rel_path": "data/raw/AF-P40692-F1-predicted_aligned_error_v6.json",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40692-F1-predicted_aligned_error_v6.json",
+      "size_bytes": 1577708,
+      "sha256": "4ec0f65d9de928144f694f2d22225c1eb9d82559e3e372de2c61259ec0bf9a49",
+      "status": "verified"
+    },
+    {
+      "name": "AF-P40692-F1-hg38.csv",
+      "rel_path": "data/raw/AF-P40692-F1-hg38.csv",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40692-F1-hg38.csv",
+      "size_bytes": 382934,
+      "sha256": "e1cad8ee9604149ac8374b4e109cd3acf5ceac2e075225821daf5df613442e9d",
+      "status": "verified"
+    },
+    {
+      "name": "AF-P40692-F1-aa-substitutions.csv",
+      "rel_path": "data/raw/AF-P40692-F1-aa-substitutions.csv",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40692-F1-aa-substitutions.csv",
+      "size_bytes": 275021,
+      "sha256": "2923a33a45d77081e564520232b02834736cdee40f4691157f4cfe452534b2b5",
+      "status": "verified"
+    },
+    {
+      "name": "4P7A.cif.gz",
+      "rel_path": "data/raw/4P7A.cif.gz",
+      "url": "https://files.rcsb.org/download/4P7A.cif.gz",
+      "size_bytes": 135098,
+      "sha256": "cdc55cd2401b118c47b67595a72b92dcdb9a023c12978850fe0fdb6b81ca3306",
+      "status": "verified"
+    },
+    {
+      "name": "uniprot_paralog_PMS2_P54278.json",
+      "rel_path": "data/raw/uniprot_paralog_PMS2_P54278.json",
+      "url": "https://rest.uniprot.org/uniprotkb/P54278.json",
+      "size_bytes": 106483,
+      "sha256": "1121af8bc1c373a5330d69a007bf3352fdb5e562e41d2981c3472b65b0724246",
       "status": "verified"
     },
     {

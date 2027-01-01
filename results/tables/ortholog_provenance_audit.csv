@@ -1,0 +1,8 @@
+gene,n_orthologs_kept,n_non_human_checked,n_swissprot,n_trembl,pct_swissprot,compara_status,n_compara_species_available,n_compara_confirmed,pct_compara_confirmed,n_paralog_margin_pass,n_paralog_margin_excluded,min_target_identity,max_paralog_identity,min_paralog_margin,cohort_role
+TP53,15,15,12,3,80.0,compara_cached,183,13,92.9,14,1,0.483,0.5284,-0.0256,primary
+PTEN,15,14,5,10,33.3,compara_cached,124,5,35.7,14,0,0.8905,0.3507,0.5423,primary
+BRCA1,13,12,7,6,53.8,compara_cached,183,12,100.0,12,0,0.3263,0.3256,0.029,primary
+GRIN2B,16,15,4,12,25.0,compara_cached,196,15,100.0,15,0,0.8774,0.5594,0.3254,primary
+MSH2,16,15,4,12,25.0,compara_cached,198,15,100.0,15,0,0.7216,0.3132,0.4107,primary
+VHL,16,15,4,12,25.0,compara_cached,134,11,73.3,15,0,0.4706,,,external_validation
+MLH1,16,15,3,13,18.8,compara_cached,197,15,100.0,15,0,0.7224,0.3017,0.4392,external_validation

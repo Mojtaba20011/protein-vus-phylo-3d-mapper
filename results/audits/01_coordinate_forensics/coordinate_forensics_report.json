@@ -1,5 +1,6 @@
 {
-  "generated_utc": "2026-12-24T20:01:17.142635+00:00",
+  "schema_version": "3.0",
+  "generated_utc": "2027-01-01T18:44:45.666874+00:00",
   "clinvar_total_records_streamed": 4628437,
   "all_cds_eq_uniprot": true,
   "all_alphafold_eq_uniprot": true,
@@ -14,9 +15,11 @@
   "total_nonsense_on_mane": 10,
   "total_af_hg38_exact_match": 13368,
   "total_af_hg38_discordant": 0,
+  "external_validation_mapped": 3139,
   "per_gene": [
     {
       "gene": "TP53",
+      "cohort_role": "primary",
       "clinvar_geneinfo_missense_total": 1529,
       "canonical_mane_missense_mapped": 1449,
       "pitfall_overlapping_gene_outside_mane_cds": 6,
@@ -37,6 +40,7 @@
     },
     {
       "gene": "PTEN",
+      "cohort_role": "primary",
       "clinvar_geneinfo_missense_total": 1367,
       "canonical_mane_missense_mapped": 1213,
       "pitfall_overlapping_gene_outside_mane_cds": 41,
@@ -57,6 +61,7 @@
     },
     {
       "gene": "BRCA1",
+      "cohort_role": "primary",
       "clinvar_geneinfo_missense_total": 6502,
       "canonical_mane_missense_mapped": 6383,
       "pitfall_overlapping_gene_outside_mane_cds": 0,
@@ -77,6 +82,7 @@
     },
     {
       "gene": "GRIN2B",
+      "cohort_role": "primary",
       "clinvar_geneinfo_missense_total": 1003,
       "canonical_mane_missense_mapped": 995,
       "pitfall_overlapping_gene_outside_mane_cds": 0,
@@ -97,6 +103,7 @@
     },
     {
       "gene": "MSH2",
+      "cohort_role": "primary",
       "clinvar_geneinfo_missense_total": 3479,
       "canonical_mane_missense_mapped": 3351,
       "pitfall_overlapping_gene_outside_mane_cds": 35,
@@ -114,6 +121,50 @@
       "cat_VUS": 1700,
       "cat_Conflicting": 1196,
       "cat_Other": 2
+    }
+  ],
+  "external_per_gene": [
+    {
+      "gene": "VHL",
+      "cohort_role": "external_validation",
+      "clinvar_geneinfo_missense_total": 986,
+      "canonical_mane_missense_mapped": 790,
+      "pitfall_overlapping_gene_outside_mane_cds": 184,
+      "pitfall_alt_isoform_only_outside_mane_cds": 0,
+      "pitfall_synonymous_on_mane_select": 0,
+      "pitfall_nonsense_on_mane_select": 0,
+      "non_snv_missense_excluded": 12,
+      "ref_base_mismatch": 0,
+      "ref_aa_mismatch": 0,
+      "af_hg38_exact_match": 782,
+      "af_hg38_discordant": 0,
+      "af_hg38_concordance_pct": 100.0,
+      "cat_Pathogenic_LP": 172,
+      "cat_Benign_LB": 42,
+      "cat_VUS": 373,
+      "cat_Conflicting": 197,
+      "cat_Other": 6
+    },
+    {
+      "gene": "MLH1",
+      "cohort_role": "external_validation",
+      "clinvar_geneinfo_missense_total": 2387,
+      "canonical_mane_missense_mapped": 2349,
+      "pitfall_overlapping_gene_outside_mane_cds": 1,
+      "pitfall_alt_isoform_only_outside_mane_cds": 0,
+      "pitfall_synonymous_on_mane_select": 4,
+      "pitfall_nonsense_on_mane_select": 0,
+      "non_snv_missense_excluded": 33,
+      "ref_base_mismatch": 0,
+      "ref_aa_mismatch": 0,
+      "af_hg38_exact_match": 2340,
+      "af_hg38_discordant": 0,
+      "af_hg38_concordance_pct": 100.0,
+      "cat_Pathogenic_LP": 195,
+      "cat_Benign_LB": 39,
+      "cat_VUS": 1779,
+      "cat_Conflicting": 332,
+      "cat_Other": 4
     }
   ]
 }

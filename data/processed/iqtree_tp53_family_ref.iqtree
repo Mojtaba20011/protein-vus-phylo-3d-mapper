@@ -106,7 +106,7 @@ mtZOA+F+I+G4      -9757.962   19635.924 - 6.64e-070   19647.416 - 6.63e-070   19
 mtZOA+F+G4        -9763.058   19644.116 - 1.11e-071   19655.213 - 1.34e-071   19912.461 - 8.88e-074
 Q.yeast+I+G4      -9823.274   19728.547 - 5.12e-090   19733.797 - 1.16e-088   19915.024 - 2.46e-074
 VT+I+G4           -9824.123   19730.247 - 2.19e-090   19735.497 - 4.96e-089   19916.724 - 1.05e-074
-VT+G4             -9829.510   19739.019 - 2.73e-092   19744.011 - 7.02e-091   19920.948 - 1.27e-075
+VT+G4             -9829.509   19739.019 - 2.73e-092   19744.011 - 7.02e-091   19920.948 - 1.27e-075
 Q.yeast+G4        -9830.054   19740.108 - 1.58e-092   19745.101 - 4.07e-091   19922.037 - 7.39e-076
 Q.pfam+I+G4       -9835.145   19752.290 - 3.58e-095   19757.540 - 8.1e-094   19938.767 - 1.72e-079
 Q.pfam+G4         -9840.879   19761.758 - 3.15e-097   19766.750 - 8.1e-096   19943.687 - 1.47e-080
@@ -118,14 +118,14 @@ cpREV+F+G4        -9785.609   19689.217 - 1.78e-081   19700.315 - 2.16e-081   19
 FLAVI+F+G4        -9786.186   19690.372 - 9.98e-082   19701.469 - 1.21e-081   19958.717 - 8.01e-084
 LG+I+G4           -9851.766   19785.533 - 2.16e-102   19790.783 - 4.9e-101   19972.010 - 1.04e-086
 LG+G4             -9856.962   19793.924 - 3.26e-104   19798.916 - 8.39e-103   19975.852 - 1.52e-087
-LG+I+R3           -9848.860   19785.720 - 1.97e-102   19791.785 - 2.97e-101   19985.842 - 1.03e-089
-LG+R3             -9855.240   19796.480 - 9.08e-105   19802.266 - 1.57e-103   19992.054 - 4.62e-091
+LG+I+R3           -9848.860   19785.721 - 1.97e-102   19791.785 - 2.97e-101   19985.842 - 1.03e-089
+LG+R3             -9855.240   19796.481 - 9.08e-105   19802.267 - 1.57e-103   19992.054 - 4.62e-091
 LG+I+R2           -9860.041   19804.081 - 2.03e-106   19809.596 - 4.02e-105   19995.107 -   1e-091
-LG+I+R4           -9848.648   19789.296 - 3.3e-103   19795.938 - 3.72e-102   19998.514 - 1.83e-092
+LG+I+R4           -9848.648   19789.297 - 3.3e-103   19795.939 - 3.72e-102   19998.515 - 1.83e-092
 mtMAM+F+I+G4      -9803.738   19727.475 - 8.76e-090   19738.967 - 8.74e-090   20000.368 - 7.23e-093
-LG+R4             -9854.654   19799.308 - 2.21e-105   19805.658 - 2.88e-104   20003.978 - 1.19e-093
+LG+R4             -9854.651   19799.302 - 2.21e-105   19805.652 - 2.89e-104   20003.972 - 1.19e-093
 mtMAM+F+G4        -9809.893   19737.785 - 5.05e-092   19748.882 - 6.15e-092   20006.130 - 4.06e-094
-LG+R2             -9874.715   19831.430 - 2.34e-112   19836.680 - 5.29e-111   20017.907 - 1.12e-096
+LG+R2             -9874.715   19831.429 - 2.34e-112   19836.679 - 5.29e-111   20017.906 - 1.12e-096
 FLU+I+G4          -9879.616   19841.231 - 1.74e-114   19846.481 - 3.94e-113   20027.708 - 8.37e-099
 FLU+G4            -9885.509   19851.019 - 1.3e-116   19856.011 - 3.36e-115   20032.948 - 6.09e-100
 HIVb+I+G4         -9883.204   19848.408 - 4.81e-116   19853.658 - 1.09e-114   20034.885 - 2.31e-100
@@ -215,39 +215,39 @@ Numbers in parentheses are SH-aLRT support (%) / ultrafast bootstrap support (%)
 +--TP53_Homo_sapiens_P04637
 |
 |     +--TP53_Bos_taurus_P67939
-|  +--| (29.4/56)
+|  +--| (28.8/56)
 |  |  |    +-----TP53_Gallus_gallus_P10360
 |  |  +----| (99.9/100)
 |  |       |   +-----TP53_Danio_rerio_P79734
-|  |       +---| (96.7/95)
+|  |       +---| (96.8/96)
 |  |           |                         +--TP63_Homo_sapiens_Q9H3D4
-|  |           |                      +**| (23.9/45)
+|  |           |                      +**| (22.8/48)
 |  |           |                      |  +--TP63_Gallus_gallus_A0A167VDT2
-|  |           |                   +--| (97.1/85)
+|  |           |                   +--| (97.3/87)
 |  |           |                   |  |  +--TP63_Bos_taurus_F1MKA9
-|  |           |                   |  +--| (30.1/50)
+|  |           |                   |  +--| (28.9/50)
 |  |           |                   |     +--TP63_Canis_lupus_familiaris_A0A8I3PJP7
-|  |           |                +**| (75.6/56)
+|  |           |                +**| (75/57)
 |  |           |                |  +--TP63_Rattus_norvegicus_Q9JJP6
-|  |           |             +--| (98.2/99)
+|  |           |             +--| (97.5/99)
 |  |           |             |  +**TP63_Mus_musculus_O88898
-|  |           |          +--| (89.7/93)
+|  |           |          +--| (88.3/92)
 |  |           |          |  +--TP63_Danio_rerio_A0AB32TT28
 |  |           +----------| (100/99)
 |  |                      |              +--TP73_Homo_sapiens_O15350
-|  |                      |           +--| (94.4/92)
+|  |                      |           +--| (95.1/92)
 |  |                      |           |  |  +--TP73_Mus_musculus_Q9JJP2
 |  |                      |           |  +--| (100/100)
 |  |                      |           |     +--TP73_Rattus_norvegicus_A0A8I6APF4
-|  |                      |        +--| (100/97)
+|  |                      |        +--| (100/92)
 |  |                      |        |  +--TP73_Bos_taurus_A0AAA9SMU5
-|  |                      |     +--| (49.7/59)
+|  |                      |     +--| (50/58)
 |  |                      |     |  +--TP73_Gallus_gallus_F1P1U2
-|  |                      |  +--| (86.2/77)
+|  |                      |  +--| (85.9/77)
 |  |                      |  |  +--TP73_Danio_rerio_B0S576
-|  |                      +--| (35.9/57)
+|  |                      +--| (36.7/57)
 |  |                         +----------------------------------OUTGROUP_CHORDATE_Ciona_intestinalis_Q4H2Z8
-+--| (94.6/95)
++--| (94.4/95)
 |  +--TP53_Canis_lupus_familiaris_Q29537
 |
 |  +--TP53_Mus_musculus_P02340
@@ -256,13 +256,13 @@ Numbers in parentheses are SH-aLRT support (%) / ultrafast bootstrap support (%)
 
 Tree in newick format:
 
-(TP53_Homo_sapiens_P04637:0.0727837991,((TP53_Bos_taurus_P67939:0.1355529173,(TP53_Gallus_gallus_P10360:0.6096912381,(TP53_Danio_rerio_P79734:0.6075408553,((((((TP63_Homo_sapiens_Q9H3D4:0.0084276888,TP63_Gallus_gallus_A0A167VDT2:0.0462643138)23.9/45:0.0013109374,(TP63_Bos_taurus_F1MKA9:0.0018269414,TP63_Canis_lupus_familiaris_A0A8I3PJP7:0.0067586831)30.1/50:0.0014625539)97.1/85:0.0088487440,TP63_Rattus_norvegicus_Q9JJP6:0.0028624732)75.6/56:0.0014133354,TP63_Mus_musculus_O88898:0.0000023585)98.2/99:0.1113186416,TP63_Danio_rerio_A0AB32TT28:0.2707717936)89.7/93:0.1965420311,(((((TP73_Homo_sapiens_O15350:0.0540203497,(TP73_Mus_musculus_Q9JJP2:0.0045949482,TP73_Rattus_norvegicus_A0A8I6APF4:0.0241557987)100/100:0.0566298110)94.4/92:0.0272605225,TP73_Bos_taurus_A0AAA9SMU5:0.0448816307)100/97:0.1006786964,TP73_Gallus_gallus_F1P1U2:0.0414555884)49.7/59:0.0574629788,TP73_Danio_rerio_B0S576:0.1591871420)86.2/77:0.1539574418,OUTGROUP_CHORDATE_Ciona_intestinalis_Q4H2Z8:3.1680800272)35.9/57:0.2416690804)100/99:1.0023186300)96.7/95:0.3789927226)99.9/100:0.5042890102)29.4/56:0.0375708019,TP53_Canis_lupus_familiaris_Q29537:0.1429556601)94.6/95:0.0526017764,(TP53_Mus_musculus_P02340:0.1007281278,TP53_Rattus_norvegicus_P10361:0.0539686321)100/100:0.2314671612);
+(TP53_Homo_sapiens_P04637:0.0727837991,((TP53_Bos_taurus_P67939:0.1355529173,(TP53_Gallus_gallus_P10360:0.6096912381,(TP53_Danio_rerio_P79734:0.6075408553,((((((TP63_Homo_sapiens_Q9H3D4:0.0084276888,TP63_Gallus_gallus_A0A167VDT2:0.0462643138)22.8/48:0.0013109374,(TP63_Bos_taurus_F1MKA9:0.0018269414,TP63_Canis_lupus_familiaris_A0A8I3PJP7:0.0067586831)28.9/50:0.0014625539)97.3/87:0.0088487440,TP63_Rattus_norvegicus_Q9JJP6:0.0028624732)75/57:0.0014133354,TP63_Mus_musculus_O88898:0.0000023585)97.5/99:0.1113186416,TP63_Danio_rerio_A0AB32TT28:0.2707717936)88.3/92:0.1965420311,(((((TP73_Homo_sapiens_O15350:0.0540203497,(TP73_Mus_musculus_Q9JJP2:0.0045949482,TP73_Rattus_norvegicus_A0A8I6APF4:0.0241557987)100/100:0.0566298110)95.1/92:0.0272605225,TP73_Bos_taurus_A0AAA9SMU5:0.0448816307)100/92:0.1006786964,TP73_Gallus_gallus_F1P1U2:0.0414555884)50/58:0.0574629788,TP73_Danio_rerio_B0S576:0.1591871420)85.9/77:0.1539574418,OUTGROUP_CHORDATE_Ciona_intestinalis_Q4H2Z8:3.1680800272)36.7/57:0.2416690804)100/99:1.0023186300)96.8/96:0.3789927226)99.9/100:0.5042890102)28.8/56:0.0375708019,TP53_Canis_lupus_familiaris_Q29537:0.1429556601)94.4/95:0.0526017764,(TP53_Mus_musculus_P02340:0.1007281278,TP53_Rattus_norvegicus_P10361:0.0539686321)100/100:0.2314671612);
 
 CONSENSUS TREE
 --------------
 
 Consensus tree is constructed from 1000 bootstrap trees
-Log-likelihood of consensus tree: -9650.354563
+Log-likelihood of consensus tree: -9650.354562
 Robinson-Foulds distance between ML tree and consensus tree: 0
 
 Branches with support >0.000000% are kept (extended consensus)
@@ -276,19 +276,19 @@ Numbers in parentheses are bootstrap supports (%)
 |  |  |    +-----TP53_Gallus_gallus_P10360
 |  |  +----| (100)
 |  |       |   +-----TP53_Danio_rerio_P79734
-|  |       +---| (95)
+|  |       +---| (96)
 |  |           |                         +--TP63_Homo_sapiens_Q9H3D4
-|  |           |                      +--| (45)
+|  |           |                      +--| (48)
 |  |           |                      |  +--TP63_Gallus_gallus_A0A167VDT2
-|  |           |                   +--| (85)
+|  |           |                   +--| (87)
 |  |           |                   |  |  +--TP63_Bos_taurus_F1MKA9
 |  |           |                   |  +--| (50)
 |  |           |                   |     +--TP63_Canis_lupus_familiaris_A0A8I3PJP7
-|  |           |                +--| (56)
+|  |           |                +--| (57)
 |  |           |                |  +--TP63_Rattus_norvegicus_Q9JJP6
 |  |           |             +--| (99)
 |  |           |             |  +--TP63_Mus_musculus_O88898
-|  |           |          +--| (93)
+|  |           |          +--| (92)
 |  |           |          |  +--TP63_Danio_rerio_A0AB32TT28
 |  |           +----------| (99)
 |  |                      |              +--TP73_Homo_sapiens_O15350
@@ -296,9 +296,9 @@ Numbers in parentheses are bootstrap supports (%)
 |  |                      |           |  |  +--TP73_Mus_musculus_Q9JJP2
 |  |                      |           |  +--| (100)
 |  |                      |           |     +--TP73_Rattus_norvegicus_A0A8I6APF4
-|  |                      |        +--| (97)
+|  |                      |        +--| (92)
 |  |                      |        |  +--TP73_Bos_taurus_A0AAA9SMU5
-|  |                      |     +--| (59)
+|  |                      |     +--| (58)
 |  |                      |     |  +--TP73_Gallus_gallus_F1P1U2
 |  |                      |  +--| (77)
 |  |                      |  |  +--TP73_Danio_rerio_B0S576
@@ -314,7 +314,7 @@ Numbers in parentheses are bootstrap supports (%)
 
 Consensus tree in newick format: 
 
-(TP53_Homo_sapiens_P04637:0.0728259444,((TP53_Bos_taurus_P67939:0.1356497019,(TP53_Gallus_gallus_P10360:0.6102589626,(TP53_Danio_rerio_P79734:0.6083702931,((((((TP63_Homo_sapiens_Q9H3D4:0.0084323658,TP63_Gallus_gallus_A0A167VDT2:0.0462949007)45:0.0013114799,(TP63_Bos_taurus_F1MKA9:0.0018278002,TP63_Canis_lupus_familiaris_A0A8I3PJP7:0.0067633283)50:0.0014644555)85:0.0088547018,TP63_Rattus_norvegicus_Q9JJP6:0.0028648615)56:0.0014150682,TP63_Mus_musculus_O88898:0.0000024000)99:0.1112950356,TP63_Danio_rerio_A0AB32TT28:0.2710905334)93:0.1959473896,(((((TP73_Homo_sapiens_O15350:0.0540624653,(TP73_Mus_musculus_Q9JJP2:0.0045978087,TP73_Rattus_norvegicus_A0A8I6APF4:0.0241788881)100:0.0566837236)92:0.0272811483,TP73_Bos_taurus_A0AAA9SMU5:0.0449222309)97:0.1007901014,TP73_Gallus_gallus_F1P1U2:0.0414559096)59:0.0573688197,TP73_Danio_rerio_B0S576:0.1593431386)77:0.1729891862,OUTGROUP_CHORDATE_Ciona_intestinalis_Q4H2Z8:3.1636887836)57:0.2250778422)99:1.0027079162)95:0.3788302529)100:0.5044710869)56:0.0376012238,TP53_Canis_lupus_familiaris_Q29537:0.1430605762)95:0.0526376772,(TP53_Mus_musculus_P02340:0.1007828212,TP53_Rattus_norvegicus_P10361:0.0540102106)100:0.2316019301);
+(TP53_Homo_sapiens_P04637:0.0728259309,((TP53_Bos_taurus_P67939:0.1356496761,(TP53_Gallus_gallus_P10360:0.6102588345,(TP53_Danio_rerio_P79734:0.6083701748,((((((TP63_Homo_sapiens_Q9H3D4:0.0084323646,TP63_Gallus_gallus_A0A167VDT2:0.0462948943)48:0.0013114798,(TP63_Bos_taurus_F1MKA9:0.0018278005,TP63_Canis_lupus_familiaris_A0A8I3PJP7:0.0067633280)50:0.0014644563)87:0.0088547015,TP63_Rattus_norvegicus_Q9JJP6:0.0028648611)57:0.0014150689,TP63_Mus_musculus_O88898:0.0000024000)99:0.1112950250,TP63_Danio_rerio_A0AB32TT28:0.2710904829)92:0.1959473965,(((((TP73_Homo_sapiens_O15350:0.0540624569,(TP73_Mus_musculus_Q9JJP2:0.0045973824,TP73_Rattus_norvegicus_A0A8I6APF4:0.0241789178)100:0.0566838637)92:0.0272811482,TP73_Bos_taurus_A0AAA9SMU5:0.0449222258)92:0.1007900873,TP73_Gallus_gallus_F1P1U2:0.0414559083)58:0.0573688022,TP73_Danio_rerio_B0S576:0.1593431244)77:0.1729887935,OUTGROUP_CHORDATE_Ciona_intestinalis_Q4H2Z8:3.1636885345)57:0.2250780944)99:1.0027077489)96:0.3788301850)100:0.5044710056)56:0.0376012175,TP53_Canis_lupus_familiaris_Q29537:0.1430605515)95:0.0526376683,(TP53_Mus_musculus_P02340:0.1007828026,TP53_Rattus_norvegicus_P10361:0.0540102017)100:0.2316018899);
 
 ALISIM COMMAND
 --------------
@@ -335,7 +335,7 @@ For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
 TIME STAMP
 ----------
 
-Date and time: Thu Dec 24 23:50:33 2026
-Total CPU time used: 371.375 seconds (0h:6m:11s)
-Total wall-clock time used: 116.9228 seconds (0h:1m:56s)
+Date and time: Fri Jan 01 22:35:06 2027
+Total CPU time used: 297.359375 seconds (0h:4m:57s)
+Total wall-clock time used: 245.6359015 seconds (0h:4m:5s)
 

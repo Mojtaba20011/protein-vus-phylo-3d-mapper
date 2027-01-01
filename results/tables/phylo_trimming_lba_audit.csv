@@ -1,5 +1,5 @@
 design,treefile,model_spec,best_model_bic,raw_msa_cols,retained_cols,pct_cols_retained,raw_pi_sites,retained_pi_sites,pct_pi_retained,total_tree_length,log_likelihood,n_tips,n_internal_labeled,mean_sh_alrt,mean_ufboot,n_dual_strong_nodes,pct_dual_strong,n_discordant_uf95_sh_lt80,median_ingroup_tip_bl,chordate_outgroup_bl,drosophila_outgroup_bl
-Tree_A_Reference_Proximal_SmartGap_MFP,data/processed/iqtree_tp53_family_ref.treefile,MFP,Q.mammal+I+G4,794,698,87.9,411,411,100.0,8.7223,-9650.3603,34,18,77.86,80.83,8,44.4,0,0.054,3.1681,
-Tree_B1_DistantOutgroup_LBA_Poisson,data/processed/iqtree_tp53_family_dist_poisson.treefile,Poisson,Poisson,794,704,88.7,417,417,100.0,5.0918,-11828.0027,33,19,82.38,84.74,9,47.4,0,0.0434,0.4634,0.9845
-Tree_B2_DistantOutgroup_MFP,data/processed/iqtree_tp53_family_dist_mfp.treefile,MFP,Q.mammal+G4,794,704,88.7,417,417,100.0,13.3571,-10547.5381,36,19,77.35,81.32,9,47.4,0,0.0522,1.3788,4.9681
-Tree_C_OverTrimmed_95Occ_MFP,data/processed/iqtree_tp53_family_overtrim.treefile,MFP,Q.mammal+G4,794,345,43.5,411,224,54.5,6.1627,-5669.7614,38,18,65.61,71.44,4,22.2,0,0.0368,2.3145,
+Tree_A_Reference_Proximal_SmartGap_MFP,data/processed/iqtree_tp53_family_ref.treefile,MFP,Q.mammal+I+G4,794,698,87.9,411,411,100.0,8.7223,-9650.3603,21,18,77.63,80.83,7,38.9,0,0.0501,3.1681,
+Tree_B1_DistantOutgroup_LBA_Poisson,data/processed/iqtree_tp53_family_dist_poisson.treefile,Poisson,Poisson,794,704,88.7,417,417,100.0,5.0918,-11828.0027,22,19,82.17,84.53,9,47.4,0,0.0469,0.4634,0.9845
+Tree_B2_DistantOutgroup_MFP,data/processed/iqtree_tp53_family_dist_mfp.treefile,MFP,Q.mammal+G4,794,704,88.7,417,417,100.0,13.3252,-10547.5358,22,19,77.64,81.11,8,42.1,0,0.049,1.3736,4.9498
+Tree_C_OverTrimmed_95Occ_MFP,data/processed/iqtree_tp53_family_overtrim.treefile,MFP,Q.mammal+G4,794,345,43.5,411,224,54.5,6.1623,-5669.7614,21,18,65.71,70.61,4,22.2,0,0.0337,2.3142,

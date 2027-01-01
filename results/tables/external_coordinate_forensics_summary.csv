@@ -1,0 +1,3 @@
+gene,cohort_role,clinvar_geneinfo_missense_total,canonical_mane_missense_mapped,pitfall_overlapping_gene_outside_mane_cds,pitfall_alt_isoform_only_outside_mane_cds,pitfall_synonymous_on_mane_select,pitfall_nonsense_on_mane_select,non_snv_missense_excluded,ref_base_mismatch,ref_aa_mismatch,af_hg38_exact_match,af_hg38_discordant,af_hg38_concordance_pct,cat_Pathogenic_LP,cat_Benign_LB,cat_VUS,cat_Conflicting,cat_Other
+VHL,external_validation,986,790,184,0,0,0,12,0,0,782,0,100.0,172,42,373,197,6
+MLH1,external_validation,2387,2349,1,0,4,0,33,0,0,2340,0,100.0,195,39,1779,332,4

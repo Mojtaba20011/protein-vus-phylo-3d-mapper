@@ -1,0 +1,6 @@
+gene	protein_variant	spliceai_max_ds
+TP53	R175C	0.01
+PTEN	C124S	0.03
+BRCA1	C61F	0.02
+GRIN2B	S628F	0.00
+MSH2	G669R	0.28

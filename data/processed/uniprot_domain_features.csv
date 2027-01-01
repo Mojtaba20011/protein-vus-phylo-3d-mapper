@@ -69,3 +69,14 @@ GRIN2B,Q13224,Binding site,690,691,2,
 GRIN2B,Q13224,Binding site,732,732,1,
 MSH2,P43246,Region,601,671,71,Interaction with EXO1
 MSH2,P43246,Binding site,669,676,8,
+VHL,P40337,Region,1,65,65,Disordered
+VHL,P40337,Region,100,155,56,Involved in binding to CCT complex
+VHL,P40337,Region,157,166,10,Interaction with Elongin BC complex
+MLH1,P40692,Region,355,378,24,Disordered
+MLH1,P40692,Region,400,491,92,Disordered
+MLH1,P40692,Region,410,650,241,Interaction with EXO1
+MLH1,P40692,Motif,471,474,4,Nuclear localization signal
+MLH1,P40692,Binding site,38,38,1,
+MLH1,P40692,Binding site,63,63,1,
+MLH1,P40692,Binding site,82,84,3,
+MLH1,P40692,Binding site,100,104,5,

@@ -1,0 +1,9 @@
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E712"]
+
+[lint.per-file-ignores]
+"src/06_build_report.py" = ["E501"]
